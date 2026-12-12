@@ -243,6 +243,11 @@
         }
         else
             layer = [self.filters.watermarks[self->_index] mutableCopy];
+        NSData *bookmark = [HBUtilities bookmarkFromURL:panel.URL
+                                               options:NSURLBookmarkCreationWithSecurityScope |
+                                                       NSURLBookmarkCreationSecurityScopeAllowOnlyReadAccess];
+        if (bookmark)
+            [NSUserDefaults.standardUserDefaults setObject:bookmark forKey:[@"HBWatermark:" stringByAppendingString:panel.URL.path]];
         layer[@"path"] = panel.URL.path;
         layer[@"iw"] = @(rep.pixelsWide);
         layer[@"ih"] = @(rep.pixelsHigh);

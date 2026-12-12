@@ -12343,6 +12343,7 @@ const char hb_builtin_presets_json[] =
 "            \"PictureSharpenTune\": \"none\",\n"
 "            \"PictureTopCrop\": 0,\n"
 "            \"PictureUseMaximumSize\": true,\n"
+"            \"PictureWatermarks\": \"\",\n"
 "            \"PictureWidth\": 0,\n"
 "            \"PresetDescription\": \"\",\n"
 "            \"PresetDisabled\": false,\n"

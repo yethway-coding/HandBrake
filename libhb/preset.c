@@ -1469,6 +1469,39 @@ int hb_preset_apply_filters(const hb_dict_t *preset, hb_dict_t *job_dict)
         hb_dict_set(filters_dict, "FilterList", filter_list);
     }
 
+#ifdef __APPLE__
+    // Preserve layer order and leave disabled presets on the original pipeline.
+    const char *watermarks = hb_dict_get_string(preset, "PictureWatermarks");
+    if (watermarks && *watermarks)
+    {
+        hb_value_t *layers = hb_value_json(watermarks);
+        if (!layers || hb_value_type(layers) != HB_VALUE_TYPE_ARRAY ||
+            hb_value_array_len(layers) > 64)
+        {
+            hb_value_free(&layers);
+            hb_error("Invalid PictureWatermarks preset");
+            return -1;
+        }
+        for (int i = hb_value_array_len(layers); i-- > 0;)
+        {
+            hb_dict_t *layer = hb_value_array_get(layers, i);
+            if (!hb_dict_get_bool(layer, "enabled"))
+                hb_value_array_remove(layers, i);
+        }
+        if (hb_value_array_len(layers))
+        {
+            filter_settings = hb_dict_init();
+            hb_dict_set(filter_settings, "layers", layers);
+            filter_dict = hb_dict_init();
+            hb_dict_set(filter_dict, "ID", hb_value_int(HB_FILTER_WATERMARK));
+            hb_dict_set(filter_dict, "Settings", filter_settings);
+            hb_add_filter2(filter_list, filter_dict);
+        }
+        else
+            hb_value_free(&layers);
+    }
+#endif
+
     // Detelecine filter
     hb_value_t *detel_val = hb_dict_get(preset, "PictureDetelecine");
     if (detel_val != NULL)

@@ -9,12 +9,15 @@
 #import "HBLocalizationUtilities.h"
 #import "NSDictionary+HBAdditions.h"
 #import "HBMutablePreset.h"
+#import "HBUtilities.h"
+#import "HBSecurityAccessToken.h"
 
 #include "handbrake/handbrake.h"
 
 NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
 
 @interface HBFilters ()
+@property (nonatomic, copy) NSArray<HBSecurityAccessToken *> *watermarkTokens;
 
 @property (nonatomic, readwrite, getter=areNotificationsEnabled) BOOL notificationsEnabled;
 
@@ -888,12 +891,67 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
 
 #pragma mark - Grayscale
 
+// Keep file authorization local. Exported presets contain paths and settings only.
+- (void)refreshWatermarkAccess
+{
+#ifdef __SANDBOX_ENABLED__
+    if (!HBUtilities.resolveBookmarks)
+        return;
+    NSMutableArray *tokens = [NSMutableArray array];
+    for (NSDictionary *layer in _watermarks)
+    {
+        NSString *path = layer[@"path"];
+        NSData *bookmark = [NSUserDefaults.standardUserDefaults dataForKey:[@"HBWatermark:" stringByAppendingString:path]];
+        NSURL *url = bookmark ? [HBUtilities URLFromBookmark:bookmark] : nil;
+        if ([url.path isEqualToString:path])
+            [tokens addObject:[HBSecurityAccessToken tokenWithObject:url]];
+    }
+    self.watermarkTokens = tokens;
+#endif
+}
+
+static NSArray *decodeWatermarks(NSString *json)
+{
+    if (![json isKindOfClass:NSString.class] || !json.length)
+        return @[];
+    NSArray *layers = [NSJSONSerialization JSONObjectWithData:[json dataUsingEncoding:NSUTF8StringEncoding]
+                                                     options:0 error:NULL];
+    if (![layers isKindOfClass:NSArray.class] || layers.count > 64)
+        return @[];
+    for (NSDictionary *layer in layers)
+    {
+        if (![layer isKindOfClass:NSDictionary.class] ||
+            ![layer[@"path"] isKindOfClass:NSString.class] || ![layer[@"path"] isAbsolutePath])
+            return @[];
+        for (NSString *key in @[@"enabled", @"position", @"width", @"height", @"scale", @"iw", @"ih",
+                                @"x", @"y", @"marginX", @"marginY", @"lock", @"relative", @"opacity",
+                                @"entire", @"start", @"end", @"fadeIn", @"fadeOut"])
+        {
+            if (![layer[key] isKindOfClass:NSNumber.class])
+                return @[];
+        }
+        if ([layer[@"position"] unsignedIntegerValue] > 9 || [layer[@"iw"] doubleValue] <= 0 ||
+            [layer[@"ih"] doubleValue] <= 0)
+            return @[];
+    }
+    return layers;
+}
+
+- (NSString *)watermarkJSON
+{
+    if (!self.watermarks.count)
+        return @"";
+    NSData *data = [NSJSONSerialization dataWithJSONObject:self.watermarks options:0 error:NULL];
+    return [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+}
+
 - (void)setWatermarks:(NSArray<NSDictionary *> *)watermarks
 {
     if (![_watermarks isEqualToArray:watermarks])
     {
         [[self.undo prepareWithInvocationTarget:self] setWatermarks:_watermarks];
         _watermarks = [[NSArray alloc] initWithArray:watermarks copyItems:YES];
+        [self refreshWatermarkAccess];
         [self postChangedNotification];
     }
 }
@@ -1092,6 +1150,7 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
         copy->_deblockCustomString = [_deblockCustomString copy];
 
         copy->_watermarks = _watermarks;
+        copy->_watermarkTokens = _watermarkTokens;
         copy->_grayscale = _grayscale;
 
         copy->_colorspace = [_colorspace copy];
@@ -1140,6 +1199,7 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
     encodeObject(_deblockTune);
     encodeObject(_deblockCustomString);
 
+    [coder encodeObject:self.watermarkJSON forKey:@"PictureWatermarks"];
     encodeBool(_grayscale);
 
     encodeObject(_colorspace);
@@ -1178,6 +1238,9 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
     decodeObjectOrFail(_deblockTune, NSString);
     decodeObjectOrFail(_deblockCustomString, NSString);
 
+    _watermarks = [decoder containsValueForKey:@"PictureWatermarks"] ?
+        decodeWatermarks([decoder decodeObjectOfClass:NSString.class forKey:@"PictureWatermarks"]) : @[];
+    [self refreshWatermarkAccess];
     decodeBool(_grayscale);
 
     decodeObjectOrFail(_colorspace, NSString);
@@ -1223,6 +1286,7 @@ fail:
     preset[@"PictureDeblockTune"] = self.deblockTune;
     preset[@"PictureDeblockCustom"] = self.deblockCustomString;
 
+    preset[@"PictureWatermarks"] = self.watermarkJSON;
     preset[@"VideoGrayScale"] = @(self.grayscale);
 
     preset[@"PictureColorspacePreset"] = self.colorspace;
@@ -1271,6 +1335,7 @@ fail:
         self.deblockTune = preset[@"PictureDeblockTune"];
         self.deblockCustomString = preset[@"PictureDeblockCustom"];
 
+        self.watermarks = decodeWatermarks(preset[@"PictureWatermarks"]);
         self.grayscale = [preset[@"VideoGrayScale"] boolValue];
 
         // Colorspace

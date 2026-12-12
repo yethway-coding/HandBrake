@@ -208,6 +208,15 @@
 
     NSMutableArray<NSData *> *bookmarks = [NSMutableArray array];
 
+    for (NSDictionary *layer in job.filters.activeWatermarks)
+    {
+        NSURL *url = [NSURL fileURLWithPath:layer[@"path"]];
+        NSData *bookmark = [url bookmarkDataWithOptions:0 includingResourceValuesForKeys:nil
+                                         relativeToURL:nil error:NULL];
+        if (bookmark)
+            [bookmarks addObject:bookmark];
+    }
+
     for (HBSubtitlesTrack *track in job.subtitles.tracks)
     {
         if (track.fileURL)
