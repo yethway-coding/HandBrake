@@ -46,7 +46,6 @@ namespace HandBrake.Worker.Watcher
         {
             this.parent?.Dispose();
             ConsoleOutput.WriteLine("Kiwi Encoder parent exited. Terminating worker ...");
-            this.routerInstance.StopEncode(null);
             this.routerInstance.OnTerminationEvent();
         }
     }

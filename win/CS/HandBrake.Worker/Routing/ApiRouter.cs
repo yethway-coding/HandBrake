@@ -248,6 +248,15 @@ namespace HandBrake.Worker.Routing
 
         public void OnTerminationEvent()
         {
+            lock (this.stateLock)
+            {
+                // A completed encode has already disposed its native instance.
+                if (this.completedState == null && this.completedScanState == null)
+                {
+                    this.StopEncode(null);
+                }
+            }
+
             this.TerminationEvent?.Invoke(this, EventArgs.Empty);
         }
 
