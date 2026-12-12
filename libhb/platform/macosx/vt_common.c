@@ -433,6 +433,8 @@ static int are_filters_supported(hb_list_t *filters)
         switch (filter->id)
         {
             case HB_FILTER_WATERMARK:
+                supported = hb_watermark_metal_available();
+                break;
             case HB_FILTER_DETELECINE:
             case HB_FILTER_DECOMB:
             case HB_FILTER_DEBLOCK:

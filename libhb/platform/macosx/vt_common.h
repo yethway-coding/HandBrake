@@ -9,6 +9,8 @@
 
 #include "handbrake/handbrake.h"
 
+int hb_watermark_metal_available(void);
+
 int hb_vt_is_encoder_available(int encoder);
 int hb_vt_is_constant_quality_available(int encoder);
 int hb_vt_is_multipass_available(int encoder);

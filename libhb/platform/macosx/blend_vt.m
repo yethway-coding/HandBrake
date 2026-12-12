@@ -10,6 +10,15 @@
 #include "handbrake/handbrake.h"
 #include "cv_utils.h"
 #include "metal_utils.h"
+#include "vt_common.h"
+
+int hb_watermark_metal_available(void)
+{
+    id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+    int available = device != nil;
+    [device release];
+    return available;
+}
 
 extern char hb_blend_vt_metallib_data[];
 extern unsigned int hb_blend_vt_metallib_len;

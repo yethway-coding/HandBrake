@@ -196,7 +196,8 @@ static int watermark_init(hb_filter_object_t *filter, hb_filter_init_t *init)
     if (!pv)
         return 1;
     filter->private_data = pv;
-    pv->blend = hb_blend;
+    pv->blend = init->hw_pix_fmt == AV_PIX_FMT_VIDEOTOOLBOX ? hb_blend_vt : hb_blend;
+    hb_log("watermark: %zu layer(s), %s", count, pv->blend.name);
     if (pv->blend.init(&pv->blend, init->geometry.width, init->geometry.height,
                        init->pix_fmt, init->chroma_location, init->color_range, AV_PIX_FMT_YUVA444P))
         goto fail;
