@@ -32,8 +32,7 @@ try {
     Write-Host "Main window $($app.MainWindowTitle)"
     if (!$app.MainWindowHandle -or !$app.Responding) { throw "GUI failed to launch" }
     if ($app.MainWindowTitle -notmatch 'Kiwi Encoder|sample.mp4') { throw "Unexpected GUI title" }
-    $null = $app.CloseMainWindow()
-    if (!$app.WaitForExit(10000)) { throw "GUI did not close" }
+    & "$PSScriptRoot/worker.ps1" -Owner $app -Source $inputPath -Image $icon.Path
 }
 finally {
     Pop-Location
