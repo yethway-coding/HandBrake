@@ -70,13 +70,13 @@
                                             </connections>
                                         </button>
                                         <button translatesAutoresizingMaskIntoConstraints="NO" id="243">
-                                            <rect key="frame" x="0.0" y="0.0" width="226" height="14"/>
-                                            <buttonCell key="cell" type="check" title="Automatically check for updates weekly" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="305">
-                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                <font key="font" metaFont="menu" size="11"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="162" height="19"/>
+                                            <buttonCell key="cell" type="push" title="FrameMark Releases…" bezelStyle="rounded" alignment="center" controlSize="small" id="FMk-rL-001">
+                                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                <font key="font" metaFont="smallSystem"/>
                                             </buttonCell>
                                             <connections>
-                                                <binding destination="410" name="value" keyPath="updater.automaticallyChecksForUpdates" id="rsY-XJ-el2"/>
+                                                <action selector="showFrameMarkReleases:" target="-1" id="FMk-rL-002"/>
                                             </connections>
                                         </button>
                                     </subviews>
@@ -199,7 +199,6 @@
         <arrayController objectClassName="HBFileExtension" avoidsEmptySelection="NO" id="9jP-eU-0ii" userLabel="Extensions Array Controller">
             <classReference key="objectClass" className="HBFileExtension"/>
         </arrayController>
-        <customObject id="410" userLabel="Updater" customClass="SPUStandardUpdaterController"/>
         <customView misplaced="YES" id="GFg-3x-lXK" userLabel="Queue">
             <rect key="frame" x="0.0" y="0.0" width="580" height="305"/>
             <autoresizingMask key="autoresizingMask"/>

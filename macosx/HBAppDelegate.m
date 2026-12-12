@@ -322,6 +322,13 @@
 /**
  * Shows preferences window.
  */
+// Upstream Sparkle updates would replace this fork with a different product.
+- (IBAction)showFrameMarkReleases:(id)sender
+{
+    NSURL *url = [NSURL URLWithString:@"https://github.com/yethway-coding/HandBrake/releases"];
+    [NSWorkspace.sharedWorkspace openURL:url];
+}
+
 - (IBAction)showPreferencesWindow:(id)sender
 {
     if (_preferencesController == nil)

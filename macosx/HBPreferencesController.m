@@ -244,10 +244,6 @@ static BOOL _hardwareDecoderSupported = NO;
         [defaults setBool:NO forKey:HBUseHardwareDecoder];
     }
 
-    // Overwrite the update check interval because previous versions
-    // could be set to a daily check.
-    NSUInteger week = 60 * 60 * 24 * 7;
-    [defaults setObject:@(week) forKey:@"SUScheduledCheckInterval"];
 }
 
 - (instancetype)init

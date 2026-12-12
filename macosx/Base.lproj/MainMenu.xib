@@ -25,7 +25,7 @@
                             </menuItem>
                             <menuItem title="Check for Updates…" id="4964">
                                 <connections>
-                                    <action selector="checkForUpdates:" target="4963" id="4966"/>
+                                    <action selector="showFrameMarkReleases:" target="6lr-Yy-GMc" id="4966"/>
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="970">
@@ -510,7 +510,6 @@
             </items>
             <point key="canvasLocation" x="-245" y="-168"/>
         </menu>
-        <customObject id="4963" customClass="SPUStandardUpdaterController"/>
         <customObject id="6lr-Yy-GMc" customClass="HBAppDelegate">
             <connections>
                 <outlet property="presetsMenu" destination="1949" id="7YL-mr-2tO"/>

@@ -26,10 +26,5 @@
 	<array>
 		<string>/.dvdcss/</string>
 	</array>
-	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
-	<array>
-		<string>com.yethway.FrameMark-spks</string>
-		<string>com.yethway.FrameMark-spki</string>
-	</array>
 </dict>
 </plist>

@@ -68,18 +68,6 @@ GPLv2 license.</string>
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>HBApplication</string>
-	<key>SUEnableAutomaticChecks</key>
-	<false/>
-	<key>SUFeedURL</key>
-	<string>__HB_url_appcast</string>
-	<key>SUPublicEDKey</key>
-	<string>aeDqvDkdHhSaNiWXf13dD72+hwWhLz6jD4sdHGP+Vbg=</string>
-	<key>SUAllowsAutomaticUpdates</key>
-	<false/>
-	<key>SUEnableDownloaderService</key>
-	<true />
-	<key>SUEnableInstallerLauncherService</key>
-	<true />
 	<key>NSUserNotificationAlertStyle</key>
 	<string>alert</string>
 	<key>NSAppleEventsUsageDescription</key>
