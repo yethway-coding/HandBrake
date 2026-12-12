@@ -1,5 +1,10 @@
 # Watermark branch history
 
+## Kiwi Encoder 0.1.3 Windows prerelease
+
+- Fixed premature worker exit when Process Isolation is enabled. The worker monitors the owning process provided in HB_PID and no longer polls for HandBrake.exe.
+- Added a Windows worker regression test with a 720p source, AAC and a 4000×2667 JPEG at 2% scale.
+
 ## Kiwi Encoder 0.1.2 Windows prerelease
 
 - Added Windows x86_64 and ARM64 WPF installers with separate preferences and the Kiwi Encoder icon.

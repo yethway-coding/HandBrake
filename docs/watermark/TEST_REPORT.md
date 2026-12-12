@@ -1,3 +1,12 @@
+# Kiwi Encoder 0.1.3 Windows worker fix on 2026-12-13
+
+The 0.1.2 CLI and startup tests missed a worker lifecycle fault. The worker polled for HandBrake.exe every five seconds. With KiwiEncoder.exe open the check incorrectly stopped the job and the GUI reported -12. InstanceWatcher now subscribes to the exit of the process identified by HB_PID. ApiRouter avoids calling StopEncode on a completed, disposed instance.
+
+- [Short worker test](https://github.com/yethway-coding/HandBrake/actions/runs/49027446757) passed on Windows x64 and ARM64. The installed worker stayed alive across a 12-second check with the GUI open and exited on GUI closure.
+- [Windows packages and 720p test](https://github.com/yethway-coding/HandBrake/actions/runs/49027524097) used 1b252aa and unchanged CLI and DLL artifacts from 49018296411. Both installed hb.dll hashes matched the corresponding 0.1.2 engines. GUI and worker hashes changed. The normal Windows workflow builds all components from source.
+- On both platforms the worker ran with AllowDisconnectedWorker false, x264 medium Main 3.1 RF 21, AAC, and a synthetic 4000×2667 white JPEG at 2% with 16 px margins. Each 1280×720 output had 960 video frames and 40 seconds of AAC. FFmpeg checks of the top-right white region and nearby black background passed on every frame. The CLI PNG check also passed for both 120-frame clips.
+- Tests used the installed worker API with the open GUI PID. They did not click through queue submission, use the original movie or image, or test a full-length encode. Windows signing is outstanding.
+
 # Kiwi Encoder 0.1.2 Windows validation on 2026-12-13
 
 [Build and tests](https://github.com/yethway-coding/HandBrake/actions/runs/49018296411) used a894a55. Earlier builds exposed a Windows path escape error and missing Rust synchronization imports. After those fixes all seven jobs passed.
