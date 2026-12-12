@@ -1,3 +1,14 @@
+# Kiwi Encoder 0.1.2 Windows validation on 2026-12-13
+
+[Build and tests](https://github.com/yethway-coding/HandBrake/actions/runs/49018296411) used a894a55. Earlier builds exposed a Windows path escape error and missing Rust synchronization imports. After those fixes all seven jobs passed.
+
+- Cross-compiled CLI and engine for x86_64 and ARM64. Built both .NET 10 WPF packages. Extracted each NSIS archive and checked GUI, worker and engine PE headers (0x8664 and 0xaa64 respectively), licensing files, source link presence and SHA-256. Setup uses an x86 launcher.
+- Windows Server 2025 x64 and Windows 11 Arm runners silently installed their respective packages. Each GUI presented a responsive Kiwi Encoder window and closed. This checks startup only.
+- The matching CLI encoded a five-second 640×360 black sample with an 80×80 PNG using x264. Both logs reported one watermark and zero decoder errors. Decoded all 120 frames per output locally with FFmpeg. Each frame had over 1,000 grayscale samples above 35, all within the top-left 110×110 region. First-frame bounds were x 7–71 and y 7–73 inclusive on both.
+- The shared compositor also passed the macOS VideoToolbox regression suite during the port.
+
+Windows GUI file selection, preview, interactive queue, batch, worker encoding, Myanmar subtitle rendering, hardware acceleration, long-duration use, uninstall and Authenticode signing remain unverified or outstanding. Windows results do not establish parity with all macOS scenarios.
+
 # Kiwi Encoder 0.1.2 validation on 2026-12-13
 
 Built the Apple Silicon app and opened a synthetic 1080p clip. Checked the running application menu, About panel, scan completion and independent support directory. The packaged app contains KiwiEncoder.icns and its localized strings contain neither previous product name. The original copyright notice remains in the application metadata. The packaging script checked the app identity, four XPC identifiers, bundled icon bytes and code signature. Disk image verification and SHA-256 checks passed.

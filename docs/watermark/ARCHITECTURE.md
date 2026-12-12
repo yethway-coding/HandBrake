@@ -9,7 +9,7 @@
 | macosx/HBJob+HBJobConversion.m, HBRemoteCore.m | Pass enabled layers via hb_add_filter_dict and provide file permissions to the remote worker through its bookmark channel. |
 | macosx/HandBrake.xcodeproj/project.pbxproj | Compile the editor and link system ImageIO in the CLI and framework. |
 | libhb/handbrake/common.h, internal.h and libhb/common.c | Append HB_FILTER_WATERMARK to keep existing filter IDs stable. Register the object on Apple targets. |
-| libhb/platform/macosx/watermark.c | Own the decoded image planes, layout, gain envelope and blend context per filter instance. The macOS source wildcard discovers this file. |
+| libhb/watermark.c | Own the decoded image planes, layout, gain envelope and blend context per filter instance. ImageIO on macOS and Windows Imaging Component on Windows feed the same geometry and timing code. |
 | libhb/platform/macosx/vt_common.c, vt_common.h and blend_vt.m | Check for a Metal device when considering a full hardware pipeline. |
 | libhb/hb.c, work.c | Include still preview processing and fail encode initialization on invalid active images. |
 | libhb/preset.c, preset/preset_template.json, libhb/handbrake/preset_builtin.h | Preserve extra fields when cleaning presets. Support CLI import on macOS. |

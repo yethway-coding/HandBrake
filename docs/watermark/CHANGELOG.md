@@ -1,6 +1,13 @@
 # Watermark branch history
 
-## Kiwi Encoder 0.1.2 prerelease
+## Kiwi Encoder 0.1.2 Windows prerelease
+
+- Added Windows x86_64 and ARM64 WPF installers with separate preferences and the Kiwi Encoder icon.
+- Added editable watermark layers on the Filters tab and connected them to previews, job copies, presets and encoding.
+- Moved the compositor to libhb/watermark.c and added a Windows Imaging Component decoder.
+- Added architecture checks and Windows installation, encoding and startup tests. See [Windows instructions](WINDOWS.md).
+
+## Kiwi Encoder 0.1.2 macOS prerelease
 
 - Renamed the macOS app and localized interface to Kiwi Encoder and bundled the supplied cocktail icon.
 - Assigned com.yethway.KiwiEncoder to the app and new identifiers to all four XPC workers. Settings, queues and application support data remain independent of earlier installations.
