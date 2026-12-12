@@ -33,7 +33,13 @@ namespace HandBrake.Worker.Routing
         private JsonState completedScanState;
         private HandBrakeInstance handbrakeInstance;
         private ILogHandler logHandler;
+        private readonly int parentProcessId;
         private InstanceWatcher instanceWatcher;
+
+        public ApiRouter(int parentProcessId)
+        {
+            this.parentProcessId = parentProcessId;
+        }
 
         public event EventHandler TerminationEvent;
         private readonly object stateLock = new object();
@@ -257,11 +263,11 @@ namespace HandBrake.Worker.Routing
                 this.logHandler = new LogHandler(command.LogDirectory, command.LogFile, command.EnableDiskLogging);
             }
 
-            if (!command.AllowDisconnectedWorker)
+            if (!command.AllowDisconnectedWorker && this.instanceWatcher == null)
             {
                 ConsoleOutput.WriteLine("Worker: Disconnected worker monitoring enabled!", ConsoleColor.White, true);
                 this.instanceWatcher = new InstanceWatcher(this);
-                this.instanceWatcher.Start(5000);
+                this.instanceWatcher.Start(this.parentProcessId);
             }
 
             this.completedState = null;

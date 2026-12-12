@@ -9,8 +9,8 @@
 
 namespace HandBrake.Worker.Watcher
 {
+    using System;
     using System.Diagnostics;
-    using System.Timers;
 
     using HandBrake.Worker.Logging;
     using HandBrake.Worker.Routing;
@@ -19,35 +19,35 @@ namespace HandBrake.Worker.Watcher
     {
         private readonly ApiRouter routerInstance;
 
-        private Timer timer;
+        private Process parent;
 
         public InstanceWatcher(ApiRouter routerInstance)
         {
             this.routerInstance = routerInstance;
         }
 
-        public void Start(int ms)
+        public void Start(int parentProcessId)
         {
-            if (this.timer != null)
+            // HB_PID identifies this worker's owner even when several GUIs are open.
+            try
             {
-                this.timer.Stop();
+                this.parent = Process.GetProcessById(parentProcessId);
+                this.parent.Exited += this.ParentExited;
+                this.parent.EnableRaisingEvents = true;
             }
-
-            this.timer = new Timer(ms) { AutoReset = true };
-            this.timer.Start();
-            this.timer.Elapsed += this.Timer_Elapsed;
+            catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
+            {
+                // The GUI can exit between launching the worker and attaching the handler.
+                this.ParentExited(null, EventArgs.Empty);
+            }
         }
 
-        private void Timer_Elapsed(object sender, ElapsedEventArgs e)
+        private void ParentExited(object sender, EventArgs e)
         {
-            // Check if we are still attached to a UI. If not, terminate. 
-            Process[] uiProcesses = Process.GetProcessesByName("HandBrake");
-            if (uiProcesses.Length == 0)
-            {
-                ConsoleOutput.WriteLine("HandBrake.exe appears to no longer be running. Terminating child process ...");
-                this.routerInstance.StopEncode(null);
-                this.routerInstance.OnTerminationEvent();
-            }
+            this.parent?.Dispose();
+            ConsoleOutput.WriteLine("Kiwi Encoder parent exited. Terminating worker ...");
+            this.routerInstance.StopEncode(null);
+            this.routerInstance.OnTerminationEvent();
         }
     }
 }
