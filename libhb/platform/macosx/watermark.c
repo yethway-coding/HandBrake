@@ -130,8 +130,11 @@ static int prepare_layer(layer_t *layer, hb_dict_t *d, hb_filter_init_t *init,
     double iw = CGImageGetWidth(image), ih = CGImageGetHeight(image);
     double scale = hb_dict_get_double(d, "scale") / 100.;
     double w = hb_dict_get_double(d, "width"), h = hb_dict_get_double(d, "height");
+    // Size in display pixels, then map back to the final storage raster.
+    hb_rational_t par = init->job->par;
+    double pixel_width = par.num > 0 && par.den > 0 ? (double)par.num / par.den : 1.;
     if (hb_dict_get_bool(d, "relative"))
-        w = width * scale;
+        w = width * pixel_width * scale;
     else
         w *= scale;
     h = hb_dict_get_bool(d, "lock") ? w * ih / iw :
@@ -141,6 +144,7 @@ static int prepare_layer(layer_t *layer, hb_dict_t *d, hb_filter_init_t *init,
         CGImageRelease(image);
         return 1;
     }
+    w /= pixel_width;
     double fit = fmin(1., fmin(width / w, height / h));
     int xsize = MAX(1, (int)round(w * fit)), ysize = MAX(1, (int)round(h * fit));
     size_t pixels = (size_t)xsize * ysize;

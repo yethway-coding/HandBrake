@@ -34,13 +34,13 @@ def compile_test(name, *extra):
         '-o', tmp / name)
 
 
-def encode(name, layers, fail=False, extra=()):
+def encode(name, layers, fail=False, extra=(), source=None):
     preset['PresetList'][0]['PictureWatermarks'] = json.dumps(layers)
     config = tmp / (name + '.json')
     config.write_text(json.dumps(preset))
     output = tmp / (name + '.mp4')
     result = subprocess.run([cli, '--preset-import-file', config, '-Z', 'WM',
-                             '-i', video, '-o', output, '--min-duration', '0',
+                             '-i', source or video, '-o', output, '--min-duration', '0',
                              '--crop', '0:0:0:0', '-E', 'copy:aac', *extra],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     assert result.returncode == (3 if fail else 0), result.stdout[-2000:]
@@ -103,12 +103,50 @@ with tempfile.TemporaryDirectory(dir=root / 'build') as folder:
             return ffmpeg('-i', path, '-map', '0:a:0', '-c', 'copy', '-f', 'hash', '-')
 
         assert audio_hash(off) == audio_hash(hardware)
+        # Measure the displayed bounds on a black canvas so the video cannot
+        # contribute any bright pixels to the logo or subtitle regions.
+        black = tmp / 'black.mp4'
+        ffmpeg('-f', 'lavfi', '-i', 'color=black:s=1920x1080:r=24:d=5',
+               '-c:v', 'libx264', '-preset', 'ultrafast', black)
+        ffmpeg('-f', 'lavfi', '-i', 'color=white:s=162x162',
+               '-frames:v', '1', tmp / 'square.png')
+        square = dict(red, position=1, path=str(tmp / 'square.png'),
+                      iw=162, ih=162, width=162, height=162)
+        for num, den in [(1, 1), (27, 20), (4, 5)]:
+            movie = encode(f'par-{num}', [square], source=black, extra=(
+                '-e', 'vt_h265_10bit', '--encoder-preset', 'speed', '-q', '70',
+                '--custom-anamorphic', '--no-keep-display-aspect',
+                '--pixel-aspect', f'{num}:{den}', '--srt-file', subtitle,
+                '--srt-codeset', 'UTF-8', '--srt-burn=1'))
+            frame = ffmpeg('-ss', '1', '-i', movie, '-frames:v', '1',
+                           '-vf', 'scale=round(iw*sar):ih,setsar=1',
+                           '-pix_fmt', 'gray', '-f', 'rawvideo', '-')
+            width = 1920 * num // den
+            assert len(frame) == width * 1080
+            for index, region in enumerate((frame[:width*540], frame[width*540:])):
+                ys, xs = zip(*(divmod(i, width) for i, value in enumerate(region)
+                               if value > 100))
+                bounds = (max(xs) - min(xs) + 1, max(ys) - min(ys) + 1)
+                assert abs(min(xs) + max(xs) + 1 - width) <= 5, bounds
+                if index == 0:
+                    assert all(abs(v - 162) <= 2 for v in bounds), bounds
+                elif num == 1:
+                    reference = bounds
+                else:
+                    assert max(abs(a-b) for a, b in zip(bounds, reference)) <= 3, bounds
     encode('missing', [dict(red, path=str(tmp / 'missing.png'))], True)
     (tmp / 'invalid.png').write_bytes(b'invalid')
     encode('invalid', [dict(red, path=str(tmp / 'invalid.png'))], True)
     compile_test('model', 'macosx/HBWatermarkEditor.m')
     run(tmp / 'model', tmp / 'layers.json')
     compile_test('preview')
+    if options.videotoolbox:
+        wide = tmp / 'wide.png'
+        run(tmp / 'preview', black, tmp / 'par-27.json', wide, 'anamorphic')
+        pixels = ffmpeg('-i', wide, '-pix_fmt', 'gray', '-f', 'rawvideo', '-')
+        ys, xs = zip(*(divmod(i, 2592) for i, value in enumerate(pixels) if value > 100))
+        assert abs(max(xs) - min(xs) - 161) <= 2
+        assert abs(max(ys) - min(ys) - 161) <= 2
     run(tmp / 'preview', video, tmp / 'layers.json', tmp / 'still.png')
     assert pixel(tmp / 'second.mp4', 345, 130)[0] < 25
     for x, y in [(345, 130), (1210, 650)]:

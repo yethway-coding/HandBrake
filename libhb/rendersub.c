@@ -33,10 +33,13 @@ struct hb_filter_private_s
     int                hshift;
     int                wshift;
     int                crop[4];
+    double             display_scale_x;
     int                type;
     struct SwsContext *sws;
     int                sws_width;
     int                sws_height;
+    int                sws_src_width;
+    int                sws_src_height;
 
     hb_buffer_list_t   rendered_sub_list;
     int                changed;
@@ -247,8 +250,6 @@ static hb_buffer_t * scale_subtitle(hb_filter_private_t *pv,
     // Do we need to rescale subtitles?
     if (sub->f.window_width > 0 && sub->f.window_height > 0)
     {
-        // TODO: Factor aspect ratio
-        // For now, assume subtitle and video PAR is the same.
         xfactor = (double)buf->f.width  / sub->f.window_width;
         yfactor = (double)buf->f.height / sub->f.window_height;
         // The video may have been cropped.  This will make xfactor != yfactor
@@ -263,14 +264,25 @@ static hb_buffer_t * scale_subtitle(hb_filter_private_t *pv,
             xfactor = yfactor;
         }
     }
+    // Bitmap cues are authored for the source display. Preserve their
+    // center and account only for a change in effective pixel aspect.
+    hb_rational_t par = pv->input.geometry.par;
+    double source_par = par.num > 0 && par.den > 0 ? (double)par.num / par.den : 1.;
+    double center = (sub->f.x + sub->f.width * 0.5) * xfactor;
+    xfactor *= source_par / pv->display_scale_x;
+    if (sub->f.width * xfactor > buf->f.width)
+    {
+        yfactor *= buf->f.width / (sub->f.width * xfactor);
+        xfactor = (double)buf->f.width / sub->f.width;
+    }
     if (ABS(xfactor - 1) > 0.01 || ABS(yfactor - 1) > 0.01)
     {
         uint8_t *in_data[4],  *out_data[4];
         int      in_stride[4], out_stride[4];
         int      width, height;
 
-        width  = sub->f.width  * xfactor;
-        height = sub->f.height * yfactor;
+        width  = MAX(1, (int)round(sub->f.width * xfactor));
+        height = MAX(1, (int)round(sub->f.height * yfactor));
         // Note that subtitle frame buffer has alpha and should always be 444P
         scaled = hb_frame_buffer_init(sub->f.fmt, width, height);
         if (scaled == NULL)
@@ -278,7 +290,7 @@ static hb_buffer_t * scale_subtitle(hb_filter_private_t *pv,
             return NULL;
         }
 
-        scaled->f.x = sub->f.x * xfactor;
+        scaled->f.x = (int)round(center - width * 0.5);
         scaled->f.y = sub->f.y * yfactor;
 
         hb_picture_fill(in_data,  in_stride,  sub);
@@ -286,7 +298,9 @@ static hb_buffer_t * scale_subtitle(hb_filter_private_t *pv,
 
         if (pv->sws        == NULL   ||
             pv->sws_width  != width  ||
-            pv->sws_height != height)
+            pv->sws_height != height ||
+            pv->sws_src_width != sub->f.width ||
+            pv->sws_src_height != sub->f.height)
         {
             if (pv->sws!= NULL)
             {
@@ -296,6 +310,13 @@ static hb_buffer_t * scale_subtitle(hb_filter_private_t *pv,
                                 sub->f.width, sub->f.height, sub->f.fmt, AVCOL_RANGE_MPEG,
                                 scaled->f.width, scaled->f.height, sub->f.fmt, AVCOL_RANGE_MPEG,
                                 SWS_LANCZOS|SWS_ACCURATE_RND, SWS_CS_DEFAULT);
+            if (pv->sws == NULL)
+            {
+                hb_buffer_close(&scaled);
+                return NULL;
+            }
+            pv->sws_src_width = sub->f.width;
+            pv->sws_src_height = sub->f.height;
             pv->sws_width  = width;
             pv->sws_height = height;
         }
@@ -774,10 +795,12 @@ static int ssa_post_init(hb_filter_object_t *filter, hb_job_t *job)
     // and won't render properly when this is enabled.
     ass_set_check_readorder(pv->ssa_track, 0);
 
-    int height = job->title->geometry.height - job->crop[0] - job->crop[1];
-    int width = job->title->geometry.width - job->crop[2] - job->crop[3];
+    int height = pv->input.geometry.height - job->crop[0] - job->crop[1];
+    int width = pv->input.geometry.width - job->crop[2] - job->crop[3];
     ass_set_frame_size(pv->renderer, width, height);
     ass_set_storage_size(pv->renderer, width, height);
+    // libass draws into the pre-resize raster. Undo the downstream stretch.
+    ass_set_pixel_aspect(pv->renderer, 1. / pv->display_scale_x);
 
     return 0;
 }
@@ -1185,6 +1208,27 @@ static int hb_rendersub_init(hb_filter_object_t *filter,
     hb_subtitle_t *subtitle;
 
     pv->input = *init;
+
+    // Read the content dimensions before AV filters are combined. Padding
+    // changes the canvas but does not scale the subtitle glyphs.
+    hb_job_t *job = init->job;
+    pv->display_scale_x = job->par.num > 0 && job->par.den > 0 ?
+                          (double)job->par.num / job->par.den : 1.;
+    hb_filter_object_t *scale = hb_filter_find(job->list_filter, HB_FILTER_CROP_SCALE);
+    if (scale == NULL)
+        scale = hb_filter_find(job->list_filter, HB_FILTER_CROP_SCALE_VT);
+    if (scale != NULL)
+    {
+        hb_dict_t *settings = scale->settings;
+        int w = init->geometry.width - hb_dict_get_int(settings, "crop-left")
+                                     - hb_dict_get_int(settings, "crop-right");
+        int h = init->geometry.height - hb_dict_get_int(settings, "crop-top")
+                                      - hb_dict_get_int(settings, "crop-bottom");
+        int out_w = hb_dict_get_int(settings, "width");
+        int out_h = hb_dict_get_int(settings, "height");
+        if (w > 0 && h > 0 && out_w > 0 && out_h > 0)
+            pv->display_scale_x *= ((double)out_w * h) / ((double)out_h * w);
+    }
 
     const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(init->pix_fmt);
     pv->wshift = desc->log2_chroma_w;

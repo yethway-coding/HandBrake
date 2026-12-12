@@ -6,7 +6,7 @@ int main(int argc, const char **argv)
 {
     @autoreleasepool
     {
-        NSCAssert(argc == 4, @"Pass source, preset JSON and destination PNG");
+        NSCAssert(argc == 4 || argc == 5, @"Pass source, preset JSON and destination PNG");
         [HBCore initGlobal];
         NSURL *url = [NSURL fileURLWithPath:@(argv[1])];
         NSData *data = [NSData dataWithContentsOfFile:@(argv[2])];
@@ -21,6 +21,23 @@ int main(int argc, const char **argv)
             HBJob *job = [[HBJob alloc] initWithTitle:core.titles.firstObject preset:preset];
             job.destinationFolderURL = url.URLByDeletingLastPathComponent;
             job.destinationFileName = @"preview-test.mp4";
+            if (argc == 5)
+            {
+                job.picture.anamorphicMode = HBPictureAnarmophicModeCustom;
+                job.picture.keepAspectRatio = NO;
+                job.picture.parNum = 27;
+                job.picture.parDen = 20;
+                job.picture.width = 1920;
+                job.picture.height = 1080;
+                CGImageRef wide = [core copyImageAtIndex:5 job:job];
+                NSCAssert(wide && CGImageGetWidth(wide) == 2592, @"Anamorphic preview");
+                NSBitmapImageRep *bitmap = [[NSBitmapImageRep alloc] initWithCGImage:wide];
+                NSData *data = [bitmap representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
+                NSCAssert([data writeToFile:@(argv[3]) atomically:YES], @"Write wide preview");
+                CGImageRelease(wide);
+                done = YES;
+                return;
+            }
             NSCAssert(job.filters.activeWatermarks.count == 2, @"Job layers");
             CGImageRef image = [core copyImageAtIndex:5 job:job];
             NSCAssert(image && CGImageGetWidth(image) == 1280, @"Preview");
