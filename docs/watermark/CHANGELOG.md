@@ -1,5 +1,11 @@
 # Watermark branch history
 
+## Kiwi Encoder 0.1.2 prerelease
+
+- Renamed the macOS app and localized interface to Kiwi Encoder and bundled the supplied cocktail icon.
+- Assigned com.yethway.KiwiEncoder to the app and new identifiers to all four XPC workers. Settings, queues and application support data remain independent of earlier installations.
+- Updated packaging, signing paths and icon verification for the new name.
+
 ## FrameMark 0.1.1 prerelease
 
 - Corrected display proportions for watermarks and burned subtitle cues on anamorphic output.

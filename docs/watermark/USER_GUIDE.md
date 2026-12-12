@@ -1,6 +1,6 @@
 # Using Watermark
 
-FrameMark uses its own bundle ID, preferences and queue. It leaves upstream HandBrake installed separately. Export presets from HandBrake and import them in FrameMark if needed. Use FrameMark Releases… for updates. This Apple Silicon prerelease is ad hoc signed and unnotarized. macOS may block it.
+Kiwi Encoder uses its own bundle ID, preferences and queue. It leaves upstream HandBrake installed separately. Export presets from FrameMark or HandBrake and import them in Kiwi Encoder if needed. Use Kiwi Encoder Releases… for updates. This Apple Silicon prerelease is ad hoc signed and unnotarized. macOS may block it.
 
 1. Open a source and choose an encoding preset. Set output size, cropping, rotation and padding in Dimensions.
 2. In Filters, choose Add Image… in Watermark. Select a PNG or JPEG. Transparent PNG is recommended. The first layer defaults to top right with 16-pixel margins.

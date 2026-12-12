@@ -16,9 +16,9 @@
 | test/watermark/run.py, model.m and preview.m | Exercise the CLI, AppKit editor, HandBrakeKit archive, batch and image preview. |
 | scripts/package-watermark.sh | Verify the application, make a disk image and calculate its checksum. |
 
-## FrameMark packaging and isolation
+## Kiwi Encoder packaging and isolation
 
-The Xcode project, macosx/Info.plist.m4 and FrameMark.icns define the product and icon. The app identifier is com.yethway.FrameMark. HBQueue and HBRemoteCore select com.yethway.FrameMarkXPCService and its numbered siblings 2 through 4. HBUtilities uses the FrameMark support directory. Existing upstream queues stay separate.
+The Xcode project, macosx/Info.plist.m4 and KiwiEncoder.icns define the product and icon. The app identifier is com.yethway.KiwiEncoder. HBQueue and HBRemoteCore select com.yethway.KiwiEncoderXPCService and its numbered siblings 2 through 4. HBUtilities uses the Kiwi Encoder support directory. Existing upstream queues stay separate.
 
 HBAppDelegate, HBPreferencesController, MainMenu.xib, Preferences.xib and HandBrake.entitlements route users to fork releases and remove the upstream updater integration. The macosx module files, hbsign and pkg/darwin/module.rules follow the new product path. The package script checks all five identities and compares the bundled icon with the source.
 

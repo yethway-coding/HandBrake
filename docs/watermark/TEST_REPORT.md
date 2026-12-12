@@ -1,3 +1,9 @@
+# Kiwi Encoder 0.1.2 validation on 2026-12-13
+
+Built the Apple Silicon app and opened a synthetic 1080p clip. Checked the running application menu, About panel, scan completion and independent support directory. The packaged app contains KiwiEncoder.icns and its localized strings contain neither previous product name. The original copyright notice remains in the application metadata. The packaging script checked the app identity, four XPC identifiers, bundled icon bytes and code signature. Disk image verification and SHA-256 checks passed.
+
+The VideoToolbox regression command passed, including Myanmar burn-in, anamorphic sizing and still preview. The feature-length and GUI queue results below belong to earlier versions. The new identity has no automatic settings or queue migration. Developer ID signing, notarization and Intel testing remain outstanding.
+
 # FrameMark 0.1.1 validation on 2026-12-12
 
 Reproduced the stretch on the 0.1.0 binary using 1920×1080 storage, 2592×1080 display and a 27:20 pixel aspect ratio. Before the fix the square measured 162×162 in storage, yielding about 219×162 on display. The corrected 120×162 storage overlay displays at 162×162. The Myanmar SRT cue measured 193×41 in storage, about 261×41 on display versus 259×41 on the square-pixel reference. Both CPU and VideoToolbox blending gave the same bounds with HEVC 10-bit. A synthetic PGS square also measured 162×162 after display scaling at a gray threshold of 127.
