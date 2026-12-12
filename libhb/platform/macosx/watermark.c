@@ -144,7 +144,7 @@ static int prepare_layer(layer_t *layer, hb_dict_t *d, hb_filter_init_t *init,
     double fit = fmin(1., fmin(width / w, height / h));
     int xsize = MAX(1, (int)round(w * fit)), ysize = MAX(1, (int)round(h * fit));
     size_t pixels = (size_t)xsize * ysize;
-    if (pixels <= *remaining)
+    if (pixels <= *remaining && xsize <= width && ysize <= height)
     {
         *remaining -= pixels;
         layer->image = hb_frame_buffer_init(AV_PIX_FMT_YUVA444P, xsize, ysize);
@@ -178,7 +178,8 @@ static double job_duration(hb_job_t *job)
     if (job->frame_to_stop > 0 && job->title->vrate.num)
         return (double)job->frame_to_stop * job->title->vrate.den / job->title->vrate.num;
     double ticks = 0;
-    for (int i = job->chapter_start - 1; i < job->chapter_end; i++)
+    int end = MIN(job->chapter_end, hb_list_count(job->title->list_chapter));
+    for (int i = MAX(job->chapter_start, 1) - 1; i < end; i++)
     {
         hb_chapter_t *chapter = hb_list_item(job->title->list_chapter, i);
         if (chapter)
@@ -192,7 +193,10 @@ static int watermark_init(hb_filter_object_t *filter, hb_filter_init_t *init)
     hb_value_t *layers = hb_dict_get(filter->settings, "layers");
     size_t count = hb_value_array_len(layers);
     if (!count || count > 64)
+    {
+        hb_error("Watermark requires between 1 and 64 layers");
         return 1;
+    }
     hb_filter_private_t *pv = calloc(1, sizeof(*pv) + count * sizeof(layer_t));
     if (!pv)
         return 1;
@@ -253,7 +257,10 @@ static int watermark_work(hb_filter_object_t *filter, hb_buffer_t **in, hb_buffe
         if (!gain)
             continue;
         hb_buffer_t *image = l->image;
-        if (gain != l->last_gain)
+        // A single static layer can reuse the existing Metal textures.
+        // Multiple layers share one texture set and must upload in order.
+        int changed = gain != l->last_gain;
+        if (changed)
         {
             for (int y = 0; y < image->f.height; y++)
             {
@@ -265,7 +272,7 @@ static int watermark_work(hb_filter_object_t *filter, hb_buffer_t **in, hb_buffe
         }
         hb_buffer_list_t list = { 0 };
         hb_buffer_list_append(&list, image);
-        *out = pv->blend.work(&pv->blend, *out, &list, 1);
+        *out = pv->blend.work(&pv->blend, *out, &list, changed || pv->count > 1);
         hb_buffer_list_rem_head(&list);
     }
     return HB_FILTER_OK;

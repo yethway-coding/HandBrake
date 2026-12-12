@@ -1472,7 +1472,7 @@ int hb_preset_apply_filters(const hb_dict_t *preset, hb_dict_t *job_dict)
 #ifdef __APPLE__
     // Preserve layer order and leave disabled presets on the original pipeline.
     const char *watermarks = hb_dict_get_string(preset, "PictureWatermarks");
-    if (watermarks && *watermarks)
+    if (watermarks && *watermarks && !hb_dict_get_bool(preset, "PictureWatermarksDisabled"))
     {
         hb_value_t *layers = hb_value_json(watermarks);
         if (!layers || hb_value_type(layers) != HB_VALUE_TYPE_ARRAY ||

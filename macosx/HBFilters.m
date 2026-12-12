@@ -889,7 +889,7 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
     return retval;
 }
 
-#pragma mark - Grayscale
+#pragma mark - Watermarks
 
 // Keep file authorization local. Exported presets contain paths and settings only.
 - (void)refreshWatermarkAccess
@@ -958,12 +958,24 @@ static NSArray *decodeWatermarks(NSString *json)
 
 - (NSArray<NSDictionary *> *)activeWatermarks
 {
-    if (!self.watermarks.count)
+    if (self.watermarksDisabled || !self.watermarks.count)
     {
         return @[];
     }
     return [self.watermarks filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"enabled == YES"]];
 }
+
+- (void)setWatermarksDisabled:(BOOL)disabled
+{
+    if (disabled != _watermarksDisabled)
+    {
+        [[self.undo prepareWithInvocationTarget:self] setWatermarksDisabled:_watermarksDisabled];
+        _watermarksDisabled = disabled;
+        [self postChangedNotification];
+    }
+}
+
+#pragma mark - Grayscale
 
 - (void)setGrayscale:(BOOL)grayscale
 {
@@ -1149,6 +1161,7 @@ static NSArray *decodeWatermarks(NSString *json)
         copy->_deblockTune = [_deblockTune copy];
         copy->_deblockCustomString = [_deblockCustomString copy];
 
+        copy->_watermarksDisabled = _watermarksDisabled;
         copy->_watermarks = _watermarks;
         copy->_watermarkTokens = _watermarkTokens;
         copy->_grayscale = _grayscale;
@@ -1199,6 +1212,7 @@ static NSArray *decodeWatermarks(NSString *json)
     encodeObject(_deblockTune);
     encodeObject(_deblockCustomString);
 
+    [coder encodeBool:_watermarksDisabled forKey:@"PictureWatermarksDisabled"];
     [coder encodeObject:self.watermarkJSON forKey:@"PictureWatermarks"];
     encodeBool(_grayscale);
 
@@ -1238,6 +1252,8 @@ static NSArray *decodeWatermarks(NSString *json)
     decodeObjectOrFail(_deblockTune, NSString);
     decodeObjectOrFail(_deblockCustomString, NSString);
 
+    _watermarksDisabled = [decoder containsValueForKey:@"PictureWatermarksDisabled"] &&
+                          [decoder decodeBoolForKey:@"PictureWatermarksDisabled"];
     _watermarks = [decoder containsValueForKey:@"PictureWatermarks"] ?
         decodeWatermarks([decoder decodeObjectOfClass:NSString.class forKey:@"PictureWatermarks"]) : @[];
     [self refreshWatermarkAccess];
@@ -1286,6 +1302,7 @@ fail:
     preset[@"PictureDeblockTune"] = self.deblockTune;
     preset[@"PictureDeblockCustom"] = self.deblockCustomString;
 
+    preset[@"PictureWatermarksDisabled"] = @(self.watermarksDisabled);
     preset[@"PictureWatermarks"] = self.watermarkJSON;
     preset[@"VideoGrayScale"] = @(self.grayscale);
 
@@ -1335,6 +1352,7 @@ fail:
         self.deblockTune = preset[@"PictureDeblockTune"];
         self.deblockCustomString = preset[@"PictureDeblockCustom"];
 
+        self.watermarksDisabled = [preset[@"PictureWatermarksDisabled"] boolValue];
         self.watermarks = decodeWatermarks(preset[@"PictureWatermarks"]);
         self.grayscale = [preset[@"VideoGrayScale"] boolValue];
 

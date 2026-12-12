@@ -19,6 +19,9 @@ int main(int argc, const char **argv)
         HBFilters *filters = [[HBFilters alloc] init];
         [filters applyPreset:preset jobSettings:@{}];
         NSCAssert(filters.activeWatermarks.count == 2, @"Preset import");
+        filters.watermarksDisabled = YES;
+        NSCAssert(filters.activeWatermarks.count == 0 && filters.watermarks.count == 2, @"Global bypass");
+        filters.watermarksDisabled = NO;
         HBFilters *snapshot = filters.copy;
         filters.watermarks = @[];
         NSCAssert(snapshot.watermarks.count == 2, @"Batch independence");
@@ -36,6 +39,8 @@ int main(int argc, const char **argv)
         NSCAssert(editor.fittingSize.width < 850 && editor.fittingSize.height > 100, @"Editor layout");
         filters.watermarks = @[];
         NSCAssert(editor.fittingSize.height < 60, @"Collapsed layout");
+        filters.watermarks = snapshot.watermarks;
+        NSCAssert(editor.fittingSize.height > 100, @"Reopened layout");
     }
     return 0;
 }

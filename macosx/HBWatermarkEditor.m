@@ -7,6 +7,7 @@
     NSPopUpButton *_layers;
     NSImageView *_thumbnail;
     NSTextField *_path;
+    NSButton *_master;
     NSButton *_add;
     NSMutableDictionary<NSString *, NSControl *> *_fields;
     NSInteger _index;
@@ -76,7 +77,8 @@
     _layers.accessibilityLabel = @"Watermark layer";
     [_layers.widthAnchor constraintEqualToConstant:156].active = YES;
     _add = [self button:@"Add Image…" action:@selector(choose:)];
-    [self row:@[@"Watermark", _add, _layers, [self check:@"enabled" title:@"Enabled"],
+    _master = [NSButton checkboxWithTitle:@"Watermark" target:self action:@selector(toggleWatermarks:)];
+    [self row:@[_master, _add, _layers, [self check:@"enabled" title:@"Enabled"],
                 [self button:@"Replace…" action:@selector(choose:)],
                 [self button:@"Remove" action:@selector(removeLayer:)],
                 [self button:@"Back" action:@selector(back:)],
@@ -137,6 +139,8 @@
     for (NSDictionary *layer in layers)
         [_layers addItemWithTitle:[NSString stringWithFormat:@"%ld · %@", (long)_layers.numberOfItems + 1,
                                    [layer[@"path"] lastPathComponent]]];
+    _master.enabled = layers.count > 0;
+    _master.state = layers.count && !self.filters.watermarksDisabled ? NSControlStateValueOn : NSControlStateValueOff;
     _add.enabled = self.filters && layers.count < 64;
     for (NSView *row in self.arrangedSubviews)
     {
@@ -158,7 +162,8 @@
     [_layers selectItemAtIndex:_index];
     NSDictionary *layer = layers[_index];
     NSString *path = layer[@"path"];
-    _thumbnail.image = [[NSImage alloc] initWithContentsOfFile:path];
+    if (![_path.toolTip isEqualToString:path] || !_thumbnail.image)
+        _thumbnail.image = [[NSImage alloc] initWithContentsOfFile:path];
     _path.stringValue = _thumbnail.image ? path : [@"Missing or invalid image — Replace…   " stringByAppendingString:path];
     _path.textColor = _thumbnail.image ? NSColor.secondaryLabelColor : NSColor.systemRedColor;
     _path.toolTip = path;
@@ -176,6 +181,11 @@
     _fields[@"start"].enabled = _fields[@"end"].enabled = ![layer[@"entire"] boolValue];
     _fields[@"width"].enabled = ![layer[@"relative"] boolValue];
     _fields[@"height"].enabled = ![layer[@"lock"] boolValue];
+}
+
+- (void)toggleWatermarks:(NSButton *)sender
+{
+    self.filters.watermarksDisabled = sender.state == NSControlStateValueOff;
 }
 
 - (void)selectLayer:(NSPopUpButton *)sender
@@ -234,6 +244,8 @@
         NSMutableDictionary *layer;
         if (sender == self->_add)
         {
+            if (!self.filters.watermarks.count)
+                self.filters.watermarksDisabled = NO;
             self->_index = self.filters.watermarks.count;
             layer = [@{@"enabled": @YES, @"position": @2, @"marginX": @16, @"marginY": @16,
                        @"x": @0, @"y": @0, @"lock": @YES, @"relative": @NO, @"scale": @100,

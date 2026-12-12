@@ -12344,6 +12344,7 @@ const char hb_builtin_presets_json[] =
 "            \"PictureTopCrop\": 0,\n"
 "            \"PictureUseMaximumSize\": true,\n"
 "            \"PictureWatermarks\": \"\",\n"
+"            \"PictureWatermarksDisabled\": false,\n"
 "            \"PictureWidth\": 0,\n"
 "            \"PresetDescription\": \"\",\n"
 "            \"PresetDisabled\": false,\n"

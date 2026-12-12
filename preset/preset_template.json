@@ -69,6 +69,7 @@
         "PictureChromaSmoothPreset": "off",
         "PictureChromaSmoothTune": "none",
         "PictureWatermarks": "",
+        "PictureWatermarksDisabled": false,
         "PictureColorspaceCustom": "",
         "PictureColorspacePreset": "off",
         "PictureSharpenCustom": "",

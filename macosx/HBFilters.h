@@ -44,6 +44,7 @@ extern NSString * const HBFiltersChangedNotification;
 @property (nonatomic, readwrite, copy) NSString *deblockTune;
 @property (nonatomic, readwrite, copy) NSString *deblockCustomString;
 
+@property (nonatomic) BOOL watermarksDisabled;
 @property (nonatomic, copy) NSArray<NSDictionary *> *watermarks;
 @property (nonatomic, readonly) NSArray<NSDictionary *> *activeWatermarks;
 
