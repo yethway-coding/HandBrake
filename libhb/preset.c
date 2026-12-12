@@ -1469,7 +1469,7 @@ int hb_preset_apply_filters(const hb_dict_t *preset, hb_dict_t *job_dict)
         hb_dict_set(filters_dict, "FilterList", filter_list);
     }
 
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(_WIN32)
     // Preserve layer order and leave disabled presets on the original pipeline.
     const char *watermarks = hb_dict_get_string(preset, "PictureWatermarks");
     if (watermarks && *watermarks && !hb_dict_get_bool(preset, "PictureWatermarksDisabled"))

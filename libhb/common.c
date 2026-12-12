@@ -5178,7 +5178,7 @@ hb_filter_object_t * hb_filter_get( int filter_id )
             filter = &hb_filter_chroma_smooth;
             break;
 
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(_WIN32)
         case HB_FILTER_WATERMARK:
             filter = &hb_filter_watermark;
             break;
