@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: kiwi-windows-0.1.2-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build_mingw_arm:
@@ -55,7 +55,6 @@ jobs:
         export PATH=/usr/bin:$PATH
         ./configure --cross=aarch64-w64-mingw32 --enable-mf --launch-jobs=0 --launch
         cd build
-        make pkg.create.zip
         cd libhb
         mv hb.dll hb_a64.dll
 
@@ -122,7 +121,6 @@ jobs:
         export PATH=/usr/bin:$PATH
         ./configure --cross=x86_64-w64-mingw32 --enable-qsv --enable-vce --enable-nvenc --enable-nvdec --launch-jobs=0 --launch
         cd build
-        make pkg.create.zip
 
     - name: Upload HandBrakeCLI
       uses: actions/upload-artifact@v7
@@ -137,162 +135,88 @@ jobs:
         path: ./build/libhb/hb.dll
 
   build_gui:
-    name: Windows UI
-    runs-on: windows-2022
-    needs: [build_mingw]
-    env:
-      SigningCertificate: ${{ secrets.HandBrakeTeam_SignFile }}
-
+    name: Kiwi Encoder (${{ matrix.rid }})
+    needs: [build_mingw, build_mingw_arm]
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: x64
+            artifact: LibHandBrake
+            library: hb.dll
+          - rid: arm64
+            artifact: LibHandBrake_ARM64
+            library: hb_a64.dll
     steps:
-    - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.artifact }}
+          path: native
+      - name: Build and check architecture
+        shell: pwsh
+        run: |
+          $env:PATH += ";C:\Program Files (x86)\NSIS"
+          ./win/CS/Package-Kiwi.ps1 -Rid ${{ matrix.rid }} -Engine native/${{ matrix.library }} -Output build/installer
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KiwiEncoder-${{ matrix.rid }}
+          path: build/installer/KiwiEncoder-*-Win_GUI.exe
+          if-no-files-found: error
 
-    - name: Download LibHandBrake
-      uses: actions/download-artifact@v8
-      with:
-       name: LibHandBrake
-       path: win/CS/HandBrakeWPF/bin/publish
-
-    - name: Import the Signing Cert
-      run: |
-        $ErrorView = "NormalView"
-        if (-NOT ($env:SigningCertificate -eq '')) {
-          $pfx_cert_byte = [System.Convert]::FromBase64String("${{ secrets.HandBrakeTeam_Pfx }}")
-          $currentDirectory = Get-Location
-          $certificatePath = Join-Path -Path $currentDirectory -ChildPath $env:SigningCertificate
-          $certPassword = ConvertTo-SecureString -String ${{ secrets.HandBrakeTeam_pfx_pwd }} -Force –AsPlainText
-          [IO.File]::WriteAllBytes("$certificatePath", $pfx_cert_byte)
-          cp $certificatePath win\cs\
-        }
-
-    - name: Setup .NET 10
-      uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: "10.0.x"
-
-    - name: Add NSIS to PATH
-      shell: pwsh
-      run: Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files (x86)\NSIS"
-
-    - name: Build Windows GUI
-      shell: pwsh
-      run: |
-        dotnet msbuild win\cs\build.xml /t:x64 /p:PfxFile=$env:SigningCertificate /p:PfxPwd=${{ secrets.HandBrakeTeam_pfx_pwd }} /p:SignTimestampServer=http://time.certum.pl/
-
-    - name: Prepare Package
-      run: |
-        echo "Setting up context"
-        dir
-        git rev-parse --short HEAD > gitHash.txt
-        set /p gitHash=<gitHash.txt
-        set FILENAME=HandBrake-%gitHash%-x64-Win_GUI.exe
-        set FILENAMEZIP=HandBrake-%gitHash%-x64-Win_GUI.zip
-        echo %FILENAME%
-        echo %FILENAMEZIP%
-        echo "Renaming Windows Installer file"
-        cd win/CS/HandBrakeWPF/bin/publish/
-        dir
-        move HandBrake-*-Win_GUI.exe %FILENAME%
-        dir
-        cd ..
-        dir
-        echo "Creating Zip Package"
-        rmdir /q /s Debug
-        move publish HandBrake
-        7z a %FILENAMEZIP% * -x!Release\ -x!HandBrake\%FILENAME% -x!HandBrake\*.nsi -x!HandBrake\*.config -x!*HandBrake\*.xml -x!*HandBrake\*.pdb -x!*HandBrake\*.bmp  -x!HandBrake\*.zip -x!HandBrake\*.bz2 -x!HandBrake\*.msi -mx9
-        dir
-        cd ../../../../
-        dir
-      shell: cmd
-
-    - name: Upload HandBrake Installer
-      uses: actions/upload-artifact@v7
-      with:
-        name: HandBrake-Win_GUI-x64
-        path: win/CS/HandBrakeWPF/bin/HandBrake/HandBrake*.exe
-
-    - name: Upload HandBrake ZIP
-      uses: actions/upload-artifact@v7
-      with:
-        name: HandBrake-Win_GUI-x64-Zip
-        path: win/CS/HandBrakeWPF/bin/*-Win_GUI.zip
-
-  build_gui_arm:
-    name: Windows UI ARM
-    runs-on: windows-2022
-    needs: [build_mingw_arm]
-    env:
-      SigningCertificate: ${{ secrets.HandBrakeTeam_SignFile }}
-
+  fixture:
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v6
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -loglevel error -f lavfi -i color=black:s=640x360:r=24:d=5 -c:v libx264 -preset ultrafast sample.mp4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sample
+          path: sample.mp4
 
-    - name: Download LibHandBrake_ARM64
-      uses: actions/download-artifact@v8
-      with:
-       name: LibHandBrake_ARM64
-       path: win/CS/HandBrakeWPF/bin/publish
-
-    - name: Import the Signing Cert
-      run: |
-        $ErrorView = "NormalView"
-        if (-NOT ($env:SigningCertificate -eq '')) {
-          $pfx_cert_byte = [System.Convert]::FromBase64String("${{ secrets.HandBrakeTeam_Pfx }}")
-          $currentDirectory = Get-Location
-          $certificatePath = Join-Path -Path $currentDirectory -ChildPath $env:SigningCertificate
-          $certPassword = ConvertTo-SecureString -String ${{ secrets.HandBrakeTeam_pfx_pwd }} -Force –AsPlainText
-          [IO.File]::WriteAllBytes("$certificatePath", $pfx_cert_byte)
-          cp $certificatePath win\cs\
-        }
-
-    - name: Setup .NET 10
-      uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: "10.0.x"
-
-    - name: Add NSIS to PATH
-      shell: pwsh
-      run: Add-Content -Path $env:GITHUB_PATH -Value "C:\Program Files (x86)\NSIS"
-
-    - name: Build Windows GUI
-      shell: pwsh
-      run: |
-        dotnet msbuild win\cs\build.xml /t:arm64 /p:PfxFile=$env:SigningCertificate /p:PfxPwd=${{ secrets.HandBrakeTeam_pfx_pwd }} /p:SignTimestampServer=http://time.certum.pl/
-
-    - name: Prepare Package
-      run: |
-        echo "Setting up context"
-        dir
-        git rev-parse --short HEAD > gitHash.txt
-        set /p gitHash=<gitHash.txt
-        set FILENAME=HandBrake-%gitHash%-arm64-Win_GUI.exe
-        set FILENAMEZIP=HandBrake-%gitHash%-arm64-Win_GUI.zip
-        echo %FILENAME%
-        echo %FILENAMEZIP%
-        echo "Renaming Windows Installer file"
-        cd win/CS/HandBrakeWPF/bin/publish/
-        dir
-        move HandBrake-*-Win_GUI.exe %FILENAME%
-        dir
-        cd ..
-        dir
-        echo "Creating Zip Package"
-        rmdir /q /s Debug
-        move publish HandBrake
-        7z a %FILENAMEZIP% * -x!Release\ -x!HandBrake\%FILENAME% -x!HandBrake\*.nsi -x!HandBrake\*.config -x!*HandBrake\*.xml -x!*HandBrake\*.pdb -x!*HandBrake\*.bmp  -x!HandBrake\*.zip -x!HandBrake\*.bz2 -x!HandBrake\*.msi -mx9
-        dir
-        cd ../../../../
-        dir
-      shell: cmd
-
-    - name: Upload HandBrake Installer
-      uses: actions/upload-artifact@v7
-      with:
-        name: HandBrake-Win_GUI-ARM64
-        path: win/CS/HandBrakeWPF/bin/HandBrake/HandBrake*.exe
-
-    - name: Upload HandBrake ZIP
-      uses: actions/upload-artifact@v7
-      with:
-        name: HandBrake-Win_GUI-ARM64-Zip
-        path: win/CS/HandBrakeWPF/bin/*-Win_GUI.zip
-
+  smoke:
+    needs: [fixture, build_gui]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: x64
+            cli: HandBrakeCLI
+            runner: windows-2025
+          - rid: arm64
+            cli: HandBrakeCLI_ARM64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/download-artifact@v8
+        with:
+          name: KiwiEncoder-${{ matrix.rid }}
+          path: setup
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.cli }}
+          path: cli
+      - uses: actions/download-artifact@v8
+        with:
+          name: sample
+      - shell: pwsh
+        run: |
+          dotnet --list-runtimes
+          $installer = (Get-ChildItem setup/*.exe).FullName
+          ./test/watermark/windows.ps1 -Installer $installer -Cli cli/HandBrakeCLI.exe -Source sample.mp4
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: encode-${{ matrix.rid }}
+          path: result.mp4
