@@ -26,12 +26,12 @@ On Apple Silicon with an Apple AVE HEVC encoder run `python3 test/watermark/run.
 
 Use an existing valid CA bundle for SSL_CERT_FILE or leave it unset if Python already trusts the download hosts. Homebrew paths differ on Intel. Have ample space for Xcode caches, toolchains, downloaded archives and build intermediates. For a preset template change regenerate the embedded header with scripts/build-presets.sh before building.
 
-The Apple Silicon outputs are `build/xroot/FrameMark.app`, `build/xroot/HandBrakeCLI`, `build/FrameMark.dmg` and `build/FrameMark.dmg.sha256`. Use a clean checkout of the release tag `framemark-v0.1.0` for the prerelease. Packaging refuses to overwrite a disk image or checksum. The staging directory contains the application, GPL notices, authors and a link to the checked-out commit. Commit source changes before packaging.
+The Apple Silicon outputs are `build/xroot/FrameMark.app`, `build/xroot/HandBrakeCLI`, `build/FrameMark-0.1.1.dmg` and `build/FrameMark-0.1.1.dmg.sha256`. Use a clean checkout of the release tag `framemark-v0.1.1` for the prerelease. Packaging refuses to overwrite a disk image or checksum. The staging directory contains the application, GPL notices, authors and a link to the checked-out commit. Commit source changes before packaging.
 
 ```sh
 codesign --verify --deep --strict --verbose build/xroot/FrameMark.app
-(cd build && shasum -a 256 -c FrameMark.dmg.sha256)
-hdiutil verify build/FrameMark.dmg
+(cd build && shasum -a 256 -c FrameMark-0.1.1.dmg.sha256)
+hdiutil verify build/FrameMark-0.1.1.dmg
 ```
 
 ## Local build provenance

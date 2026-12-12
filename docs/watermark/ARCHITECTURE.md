@@ -41,3 +41,9 @@ A software frame uses hb_blend, including when VideoToolbox is selected for enco
 ## Boundaries
 
 The compositor caps the layer count at 64 and the sum of rendered layer areas at 33,554,432 pixels per filter. Oversized layers shrink to fit. Anchors and custom positions clamp to the output raster. Non-square-pixel display scaling happens after composition. HDR image brightness is not color-managed to a target display luminance. Static HDR metadata tests do not establish Dolby Vision or HDR10+ correctness.
+
+## Non-square pixels in 0.1.1
+
+The watermark compositor sizes the logo in display space and divides its width by job PAR before fitting and placing it in the storage frame. Relative width uses display width. Custom coordinates and margins retain their existing storage units.
+
+libhb/rendersub.c renders subtitles earlier in the chain. It accounts for the ratio of horizontal to vertical scaling from the cropped, rotated frame to the resized content, excluding padding. It applies the inverse display stretch through libass and adjusts bitmap cue width around its center relative to source PAR. Soft subtitle streams remain player-controlled. ASS scripts with explicit LayoutRes or styling can impose their own geometry.

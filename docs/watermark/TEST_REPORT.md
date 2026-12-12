@@ -1,3 +1,9 @@
+# FrameMark 0.1.1 validation on 2026-12-12
+
+Reproduced the stretch on the 0.1.0 binary using 1920×1080 storage, 2592×1080 display and a 27:20 pixel aspect ratio. Before the fix the square measured 162×162 in storage, yielding about 219×162 on display. The corrected 120×162 storage overlay displays at 162×162. The Myanmar SRT cue measured 193×41 in storage, about 261×41 on display versus 259×41 on the square-pixel reference. Both CPU and VideoToolbox blending gave the same bounds with HEVC 10-bit. A synthetic PGS square also measured 162×162 after display scaling at a gray threshold of 127.
+
+The expanded test/watermark/run.py --videotoolbox suite passed for 1:1, 27:20 and 4:5, including a 2592×1080 HBCore preview. During test development the preview harness initially reused the wrong fixture and then picked automatic storage dimensions. Explicit 1920×1080 storage and separate fixtures resolved those assertions. Checked packaged localization values with plutil. No old app name remained in the inspected strings. Checked the signature, disk image and SHA-256. These tests used synthetic inputs, not a full episode. No new long-duration test or full manual UI walkthrough for this patch. The distribution limitations below still apply.
+
 # FrameMark 0.1.0 validation on 2026-12-12
 
 Apple M2, arm64, macOS 26, Xcode 26.3. This prerelease uses ten locally compiled Metal libraries. The first prototype measurements below used precompiled libraries.

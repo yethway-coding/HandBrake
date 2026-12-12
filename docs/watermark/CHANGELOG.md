@@ -1,5 +1,11 @@
 # Watermark branch history
 
+## FrameMark 0.1.1 prerelease
+
+- Corrected display proportions for watermarks and burned subtitle cues on anamorphic output.
+- Updated app titles, menus, prompts, activity logs and localized interface strings to FrameMark. Retained upstream attribution.
+- Added non-square-pixel preview and HEVC 10-bit tests and versioned disk image names.
+
 ## 2026-12-12
 
 - Based the macOS branch on upstream tag 1.11.2, commit 9eb6c936803e8b071035b1a77662cb0db58441ea. Kept original copyright and license files.
