@@ -171,7 +171,7 @@ static watermark_image_t load_image(const char *path, int limit)
     img->uninitialize = SUCCEEDED(hr);
     if ((FAILED(hr) && hr != RPC_E_CHANGED_MODE) ||
         !MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, name, len) ||
-        name[1] != L':' || (name[2] != L'\' && name[2] != L'/') ||
+        name[1] != L':' || (name[2] != L'\\' && name[2] != L'/') ||
         FAILED(CoCreateInstance(&CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER,
                                 &IID_IWICImagingFactory, (void **)&img->factory)) ||
         FAILED(IWICImagingFactory_CreateDecoderFromFilename(img->factory, name, NULL,

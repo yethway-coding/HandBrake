@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: kiwi-windows-0.1.2-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build_mingw_arm:
@@ -47,7 +47,7 @@ jobs:
     - name: Setup Cargo-C Toolchain
       if: steps.windows-cargo-c-toolchain.outputs.cache-hit != 'true'
       run: |
-        cargo install cargo-c --locked
+        cargo install cargo-c --locked --debug
 
     - name: Build CLI and LibHB
       run: |
@@ -113,7 +113,7 @@ jobs:
     - name: Setup Cargo-C Toolchain
       if: steps.windows-cargo-c-toolchain.outputs.cache-hit != 'true'
       run: |
-        cargo install cargo-c --locked
+        cargo install cargo-c --locked --debug
 
     - name: Build CLI and LibHB
       run: |
@@ -161,6 +161,7 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH += ";C:\Program Files (x86)\NSIS"
+          if (!(Get-Command makensis -ErrorAction SilentlyContinue)) { choco install nsis -y }
           ./win/CS/Package-Kiwi.ps1 -Rid ${{ matrix.rid }} -Engine native/${{ matrix.library }} -Output build/installer
       - uses: actions/upload-artifact@v7
         with:
