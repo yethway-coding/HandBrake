@@ -32,7 +32,7 @@ try {
     Write-Host "Main window $($app.MainWindowTitle)"
     if (!$app.MainWindowHandle -or !$app.Responding) { throw "GUI failed to launch" }
     if ($app.MainWindowTitle -notmatch 'Kiwi Encoder|sample.mp4') { throw "Unexpected GUI title" }
-    & "$PSScriptRoot/worker.ps1" -Owner $app -Source $inputPath -Image $icon.Path
+    & "$PSScriptRoot/worker.ps1" -Owner $app -Source "$env:GITHUB_WORKSPACE/motion.mp4" -Image "$env:GITHUB_WORKSPACE/logo.jpg"
 }
 finally {
     Pop-Location

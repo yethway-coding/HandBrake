@@ -23,11 +23,11 @@ try {
         EncodeJob=@{
             Source=@{Path=$Source; Title=1; Angle=1; Range=@{Type='chapter'; Start=1; End=1}}
             Destination=@{File=$output; Mux='av_mp4'}
-            Audio=@{AudioList=@(); CopyMask=@(); FallbackEncoder='av_aac'}
+            Audio=@{AudioList=@(@{Track=0; Encoder="av_aac"; Bitrate=160; Mixdown=4; Samplerate=0}); CopyMask=@(); FallbackEncoder='av_aac'}
             Subtitle=@{SubtitleList=@(); Search=@{Enable=$false}}
             PAR=@{Num=1; Den=1}
             Filters=@{FilterList=@(@{ID=34; Settings=@{layers=@(@{
-                path=$Image; enabled=$true; width=80; height=80; scale=100; position=2
+                path=$Image; enabled=$true; width=4000; height=2667; scale=2; position=2
                 marginX=16; marginY=16; opacity=100; entire=$true; lock=$true
             })}})}
             Video=@{Encoder='x264'; Preset='medium'; Profile='main'; Level='3.1'; Quality=21}

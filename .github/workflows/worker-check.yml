@@ -50,10 +50,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           ffmpeg -loglevel error -f lavfi -i color=black:s=640x360:r=24:d=5 -c:v libx264 -preset ultrafast sample.mp4
+          ffmpeg -loglevel error -f lavfi -i "testsrc2=s=1280x720:r=24000/1001:d=40,drawbox=x=1150:y=0:w=130:h=100:color=black:t=fill" -f lavfi -i sine=d=40:r=48000 -c:v libx264 -preset ultrafast -crf 28 -c:a aac motion.mp4
+          ffmpeg -loglevel error -f lavfi -i color=white:s=4000x2667,format=yuv444p -frames:v 1 logo.jpg
       - uses: actions/upload-artifact@v7
         with:
           name: sample
-          path: sample.mp4
+          path: |
+            sample.mp4
+            motion.mp4
+            logo.jpg
 
   smoke:
     needs: [fixture, build_gui]
