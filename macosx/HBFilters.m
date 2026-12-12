@@ -1091,6 +1091,7 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
         copy->_deblockTune = [_deblockTune copy];
         copy->_deblockCustomString = [_deblockCustomString copy];
 
+        copy->_watermarks = _watermarks;
         copy->_grayscale = _grayscale;
 
         copy->_colorspace = [_colorspace copy];

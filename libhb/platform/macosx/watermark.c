@@ -201,6 +201,15 @@ static int watermark_init(hb_filter_object_t *filter, hb_filter_init_t *init)
                        init->pix_fmt, init->chroma_location, init->color_range, AV_PIX_FMT_YUVA444P))
         goto fail;
     double duration = job_duration(init->job);
+    hb_job_t *job = init->job;
+    int still = hb_dict_get_int(filter->settings, "preview");
+    int index = still ? still : job->start_at_preview;
+    if (index > 0)
+    {
+        int points = still ? job->title->preview_count : job->seek_points;
+        int disc = job->title->type == HB_DVD_TYPE || job->title->type == HB_BD_TYPE;
+        pv->offset = (index - 1 + disc) * (job->title->duration / 90000.) / (points + 1.);
+    }
     size_t remaining = 32 * 1024 * 1024;
     for (int i = 0; i < count; i++)
     {

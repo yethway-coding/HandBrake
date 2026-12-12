@@ -848,6 +848,10 @@ hb_image_t * hb_get_preview(hb_handle_t * h, hb_dict_t * job_dict,
         filter = hb_list_item(list_filter, ii);
         switch (filter->id)
         {
+            case HB_FILTER_WATERMARK:
+                // Scan JPEGs do not retain the source PTS. Match scan.c seek fractions.
+                hb_dict_set(filter->settings, "preview", hb_value_int(picture + 1));
+                break;
             case HB_FILTER_AVFILTER:
             case HB_FILTER_CROP_SCALE:
             case HB_FILTER_PAD:
