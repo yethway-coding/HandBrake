@@ -1,9 +1,14 @@
 """Run from repository root after building the macOS app. Requires ffmpeg."""
+import argparse
 import json
 import subprocess
 import tempfile
 from pathlib import Path
 
+parser = argparse.ArgumentParser()
+parser.add_argument('--videotoolbox', action='store_true',
+                    help='also require hardware HEVC, AAC passthrough and Myanmar SRT burn-in')
+options = parser.parse_args()
 root = Path.cwd()
 cli = root / 'build/xroot/HandBrakeCLI'
 
@@ -29,16 +34,19 @@ def compile_test(name, *extra):
         '-o', tmp / name)
 
 
-def encode(name, layers, fail=False):
+def encode(name, layers, fail=False, extra=()):
     preset['PresetList'][0]['PictureWatermarks'] = json.dumps(layers)
     config = tmp / (name + '.json')
     config.write_text(json.dumps(preset))
     output = tmp / (name + '.mp4')
     result = subprocess.run([cli, '--preset-import-file', config, '-Z', 'WM',
                              '-i', video, '-o', output, '--min-duration', '0',
-                             '--crop', '0:0:0:0', '-E', 'copy:aac'],
+                             '--crop', '0:0:0:0', '-E', 'copy:aac', *extra],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     assert result.returncode == (3 if fail else 0), result.stdout[-2000:]
+    if 'vt_h265' in extra:
+        for marker in (b'videoencoder.ave.hevc', b'AAC Passthru', b'0 decoder errors'):
+            assert marker in result.stdout, result.stdout[-2000:]
     return output
 
 
@@ -71,6 +79,30 @@ with tempfile.TemporaryDirectory(dir=root / 'build') as folder:
                                   entire=False, start=.5, end=3.5, fadeIn=1, fadeOut=1)])
     samples = [pixel(timed, 145, 135, t)[2] for t in (.2, 1, 2, 3, 3.8)]
     assert samples[0] < samples[1] < samples[2] > samples[3] > samples[4], samples
+    if options.videotoolbox:
+        subtitle = tmp / 'sample.srt'
+        subtitle.write_text('1\n00:00:00,200 --> 00:00:03,800\nမြန်မာစာ စမ်းသပ်ခြင်း\n',
+                            encoding='utf-8')
+        vt = ('-e', 'vt_h265', '--encoder-preset', 'speed', '--disable-hw-decoding')
+        control = encode('no-subtitles', [red, blue], extra=vt)
+        hardware = encode('hevc', [red, blue], extra=vt + (
+            '--srt-file', subtitle, '--srt-codeset', 'UTF-8', '--srt-burn=1'))
+
+        def subtitle_region(path):
+            return ffmpeg('-ss', '2', '-i', path, '-vf', 'crop=800:160:240:560',
+                          '-frames:v', '1', '-pix_fmt', 'gray', '-f', 'rawvideo', '-')
+
+        # Check for visible burn-in independently of the two logo regions.
+        pair = zip(subtitle_region(control), subtitle_region(hardware))
+        changed = sum(abs(a - b) > 80 for a, b in pair)
+        assert changed > 200, changed
+        assert 85 < pixel(hardware, 345, 130, 2)[0] < 170
+        assert pixel(hardware, 1210, 650, 2)[2] > 220
+
+        def audio_hash(path):
+            return ffmpeg('-i', path, '-map', '0:a:0', '-c', 'copy', '-f', 'hash', '-')
+
+        assert audio_hash(off) == audio_hash(hardware)
     encode('missing', [dict(red, path=str(tmp / 'missing.png'))], True)
     (tmp / 'invalid.png').write_bytes(b'invalid')
     encode('invalid', [dict(red, path=str(tmp / 'invalid.png'))], True)
