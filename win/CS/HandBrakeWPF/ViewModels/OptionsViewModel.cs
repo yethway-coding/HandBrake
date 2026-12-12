@@ -1193,7 +1193,7 @@ namespace HandBrakeWPF.ViewModels
 
         /* About HandBrake */
 
-        public string Version { get; } = string.Format("{0}", HandBrakeVersionHelper.GetVersion());
+        public string Version { get; } = "0.1.2";
 
         public string UpdateMessage
         {
@@ -1526,7 +1526,7 @@ namespace HandBrakeWPF.ViewModels
             this.CheckForUpdatesAllowed = true;
             this.CheckForUpdates = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.UpdateStatus);
             this.CheckForUpdatesFrequency = (UpdateCheck)this.userSettingService.GetUserSetting<int>(UserSettingConstants.DaysBetweenUpdateCheck);
-            if (Portable.IsPortable() && !Portable.IsUpdateCheckEnabled())
+            if (!Portable.IsUpdateCheckEnabled())
             {
                 this.CheckForUpdates = false;
                 this.CheckForUpdatesAllowed = false;

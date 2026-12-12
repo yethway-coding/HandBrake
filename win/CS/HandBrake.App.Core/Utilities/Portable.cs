@@ -132,7 +132,8 @@ namespace HandBrake.App.Core.Utilities
 
         public static bool IsUpdateCheckEnabled()
         {
-            return GetBooleanValue("update.check", true);
+            // The upstream feed distributes a different product.
+            return false;
         }
 
         public static bool IsHardwareEnabled()

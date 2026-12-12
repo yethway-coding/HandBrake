@@ -49,9 +49,9 @@ namespace HandBrakeWPF.Services
         /// </param>
         public void PerformStartupUpdateCheck(Action<UpdateCheckInformation> callback)
         {
-            if (Portable.IsPortable() && !Portable.IsUpdateCheckEnabled())
+            if (!Portable.IsUpdateCheckEnabled())
             {
-                return; // Disable Update Check for Portable Mode.
+                return; // Do not offer upstream binaries to the fork.
             }
 
             // Make sure it's running on the calling thread

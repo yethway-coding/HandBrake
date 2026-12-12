@@ -304,7 +304,7 @@ per decidere come allocare la frequenza dei bit.</value>
 Il VFR non è compatibile con tutti i riproduttori video.</value>
   </data>
   <data name="MainView_WhenDone" xml:space="preserve">
-    <value>Al completamento della coda Handbrake eseguirà la seguente azione.</value>
+    <value>Al completamento della coda Kiwi Encoder eseguirà la seguente azione.</value>
   </data>
   <data name="MainView_Browse" xml:space="preserve">
     <value>Premi sfoglia per selezionare un nuovo percorso di destinazione ed il nome del file della codifica.</value>
@@ -329,7 +329,7 @@ Sovrascrivono tutte le opzioni di codifica. Le opzioni possono comunque essere m
   <data name="SourceSelection_TitleSpecific" xml:space="preserve">
     <value>Alcune Sorgenti potrebbero contenere più di una clip video, oppure una collana di Titoli. Fonti da DVD o Blu-Ray spesso sono composte da vari Titoli.
 
-Se desideri codificare un Titolo specifico puoi inserirlo qui: HandBrake scansionerà solo quel Titolo invece di tutto il file sorgente. Altrimenti, lasciare lo spazio vuoto.</value>
+Se desideri codificare un Titolo specifico puoi inserirlo qui: Kiwi Encoder scansionerà solo quel Titolo invece di tutto il file sorgente. Altrimenti, lasciare lo spazio vuoto.</value>
   </data>
   <data name="FilterView_CustomDenoiseParams" xml:space="preserve">
     <value>Parametri Personalizzati di Riduzione del Rumore.

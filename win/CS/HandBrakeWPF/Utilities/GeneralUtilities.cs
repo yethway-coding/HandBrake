@@ -94,7 +94,7 @@ namespace HandBrakeWPF.Utilities
                 }
             }
            
-            logHeader.AppendLine(string.Format("HandBrake {0}", HandBrakeVersionHelper.GetVersion()));
+            logHeader.AppendLine(string.Format("Kiwi Encoder {0}", HandBrakeVersionHelper.GetVersion()));
             logHeader.AppendLine(string.Format("OS: {0}", Environment.OSVersion));
             logHeader.AppendLine(string.Format("CPU: {0}", SystemInfo.GetCpu));
             logHeader.AppendLine(string.Format("Ram: {0} MB, ", SystemInfo.TotalPhysicalMemory));
@@ -137,7 +137,7 @@ namespace HandBrakeWPF.Utilities
         /// </returns>
         public static bool IsPidACurrentHandBrakeInstance(int id)
         {
-            List<int> ids = Process.GetProcessesByName("HandBrake").Select(process => process.Id).ToList();
+            List<int> ids = Process.GetProcessesByName("KiwiEncoder").Select(process => process.Id).ToList();
             return ids.Contains(id);
         }
     }

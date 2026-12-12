@@ -1041,15 +1041,14 @@ namespace HandBrakeWPF.ViewModels
 
         public void CheckForUpdates()
         {
-            OpenOptionsScreenCommand command = new OpenOptionsScreenCommand();
-            command.Execute(OptionsTab.Updates);
+            Process.Start("explorer.exe", "https://github.com/yethway-coding/HandBrake/releases");
         }
         
         public void NightlyUpdate()
         {
             try
             {
-                Process.Start("explorer.exe", "https://github.com/HandBrake/HandBrake-snapshots");
+                Process.Start("explorer.exe", "https://github.com/yethway-coding/HandBrake/releases");
             }
             catch (Exception exc)
             {

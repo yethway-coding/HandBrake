@@ -56,7 +56,7 @@ namespace HandBrakeWPF.Views
 
             if (minimiseToTray)
             {
-                StreamResourceInfo streamResourceInfo = Application.GetResourceStream(new Uri("pack://application:,,,/handbrakepineapple.ico"));
+                StreamResourceInfo streamResourceInfo = Application.GetResourceStream(new Uri("pack://application:,,,/KiwiEncoder.ico"));
                 if (streamResourceInfo != null)
                 {
                     Stream iconStream = streamResourceInfo.Stream;

@@ -8,19 +8,20 @@
     <PackageId>HandBrake</PackageId>
     <Authors>HandBrake Team</Authors>
     <Company>HandBrake Team</Company>
-    <Product>HandBrake</Product>
+    <Product>Kiwi Encoder</Product>
     <Copyright>Copyright © 2003-2026 HandBrake Team</Copyright>
-    <Description>HandBrake is an open-source, GPL-licensed, multiplatform,video transcoder.</Description>
+    <Description>Kiwi Encoder is an open-source, GPL-licensed, multiplatform,video transcoder.</Description>
     <PackageProjectUrl>https://handbrake.fr</PackageProjectUrl>
     <RepositoryUrl>https://github.com/HandBrake/HandBrake</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <AssemblyVersion>1.11.2.0</AssemblyVersion>
-    <Version>1.11.2</Version>
+    <AssemblyVersion>0.1.2.0</AssemblyVersion>
+    <Version>0.1.2</Version>
     <Platforms>AnyCPU</Platforms>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <ApplicationIcon>handbrakepineapple.ico</ApplicationIcon>
+    <ApplicationIcon>KiwiEncoder.ico</ApplicationIcon>
     <StartupObject />
-    <AssemblyName>HandBrake</AssemblyName>
+    <AssemblyName>KiwiEncoder</AssemblyName>
+    <RootNamespace>HandBrakeWPF</RootNamespace>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <LangVersion>latest</LangVersion>
@@ -48,7 +49,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="handbrakepineapple.ico" />
+    <None Remove="KiwiEncoder.ico" />
     <None Remove="public.4096.key" />
     <None Remove="Views\Images\close_no_ring.png" />
     <None Remove="Views\Images\Dark\Reorder.png" />
@@ -73,7 +74,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="handbrakepineapple.ico" />
+    <Resource Include="KiwiEncoder.ico" />
     <Resource Include="Views\Images\close64.png" />
     <Resource Include="Views\Images\close64_dark.png" />
     <Resource Include="Views\Images\close_no_ring.png" />

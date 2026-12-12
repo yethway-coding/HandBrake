@@ -60,9 +60,9 @@ namespace HandBrakeWPF
 
         private void Init(StartupEventArgs e)
         {
-            if (!SystemInfo.IsArmDevice && !File.Exists("hb.dll") && !File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "hb.dll")))
+            if (!File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "hb.dll")))
             {
-                MessageBox.Show("hb.dll file not found. Application will not run correctly without this. Please re-install HandBrake.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("hb.dll file not found. Application will not run correctly without this. Please re-install Kiwi Encoder.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 this.Shutdown();
                 Environment.Exit(-1);
                 return;
@@ -197,7 +197,7 @@ namespace HandBrakeWPF
         
         private static void CheckForUpdateCheckPermission(IUserSettingService userSettingService)
         {
-            if (Portable.IsPortable() && !Portable.IsUpdateCheckEnabled())
+            if (!Portable.IsUpdateCheckEnabled())
             {
                 return; // If Portable Mode has disabled it, don't bother the user. Just accept it's disabled. 
             }

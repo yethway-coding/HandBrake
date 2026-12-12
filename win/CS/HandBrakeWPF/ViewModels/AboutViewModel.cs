@@ -35,7 +35,7 @@ namespace HandBrakeWPF.ViewModels
         {
             get
             {
-                return string.Format("{0}", HandBrakeVersionHelper.GetVersion());
+                return "0.1.2";
             }
         }
 

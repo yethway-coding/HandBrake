@@ -43,7 +43,7 @@ namespace HandBrakeWPF.Views
 
         private void GithubWebsite_OnRequestNavigate(object sender, RequestNavigateEventArgs e)
         {
-            Process.Start("explorer.exe", "https://github.com/HandBrake/HandBrake/issues");
+            Process.Start("explorer.exe", "https://github.com/yethway-coding/HandBrake/issues");
         }
 
         private void DocWebsite_OnRequestNavigate(object sender, RequestNavigateEventArgs e)
@@ -58,7 +58,7 @@ namespace HandBrakeWPF.Views
 
         private void GithubReleaseNotes_OnRequestNavigate_OnRequestNavigate(object sender, RequestNavigateEventArgs e)
         {
-            Process.Start("explorer.exe", "https://github.com/HandBrake/HandBrake/releases");
+            Process.Start("explorer.exe", "https://github.com/yethway-coding/HandBrake/releases");
         }
     }
 }

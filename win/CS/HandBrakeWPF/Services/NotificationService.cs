@@ -57,7 +57,7 @@ namespace HandBrakeWPF.Services
 
                 ToastNotification notification = new ToastNotification(toast.GetXml());
                 notification.ExpirationTime = DateTime.Now.AddDays(1);
-                notification.Group = "HandBrake";
+                notification.Group = "Kiwi Encoder";
                 notification.Tag = this.id.ToString();
 
                 if (this.notifier != null)
