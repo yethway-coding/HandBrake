@@ -14,6 +14,7 @@ struct hb_filter_private_s
 {
     hb_blend_object_t blend;
     double offset;
+    int still;
     int count;
     layer_t layers[];
 };
@@ -204,6 +205,7 @@ static int watermark_init(hb_filter_object_t *filter, hb_filter_init_t *init)
     double duration = job_duration(init->job);
     hb_job_t *job = init->job;
     int still = hb_dict_get_int(filter->settings, "preview");
+    pv->still = still != 0;
     int index = still ? still : job->start_at_preview;
     if (index > 0)
     {
@@ -235,7 +237,8 @@ static int watermark_work(hb_filter_object_t *filter, hb_buffer_t **in, hb_buffe
     *out = frame;
     if (frame->s.flags & HB_BUF_FLAG_EOF)
         return HB_FILTER_DONE;
-    double t = pv->offset + frame->s.start / 90000.;
+    // A scan JPEG has no timestamp. Its scan index is its only clock.
+    double t = pv->offset + (pv->still ? 0. : frame->s.start / 90000.);
     for (int i = 0; i < pv->count; i++)
     {
         layer_t *l = &pv->layers[i];
