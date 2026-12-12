@@ -489,7 +489,7 @@
                 <menuItem title="Help" id="1431">
                     <menu key="submenu" title="Help" id="1429">
                         <items>
-                            <menuItem title="HandBrake Website" id="1432">
+                            <menuItem title="FrameMark Website" id="1432">
                                 <connections>
                                     <action selector="openHomepage:" target="6lr-Yy-GMc" id="KTB-6B-jIe"/>
                                 </connections>

@@ -640,7 +640,7 @@ static void powerSourceCallback(void *context)
         return;
     }
 
-    CFStringRef reasonForActivity= CFSTR("HandBrake is currently scanning and/or encoding");
+    CFStringRef reasonForActivity= CFSTR("FrameMark is currently scanning and/or encoding");
 
     IOReturn success = IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleSystemSleep,
                                                    kIOPMAssertionLevelOn, reasonForActivity, &_assertionID);

@@ -46,7 +46,7 @@
         [HBOutputRedirect.stdoutRedirect addListener:self queue:dispatch_get_main_queue()];
 
         // Redirect the output to a file on the disk.
-        NSURL *outputLogURL = [HBUtilities.appSupportURL URLByAppendingPathComponent:@"HandBrake-activitylog.txt" isDirectory:NO];
+        NSURL *outputLogURL = [HBUtilities.appSupportURL URLByAppendingPathComponent:@"FrameMark-activitylog.txt" isDirectory:NO];
         if (outputLogURL)
         {
             _outputWriter = [[HBOutputFileWriter alloc] initWithFileURL:outputLogURL];
@@ -99,7 +99,7 @@
 - (void)writeHeader
 {
     NSDictionary *infoDict = NSBundle.mainBundle.infoDictionary;
-    NSString *versionStringFull = [NSString stringWithFormat:@"Handbrake Version: %@ (%@)", infoDict[@"CFBundleShortVersionString"], infoDict[@"CFBundleVersion"]];
+    NSString *versionStringFull = [NSString stringWithFormat:@"FrameMark Version: %@ (%@)", infoDict[@"CFBundleShortVersionString"], infoDict[@"CFBundleVersion"]];
     [HBUtilities writeToActivityLog:"%s", versionStringFull.UTF8String];
 }
 

@@ -404,7 +404,7 @@
                                                         <menuItem title="Do Nothing" state="on" id="7Qh-m6-OUo"/>
                                                         <menuItem title="Put Computer To Sleep" tag="1" id="x7i-WX-w6l"/>
                                                         <menuItem title="Shut Down Computer" tag="2" id="2Js-R4-g0K"/>
-                                                        <menuItem title="Quit HandBrake" tag="3" id="7JH-3c-gwW"/>
+                                                        <menuItem title="Quit FrameMark" tag="3" id="7JH-3c-gwW"/>
                                                     </items>
                                                 </menu>
                                             </popUpButtonCell>

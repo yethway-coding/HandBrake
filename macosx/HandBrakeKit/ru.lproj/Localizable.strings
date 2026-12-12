@@ -405,7 +405,7 @@ HBFilters -> off display name */
 "The selected preset is invalid." = "Выбран некорректный пресет.";
 
 /* Preset -> import error reason */
-"The selected preset was created with a newer version of HandBrake." = "Выбранный пресет был создан в более новой версии HandBrake.";
+"The selected preset was created with a newer version of FrameMark." = "Выбранный пресет был создан в более новой версии FrameMark.";
 
 /* Title description */
 "Title %d, %@" = "Раздел %1$d, %2$@";

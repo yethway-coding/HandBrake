@@ -106,7 +106,7 @@ Touch bar */
 "Are you sure you want to permanently delete the selected presets?" = "您确定要彻底删除选定的预设吗？";
 
 /* Quit Alert -> message */
-"Are you sure you want to quit HandBrake?" = "您确定要退出 HandBrake 吗？";
+"Are you sure you want to quit FrameMark?" = "您确定要退出 FrameMark 吗？";
 
 /* Copy Protection Alert -> first button */
 "Attempt Scan Anyway" = "仍然尝试扫描";
@@ -241,16 +241,16 @@ Queue done notification failed message */
 "General" = "常规";
 
 /* Main Window -> title */
-"HandBrake" = "HandBrake";
+"FrameMark" = "FrameMark";
 
 /* Preview -> live preview alert message */
-"HandBrake can't open the preview." = "HandBrake 无法打开此预览。";
+"FrameMark can't open the preview." = "FrameMark 无法打开此预览。";
 
 /* Preview -> live preview alert informative text */
-"HandBrake can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "HandBrake 无法播放这种视频/音频/容器格式的组合。您想要在外部播放器中打开它吗？";
+"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "FrameMark 无法播放这种视频/音频/容器格式的组合。您想要在外部播放器中打开它吗？";
 
 /* Main Window -> Same as source destination open panel */
-"HandBrake does not have permission to write to this folder. To allow HandBrake to write to this folder, click \"Allow\"" = "HandBrake 没有写入此文件夹的权限。要允许 HandBrake 写入此文件夹，请单击“允许”";
+"FrameMark does not have permission to write to this folder. To allow FrameMark to write to this folder, click \"Allow\"" = "FrameMark 没有写入此文件夹的权限。要允许 FrameMark 写入此文件夹，请单击“允许”";
 
 /* Preferences -> Output Name Token */
 "Height" = "高度";
@@ -259,7 +259,7 @@ Queue done notification failed message */
 "Hide Sidebar" = "隐藏侧边栏";
 
 /* Quit Alert -> informative text */
-"If you quit HandBrake your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "如果您退出 HandBrake，当前正在编码的任务将在下次启动时重新加载到您的队列中。您确定要退出吗？";
+"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "如果您退出 FrameMark，当前正在编码的任务将在下次启动时重新加载到您的队列中。您确定要退出吗？";
 
 /* Import preset open panel title */
 "Import presets" = "导入预设";
@@ -359,7 +359,7 @@ Rename preset window -> name alert informative text */
 "Please enter a name." = "请输入一个名称。";
 
 /* Copy Protection Alert -> informative text */
-"Please note that HandBrake does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time HandBrake is run." = "请注意，HandBrake 不支持去除 DVD 光盘的防拷贝保护。如果您想要实现这一功能，请自行使用任意的第三方软件进行处理。此警告在每次运行 HandBrake 时只会显示一次。";
+"Please note that FrameMark does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time FrameMark is run." = "请注意，FrameMark 不支持去除 DVD 光盘的防拷贝保护。如果您想要实现这一功能，请自行使用任意的第三方软件进行处理。此警告在每次运行 FrameMark 时只会显示一次。";
 
 /* Queue Done Alert -> shut down second button
 Queue Done Alert -> sleep second button */
@@ -411,7 +411,7 @@ Queue window title */
 "Quit" = "退出";
 
 /* Queue Window When Done Toolbar Item */
-"Quit HandBrake" = "退出 HandBrake";
+"Quit FrameMark" = "退出 FrameMark";
 
 /* Touch bar */
 "Remaining Time" = "剩余时间";
@@ -620,10 +620,10 @@ Rename preset window -> name alert message */
 "You can't undo this action." = "您不能撤销此操作。";
 
 /* Queue Done Alert -> shut down informative text */
-"You have selected to shut down the computer after encoding. To turn off shut down, go to the HandBrake preferences." = "您已选择在编码完成后关闭计算机。若要取消关闭操作，请在 HandBrake 的首选项中进行设置。";
+"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences." = "您已选择在编码完成后关闭计算机。若要取消关闭操作，请在 FrameMark 的首选项中进行设置。";
 
 /* Queue Done Alert -> sleep informative text */
-"You have selected to sleep the computer after encoding. To turn off sleeping, go to the HandBrake preferences." = "您已选择在编码完成后让计算机进入睡眠状态。若要取消睡眠，请在 HandBrake 的首选项中进行设置。";
+"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences." = "您已选择在编码完成后让计算机进入睡眠状态。若要取消睡眠，请在 FrameMark 的首选项中进行设置。";
 
 /* Queue -> disk almost full alert informative text */
 "You need to make more space available on your destination disk." = "您需要在目标磁盘上腾出更多空间。";

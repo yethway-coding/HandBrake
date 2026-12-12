@@ -155,8 +155,8 @@
     if (self.queue.isEncoding)
     {
         NSAlert *alert = [[NSAlert alloc] init];
-        [alert setMessageText:NSLocalizedString(@"Are you sure you want to quit HandBrake?", @"Quit Alert -> message")];
-        [alert setInformativeText:NSLocalizedString(@"If you quit HandBrake your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?", @"Quit Alert -> informative text")];
+        [alert setMessageText:NSLocalizedString(@"Are you sure you want to quit FrameMark?", @"Quit Alert -> message")];
+        [alert setInformativeText:NSLocalizedString(@"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?", @"Quit Alert -> informative text")];
         [alert addButtonWithTitle:NSLocalizedString(@"Quit", @"Quit Alert -> first button")];
         [alert addButtonWithTitle:NSLocalizedString(@"Don't Quit", @"Quit Alert -> second button")];
         [alert.buttons[1] setKeyEquivalent:@"\E"];
@@ -370,7 +370,7 @@
 
 - (IBAction)openHomepage:(id)sender
 {
-    [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://handbrake.fr/"]];
+    [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"https://github.com/yethway-coding/HandBrake"]];
 }
 
 - (IBAction)openForums:(id)sender

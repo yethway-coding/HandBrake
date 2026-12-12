@@ -36,7 +36,7 @@
         _stderrRedirect = HBRedirect.stderrRedirect;
         _automaticallyPreventSleep = NO;
         _level = 1;
-        _name = @"HandBrakeXPC";
+        _name = @"FrameMarkXPC";
         _serviceName = @"com.yethway.FrameMarkXPCService";
     }
     return self;

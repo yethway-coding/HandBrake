@@ -14,7 +14,7 @@
 "6E4-AG-PEh.title" = "0";
 
 /* Class = "NSWindow"; title = "HandBrake"; ObjectID = "21"; */
-"21.title" = "HandBrake";
+"21.title" = "FrameMark";
 
 /* Class = "NSTabViewItem"; label = "Audio"; ObjectID = "1475"; */
 "1475.label" = "Аудио";
@@ -29,7 +29,7 @@
 "1539.ibShadowedToolTip" = "Имя исходного файла.";
 
 /* Class = "NSPopUpButton"; ibShadowedToolTip = "Title, or video clip, to encode. The longest title is selected by default.\n\nBlu-ray and DVD sources often have multiple titles, the longest of which is typically the main feature."; ObjectID = "1541"; */
-"1541.ibShadowedToolTip" = "Раздел в исходном файле или диске, предназначенный для кодирования. По умолчанию HandBrake выбирает самый длинный раздел, если их несколько.\n\nВидеофайлы обычно состоят из одного раздела, а Blu-ray и DVD часто содержат несколько. Как правило, раздел наибольшей длительности является основным содержимым диска.";
+"1541.ibShadowedToolTip" = "Раздел в исходном файле или диске, предназначенный для кодирования. По умолчанию FrameMark выбирает самый длинный раздел, если их несколько.\n\nВидеофайлы обычно состоят из одного раздела, а Blu-ray и DVD часто содержат несколько. Как правило, раздел наибольшей длительности является основным содержимым диска.";
 
 /* Class = "NSPopUpButton"; ibExternalAccessibilityDescription = "Start Chapter"; ObjectID = "1545"; */
 "1545.ibExternalAccessibilityDescription" = "Начальная глава";

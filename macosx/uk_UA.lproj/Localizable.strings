@@ -106,7 +106,7 @@ Touch bar */
 "Are you sure you want to permanently delete the selected presets?" = "Ви впевнені, що хочете назавжди видалити вибрані шаблони?";
 
 /* Quit Alert -> message */
-"Are you sure you want to quit HandBrake?" = "Ви впевнені, що хочете завершити HandBrake?";
+"Are you sure you want to quit FrameMark?" = "Ви впевнені, що хочете завершити FrameMark?";
 
 /* Copy Protection Alert -> first button */
 "Attempt Scan Anyway" = "Все одно спробуйте відсканувати";
@@ -241,16 +241,16 @@ Queue done notification failed message */
 "General" = "Загальні";
 
 /* Main Window -> title */
-"HandBrake" = "HandBrake";
+"FrameMark" = "FrameMark";
 
 /* Preview -> live preview alert message */
-"HandBrake can't open the preview." = "HandBrake не може відкрити огляд.";
+"FrameMark can't open the preview." = "FrameMark не може відкрити огляд.";
 
 /* Preview -> live preview alert informative text */
-"HandBrake can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "HandBrake не може відтворити це поєднання відео/аудіо/контейнерного формату. Ви хочете відкрити його у зовнішньому плеєрі?";
+"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "FrameMark не може відтворити це поєднання відео/аудіо/контейнерного формату. Ви хочете відкрити його у зовнішньому плеєрі?";
 
 /* Main Window -> Same as source destination open panel */
-"HandBrake does not have permission to write to this folder. To allow HandBrake to write to this folder, click \"Allow\"" = "HandBrake не має дозволу на запис до цієї теки. Щоб дозволити HandBrake запис до цієї теки, натисніть «Дозволити»";
+"FrameMark does not have permission to write to this folder. To allow FrameMark to write to this folder, click \"Allow\"" = "FrameMark не має дозволу на запис до цієї теки. Щоб дозволити FrameMark запис до цієї теки, натисніть «Дозволити»";
 
 /* Preferences -> Output Name Token */
 "Height" = "Висота";
@@ -259,7 +259,7 @@ Queue done notification failed message */
 "Hide Sidebar" = "Приховати бічну панель";
 
 /* Quit Alert -> informative text */
-"If you quit HandBrake your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "Якщо ви вийдете з HandBrake, ваше поточне перетворення буде додане у чергу при наступному запуску. Ви все одно хочете вийти?";
+"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "Якщо ви вийдете з FrameMark, ваше поточне перетворення буде додане у чергу при наступному запуску. Ви все одно хочете вийти?";
 
 /* Import preset open panel title */
 "Import presets" = "Імпорт шаблонів";
@@ -359,7 +359,7 @@ Rename preset window -> name alert informative text */
 "Please enter a name." = "Будь ласка, введіть ім'я.";
 
 /* Copy Protection Alert -> informative text */
-"Please note that HandBrake does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time HandBrake is run." = "Зверніть увагу, що HandBrake не підтримує зняття захисту від копіювання з DVD-дисків. За бажанням ви можете скористатися будь-яким іншим програмним забезпеченням сторонніх розробників для цієї функції. Це попередження буде показано лише один раз при кожному запуску HandBrake.";
+"Please note that FrameMark does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time FrameMark is run." = "Зверніть увагу, що FrameMark не підтримує зняття захисту від копіювання з DVD-дисків. За бажанням ви можете скористатися будь-яким іншим програмним забезпеченням сторонніх розробників для цієї функції. Це попередження буде показано лише один раз при кожному запуску FrameMark.";
 
 /* Queue Done Alert -> shut down second button
 Queue Done Alert -> sleep second button */
@@ -411,7 +411,7 @@ Queue window title */
 "Quit" = "Вийти";
 
 /* Queue Window When Done Toolbar Item */
-"Quit HandBrake" = "Вийти з HandBrake";
+"Quit FrameMark" = "Вийти з FrameMark";
 
 /* Touch bar */
 "Remaining Time" = "Час, що залишився";
@@ -620,10 +620,10 @@ Rename preset window -> name alert message */
 "You can't undo this action." = "Ви не можете скасувати цю дію.";
 
 /* Queue Done Alert -> shut down informative text */
-"You have selected to shut down the computer after encoding. To turn off shut down, go to the HandBrake preferences." = "Ви вибрали вимкнення комп'ютера після перетворення. Щоб скасувати вимкнення, перейдіть до налаштувань HandBrake.";
+"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences." = "Ви вибрали вимкнення комп'ютера після перетворення. Щоб скасувати вимкнення, перейдіть до налаштувань FrameMark.";
 
 /* Queue Done Alert -> sleep informative text */
-"You have selected to sleep the computer after encoding. To turn off sleeping, go to the HandBrake preferences." = "Ви вибрали режим сну комп'ютера після перетворення. Щоб вимкнути сплячий режим, перейдіть до налаштувань HandBrake.";
+"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences." = "Ви вибрали режим сну комп'ютера після перетворення. Щоб вимкнути сплячий режим, перейдіть до налаштувань FrameMark.";
 
 /* Queue -> disk almost full alert informative text */
 "You need to make more space available on your destination disk." = "Вам потрібно звільнити більше місця на диску призначення.";

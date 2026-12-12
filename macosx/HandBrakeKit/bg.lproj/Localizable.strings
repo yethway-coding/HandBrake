@@ -396,7 +396,7 @@ HBFilters -> off display name */
 "The selected preset is invalid." = "Избраният шаблон е невалиден.";
 
 /* Preset -> import error reason */
-"The selected preset was created with a newer version of HandBrake." = "Избраният шаблон е бил създаден с по-нова версия на HandBrake.";
+"The selected preset was created with a newer version of FrameMark." = "Избраният шаблон е бил създаден с по-нова версия на FrameMark.";
 
 /* Title description */
 "Title %d, %@" = "Заглавие %1$d, %2$@";

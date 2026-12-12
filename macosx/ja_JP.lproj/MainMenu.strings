@@ -17,19 +17,19 @@
 "29.title" = "メインメニュー";
 
 /* Class = "NSMenuItem"; title = "HandBrake"; ObjectID = "56"; */
-"56.title" = "HandBrake";
+"56.title" = "FrameMark";
 
 /* Class = "NSMenu"; title = "HandBrake"; ObjectID = "57"; */
-"57.title" = "HandBrake";
+"57.title" = "FrameMark";
 
 /* Class = "NSMenuItem"; title = "About HandBrake"; ObjectID = "58"; */
-"58.title" = "HandBrakeについて";
+"58.title" = "FrameMarkについて";
 
 /* Class = "NSMenuItem"; title = "Quit HandBrake"; ObjectID = "136"; */
-"136.title" = "HandBrakeを終了";
+"136.title" = "FrameMarkを終了";
 
 /* Class = "NSMenuItem"; title = "Hide HandBrake"; ObjectID = "971"; */
-"971.title" = "HandBrakeを隠す";
+"971.title" = "FrameMarkを隠す";
 
 /* Class = "NSMenuItem"; title = "Hide Others"; ObjectID = "973"; */
 "973.title" = "他を隠す";
@@ -62,7 +62,7 @@
 "1431.title" = "ヘルプ";
 
 /* Class = "NSMenuItem"; title = "HandBrake Website"; ObjectID = "1432"; */
-"1432.title" = "HandBrakeウェブサイト";
+"1432.title" = "FrameMarkウェブサイト";
 
 /* Class = "NSMenuItem"; title = "Online Community Forums"; ObjectID = "1433"; */
 "1433.title" = "オンラインコミュニティフォーラム";
@@ -170,7 +170,7 @@
 "2295.title" = "アクティビティ";
 
 /* Class = "NSMenuItem"; title = "HandBrake"; ObjectID = "2368"; */
-"2368.title" = "HandBrake";
+"2368.title" = "FrameMark";
 
 /* Class = "NSMenuItem"; title = "Select Default"; ObjectID = "2421"; */
 "2421.title" = "既定を選択";

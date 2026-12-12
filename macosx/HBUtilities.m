@@ -28,7 +28,7 @@ HB_OBJC_DIRECT_MEMBERS
 + (NSString *)handBrakeVersion
 {
     NSDictionary *infoDictionary = NSBundle.mainBundle.infoDictionary;
-    return [NSString stringWithFormat:@"Handbrake Version: %@ (%@)",
+    return [NSString stringWithFormat:@"FrameMark Version: %@ (%@)",
             infoDictionary[@"CFBundleShortVersionString"],
             infoDictionary[@"CFBundleVersion"]];
 }

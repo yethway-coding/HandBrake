@@ -208,16 +208,16 @@ Queue done notification failed message */
 "General" = "일반";
 
 /* Main Window -> title */
-"HandBrake" = "HandBrake";
+"FrameMark" = "FrameMark";
 
 /* Preview -> live preview alert message */
-"HandBrake can't open the preview." = "HandBrake 가 미리보기를 열 수 없습니다.";
+"FrameMark can't open the preview." = "FrameMark 가 미리보기를 열 수 없습니다.";
 
 /* Preview -> live preview alert informative text */
-"HandBrake can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "HandBrake 에서 이 비디오/오디오/파일 포맷 조합을 재생할 수 없습니다. 외부 플레이어에서 여시겠습니까?";
+"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "FrameMark 에서 이 비디오/오디오/파일 포맷 조합을 재생할 수 없습니다. 외부 플레이어에서 여시겠습니까?";
 
 /* Quit Alert -> informative text */
-"If you quit HandBrake your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "HandBrake 를 종료하면 다음 시작시에 진행 중인 인코딩을 대기열에 다시 읽어들입니다. 종료를 계속하시겠습니까?";
+"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "FrameMark 를 종료하면 다음 시작시에 진행 중인 인코딩을 대기열에 다시 읽어들입니다. 종료를 계속하시겠습니까?";
 
 /* Import preset open panel title */
 "Import presets" = "사전설정 가져오기";
@@ -333,7 +333,7 @@ Queue window title */
 "Quit" = "중단";
 
 /* Queue Window When Done Toolbar Item */
-"Quit HandBrake" = "HandBrake 종료";
+"Quit FrameMark" = "FrameMark 종료";
 
 /* Touch bar */
 "Remaining Time" = "남은 시간";
@@ -506,10 +506,10 @@ Rename preset window -> name alert message */
 "You can't undo this action." = "이 작업은 되돌릴 수 없습니다.";
 
 /* Queue Done Alert -> shut down informative text */
-"You have selected to shut down the computer after encoding. To turn off shut down, go to the HandBrake preferences." = "인코딩 완료후 컴퓨터 끄기를 선택하였습니다. 컴퓨터 끄기를 취소하려면 HandBrake 환경설정으로 이동하세요.";
+"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences." = "인코딩 완료후 컴퓨터 끄기를 선택하였습니다. 컴퓨터 끄기를 취소하려면 FrameMark 환경설정으로 이동하세요.";
 
 /* Queue Done Alert -> sleep informative text */
-"You have selected to sleep the computer after encoding. To turn off sleeping, go to the HandBrake preferences." = "인코딩 완료후 잠자기를 선택하셨습니다. 잠자기를 취소하려면 HandBrake 환경설정으로 이동하세요.";
+"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences." = "인코딩 완료후 잠자기를 선택하셨습니다. 잠자기를 취소하려면 FrameMark 환경설정으로 이동하세요.";
 
 /* Queue -> disk almost full alert informative text */
 "You need to make more space available on your destination disk." = "대상 디스크에 더 많은 공간이 필요합니다.";

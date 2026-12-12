@@ -94,7 +94,7 @@
         NSArray<NSString *> *titles = @[NSLocalizedString(@"Do Nothing", @"Queue Window When Done Toolbar Item"),
                                         NSLocalizedString(@"Put Computer to Sleep", @"Queue Window When Done Toolbar Item"),
                                         NSLocalizedString(@"Shut Down Computer", @"Queue Window When Done Toolbar Item"),
-                                        NSLocalizedString(@"Quit HandBrake", @"Queue Window When Done Toolbar Item")];
+                                        NSLocalizedString(@"Quit FrameMark", @"Queue Window When Done Toolbar Item")];
         NSString *label = NSLocalizedString(@"When Done", @"Queue Window When Done Toolbar Item");
         SEL action = @selector(setWhenDoneAction:);
 

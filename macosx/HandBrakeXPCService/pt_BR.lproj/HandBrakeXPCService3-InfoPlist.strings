@@ -1,6 +1,6 @@
 /* Bundle display name */
-"CFBundleDisplayName" = "HandBrakeXPCService";
+"CFBundleDisplayName" = "FrameMarkXPCService";
 
 /* Bundle name */
-"CFBundleName" = "HandBrakeXPCService3";
+"CFBundleName" = "FrameMarkXPCService3";
 

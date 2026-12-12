@@ -63,7 +63,7 @@
 
 - (void)writeHeaderForReason:(NSString *)reason
 {
-    [self write:[NSString stringWithFormat:@"HandBrake Activity Log for %@: %@\n%@\n",
+    [self write:[NSString stringWithFormat:@"FrameMark Activity Log for %@: %@\n%@\n",
                  reason,
                  [_formatter stringFromDate:[NSDate date]],
                  [HBUtilities handBrakeVersion]]];

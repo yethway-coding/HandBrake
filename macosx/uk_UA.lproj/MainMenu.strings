@@ -17,19 +17,19 @@
 "29.title" = "ГоловнеМеню";
 
 /* Class = "NSMenuItem"; title = "HandBrake"; ObjectID = "56"; */
-"56.title" = "HandBrake";
+"56.title" = "FrameMark";
 
 /* Class = "NSMenu"; title = "HandBrake"; ObjectID = "57"; */
-"57.title" = "HandBrake";
+"57.title" = "FrameMark";
 
 /* Class = "NSMenuItem"; title = "About HandBrake"; ObjectID = "58"; */
-"58.title" = "Про HandBrake";
+"58.title" = "Про FrameMark";
 
 /* Class = "NSMenuItem"; title = "Quit HandBrake"; ObjectID = "136"; */
-"136.title" = "Завершити HandBrake";
+"136.title" = "Завершити FrameMark";
 
 /* Class = "NSMenuItem"; title = "Hide HandBrake"; ObjectID = "971"; */
-"971.title" = "Сховати HandBrake";
+"971.title" = "Сховати FrameMark";
 
 /* Class = "NSMenuItem"; title = "Hide Others"; ObjectID = "973"; */
 "973.title" = "Сховати інші";
@@ -62,7 +62,7 @@
 "1431.title" = "Підтримка";
 
 /* Class = "NSMenuItem"; title = "HandBrake Website"; ObjectID = "1432"; */
-"1432.title" = "Веб-сайт HandBrake";
+"1432.title" = "Веб-сайт FrameMark";
 
 /* Class = "NSMenuItem"; title = "Online Community Forums"; ObjectID = "1433"; */
 "1433.title" = "Онлайн-форуми спільноти";
@@ -170,7 +170,7 @@
 "2295.title" = "Діяльність";
 
 /* Class = "NSMenuItem"; title = "HandBrake"; ObjectID = "2368"; */
-"2368.title" = "HandBrake";
+"2368.title" = "FrameMark";
 
 /* Class = "NSMenuItem"; title = "Select Default"; ObjectID = "2421"; */
 "2421.title" = "Виберіть За замовчуванням";

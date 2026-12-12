@@ -402,7 +402,7 @@ HBFilters -> off display name */
 "The selected preset is invalid." = "A predefinição selecionada é inválida.";
 
 /* Preset -> import error reason */
-"The selected preset was created with a newer version of HandBrake." = "A predefinição selecionada foi criada com uma versão mais recente do HandBrake.";
+"The selected preset was created with a newer version of FrameMark." = "A predefinição selecionada foi criada com uma versão mais recente do FrameMark.";
 
 /* Title description */
 "Title %d, %@" = "Título %1$d, %2$@";

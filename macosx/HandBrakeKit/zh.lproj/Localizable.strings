@@ -405,7 +405,7 @@ HBFilters -> off display name */
 "The selected preset is invalid." = "所选预设无效。";
 
 /* Preset -> import error reason */
-"The selected preset was created with a newer version of HandBrake." = "所选的预设是用较新版本的 HandBrake 创建的。";
+"The selected preset was created with a newer version of FrameMark." = "所选的预设是用较新版本的 FrameMark 创建的。";
 
 /* Title description */
 "Title %d, %@" = "标题 %1$d，%2$@";
