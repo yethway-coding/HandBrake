@@ -59,8 +59,8 @@ NSString * const HBQueueItemNotificationItemKey = @"HBQueueItemNotificationItemK
 
 - (void)setUpWorkers
 {
-    NSArray<NSString *> *xpcServiceNames = @[@"fr.handbrake.HandBrakeXPCService", @"fr.handbrake.HandBrakeXPCService2",
-                                             @"fr.handbrake.HandBrakeXPCService3", @"fr.handbrake.HandBrakeXPCService4"];
+    NSArray<NSString *> *xpcServiceNames = @[@"com.yethway.FrameMarkXPCService", @"com.yethway.FrameMarkXPCService2",
+                                             @"com.yethway.FrameMarkXPCService3", @"com.yethway.FrameMarkXPCService4"];
 
     NSMutableArray<HBQueueWorker *> *workers = [[NSMutableArray alloc] init];
     for (NSString *xpcServiceName in xpcServiceNames)

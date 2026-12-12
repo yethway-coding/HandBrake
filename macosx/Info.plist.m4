@@ -13,7 +13,7 @@ dnl
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>__HB_name</string>
+    <string>FrameMark</string>
  	<key>CFBundleDocumentTypes</key>
  	<array>
  		<dict>
@@ -42,7 +42,7 @@ dnl
 	<key>CFBundleIconFile</key>
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIdentifier</key>
-	<string>fr.handbrake.${PRODUCT_NAME:rfc1034identifier}</string>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -68,6 +68,8 @@ GPLv2 license.</string>
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>HBApplication</string>
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
 	<key>SUFeedURL</key>
 	<string>__HB_url_appcast</string>
 	<key>SUPublicEDKey</key>
@@ -81,7 +83,7 @@ GPLv2 license.</string>
 	<key>NSUserNotificationAlertStyle</key>
 	<string>alert</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>HandBrake needs access to shut down or put the computer to sleep</string>
+	<string>FrameMark needs access to shut down or put the computer to sleep</string>
 	<key>NSAppleScriptEnabled</key>
 	<true/>
 	<key>NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac</key>

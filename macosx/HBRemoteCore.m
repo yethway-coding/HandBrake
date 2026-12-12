@@ -37,7 +37,7 @@
         _automaticallyPreventSleep = NO;
         _level = 1;
         _name = @"HandBrakeXPC";
-        _serviceName = @"fr.handbrake.HandBrakeXPCService";
+        _serviceName = @"com.yethway.FrameMarkXPCService";
     }
     return self;
 }

@@ -499,7 +499,7 @@
 		273F202214ADB8650021BE6D /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 		273F202F14ADB9790021BE6D /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		273F203214ADB9F00021BE6D /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
-		273F203914ADBC210021BE6D /* HandBrake.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HandBrake.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		273F203914ADBC210021BE6D /* FrameMark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FrameMark.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		273F203B14ADBC210021BE6D /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		273F208614ADBE3B0021BE6D /* parsecsv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = parsecsv.c; sourceTree = "<group>"; };
 		273F208714ADBE3B0021BE6D /* parsecsv.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = parsecsv.h; sourceTree = "<group>"; };
@@ -1520,7 +1520,7 @@
 			isa = PBXGroup;
 			children = (
 				273F1FFF14ADAE950021BE6D /* HandBrakeCLI */,
-				273F203914ADBC210021BE6D /* HandBrake.app */,
+				273F203914ADBC210021BE6D /* FrameMark.app */,
 				A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */,
 				A9736F0B1C7DA5FE008F1D18 /* HandBrakeKitTests.xctest */,
 				A964D39522FDE8EE00DFCAEA /* HandBrakeXPCService.xpc */,
@@ -2207,7 +2207,7 @@
 				A96E461A278D99840016DCBB /* Sparkle */,
 			);
 			productName = HandBrake;
-			productReference = 273F203914ADBC210021BE6D /* HandBrake.app */;
+			productReference = 273F203914ADBC210021BE6D /* FrameMark.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A93341B5243E1583003A82C2 /* HandBrakeXPCService2 */ = {
@@ -3831,8 +3831,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrake;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
+				PRODUCT_NAME = FrameMark;
 				WRAPPER_EXTENSION = app;
 			};
 			name = debug;
@@ -3865,8 +3865,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrake;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
+				PRODUCT_NAME = FrameMark;
 				WRAPPER_EXTENSION = app;
 			};
 			name = release;
@@ -3947,7 +3947,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4011,7 +4011,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4068,7 +4068,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4126,7 +4126,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4189,7 +4189,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4253,7 +4253,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4310,7 +4310,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4368,7 +4368,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4431,7 +4431,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4495,7 +4495,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4552,7 +4552,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4610,7 +4610,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4673,7 +4673,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4737,7 +4737,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4794,7 +4794,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4852,7 +4852,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4957,7 +4957,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5018,7 +5018,7 @@
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5073,10 +5073,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HandBrake.app/Contents/MacOS/HandBrake";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
 			};
 			name = debug;
 		};
@@ -5120,10 +5120,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HandBrake.app/Contents/MacOS/HandBrake";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
 			};
 			name = release;
 		};
@@ -5317,7 +5317,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5372,10 +5372,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HandBrake.app/Contents/MacOS/HandBrake";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
 			};
 			name = "debug-sandbox";
 		};
@@ -5407,8 +5407,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrake;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
+				PRODUCT_NAME = FrameMark;
 				WRAPPER_EXTENSION = app;
 			};
 			name = "debug-sandbox";
@@ -5596,7 +5596,7 @@
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5645,10 +5645,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrakeKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HandBrake.app/Contents/MacOS/HandBrake";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
 			};
 			name = "release-sandbox";
 		};
@@ -5680,8 +5680,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = fr.handbrake.HandBrake;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
+				PRODUCT_NAME = FrameMark;
 				WRAPPER_EXTENSION = app;
 			};
 			name = "release-sandbox";

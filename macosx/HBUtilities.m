@@ -37,7 +37,7 @@ HB_OBJC_DIRECT_MEMBERS
 {
     NSFileManager *fileManager = NSFileManager.defaultManager;
     NSURL *appSupportURL = [[[fileManager URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask]
-                             firstObject] URLByAppendingPathComponent:@"HandBrake" isDirectory:YES];
+                             firstObject] URLByAppendingPathComponent:@"FrameMark" isDirectory:YES];
     if (appSupportURL)
     {
         [fileManager createDirectoryAtURL:appSupportURL withIntermediateDirectories:YES attributes:nil error:NULL];

@@ -136,7 +136,7 @@
         [self.mainController launchAction];
     }
 
-    dispatch_queue_t logCleaningQueue = dispatch_queue_create_with_target("fr.handbrake.HandBrake.LogCleaningQueue",
+    dispatch_queue_t logCleaningQueue = dispatch_queue_create_with_target("com.yethway.FrameMark.LogCleaningQueue",
                                                                           DISPATCH_QUEUE_SERIAL,
                                                                           dispatch_get_global_queue(QOS_CLASS_BACKGROUND, 0));
     dispatch_async(logCleaningQueue, ^{

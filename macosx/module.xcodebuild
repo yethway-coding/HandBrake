@@ -20,19 +20,19 @@ macosx.clean:
 	$(call MACOSX.XCODE,HandBrakeCLI HandBrake,clean)
 
 macosx.install:
-	$(RM.exe) -rf $(XCODE.prefix/)HandBrake.app
-	$(CP.exe) -R $(MACOSX.xroot/)HandBrake.app $(XCODE.prefix/)
+	$(RM.exe) -rf $(XCODE.prefix/)FrameMark.app
+	$(CP.exe) -R $(MACOSX.xroot/)FrameMark.app $(XCODE.prefix/)
 	$(CP.exe) $(MACOSX.xroot/)HandBrakeCLI $(PREFIX/)bin/
 
 macosx.install-strip:
-	$(RM.exe) -rf $(XCODE.prefix/)HandBrake.app
-	$(CP.exe) -R $(MACOSX.xroot/)HandBrake.app $(XCODE.prefix/)
-	$(STRIP.exe) $(XCODE.prefix/)HandBrake.app/Contents/MacOS/HandBrake
+	$(RM.exe) -rf $(XCODE.prefix/)FrameMark.app
+	$(CP.exe) -R $(MACOSX.xroot/)FrameMark.app $(XCODE.prefix/)
+	$(STRIP.exe) $(XCODE.prefix/)FrameMark.app/Contents/MacOS/FrameMark
 	$(CP.exe) $(MACOSX.xroot/)HandBrakeCLI $(PREFIX/)bin/
 	$(STRIP.exe) $(PREFIX/)bin/HandBrakeCLI
 
 macosx.uninstall:
-	$(RM.exe) -rf $(XCODE.prefix/)HandBrake.app
+	$(RM.exe) -rf $(XCODE.prefix/)FrameMark.app
 	$(RM.exe) -f $(PREFIX/)bin/HandBrakeCLI
 
 build: macosx.build

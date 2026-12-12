@@ -28,8 +28,8 @@
 	</array>
 	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
 	<array>
-		<string>fr.handbrake.HandBrake-spks</string>
-		<string>fr.handbrake.HandBrake-spki</string>
+		<string>com.yethway.FrameMark-spks</string>
+		<string>com.yethway.FrameMark-spki</string>
 	</array>
 </dict>
 </plist>
