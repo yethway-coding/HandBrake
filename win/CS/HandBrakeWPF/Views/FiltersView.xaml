@@ -15,6 +15,78 @@
         <filters:SharpenTuneConverter x:Key="SharpenTuneConverter" />
     </UserControl.Resources>
 
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel>
+        <Expander Header="Watermark" Margin="10,4,10,8">
+            <StackPanel Margin="8,4,0,0">
+                <WrapPanel>
+                    <CheckBox x:Name="Bypass" Content="Disable all" VerticalAlignment="Center" Click="BypassClick" Margin="0,0,8,0" />
+                    <ComboBox x:Name="Layers" Width="170" DisplayMemberPath="Name" SelectionChanged="SelectLayer" AutomationProperties.Name="Layer" />
+                    <Button Content="Add Image…" Click="PickImage" Margin="5,0" />
+                    <Button Content="Replace…" x:Name="Replace" Click="PickImage" />
+                    <Button Content="Remove" Click="RemoveImage" Margin="5,0" />
+                    <Button Content="Back" Click="MoveLayer" Tag="-1" />
+                    <Button Content="Forward" Click="MoveLayer" Tag="1" Margin="5,0" />
+                    <Button Content="Reset" Click="ResetLayers" />
+                </WrapPanel>
+                <StackPanel x:Name="LayerControls" Visibility="Collapsed" SourceUpdated="SaveLayer">
+                    <DockPanel Margin="5,4">
+                        <Image x:Name="Thumb" Width="64" Height="36" Stretch="Uniform" />
+                        <TextBlock Text="{Binding Path=Path}" VerticalAlignment="Center" Margin="8,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path=Path}" />
+                    </DockPanel>
+                    <WrapPanel>
+                        <ComboBox Width="130" Margin="4,2" SelectedIndex="{Binding Position, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Position">
+                            <ComboBoxItem Content="Top Left" />
+                            <ComboBoxItem Content="Top Center" />
+                            <ComboBoxItem Content="Top Right" />
+                            <ComboBoxItem Content="Middle Left" />
+                            <ComboBoxItem Content="Center" />
+                            <ComboBoxItem Content="Middle Right" />
+                            <ComboBoxItem Content="Bottom Left" />
+                            <ComboBoxItem Content="Bottom Center" />
+                            <ComboBoxItem Content="Bottom Right" />
+                            <ComboBoxItem Content="Custom" />
+                        </ComboBox>
+                        <Button Content="Original Size" Click="OriginalSize" Margin="5,2" />
+                    </WrapPanel>
+                    <WrapPanel>
+                        <CheckBox Margin="5,4" Content="Enabled" IsChecked="{Binding Enabled, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="X" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding X, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="X" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Y" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding Y, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Y" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Margin X" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding MarginX, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Margin X" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Margin Y" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding MarginY, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Margin Y" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Opacity %" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding Opacity, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Opacity %" />
+                    </WrapPanel>
+                    <WrapPanel>
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Width" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding Width, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Width" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Height" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding Height, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Height" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Scale %" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding Scale, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Scale %" />
+                        <CheckBox Margin="5,4" Content="Lock ratio" IsChecked="{Binding Lock, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" />
+                        <CheckBox Margin="5,4" Content="Relative to output width" IsChecked="{Binding Relative, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" />
+                    </WrapPanel>
+                    <WrapPanel>
+                        <CheckBox Margin="5,4" Content="Entire video" IsChecked="{Binding Entire, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Start (s)" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding Start, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Start (s)" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="End (s)" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding End, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="End (s)" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Fade in (s)" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding FadeIn, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Fade in (s)" />
+                        <TextBlock VerticalAlignment="Center" Margin="5,0" Text="Fade out (s)" />
+                        <TextBox Width="58" Margin="0,2" Text="{Binding FadeOut, NotifyOnSourceUpdated=True, ValidatesOnExceptions=True}" AutomationProperties.Name="Fade out (s)" />
+                    </WrapPanel>
+                </StackPanel>
+                <TextBlock x:Name="Warning" TextWrapping="Wrap" />
+            </StackPanel>
+        </Expander>
     <Grid Margin="10,10,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -228,4 +300,6 @@
                           ToolTip="{x:Static Properties:ResourcesTooltips.FilterView_Grayscale}"  VerticalAlignment="Center" VerticalContentAlignment="Center"  />
     </Grid>
 
+    </StackPanel>
+    </ScrollViewer>
 </UserControl>

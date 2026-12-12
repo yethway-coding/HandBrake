@@ -39,6 +39,11 @@ namespace HandBrakeWPF.ViewModels
 
         public event EventHandler<TabStatusEventArgs> TabStatusChanged;
 
+        public void WatermarksChanged()
+        {
+            this.OnTabStatusChanged(new TabStatusEventArgs(TabStatusEventType.FilterType));
+        }
+
         public EncodeTask CurrentTask { get; private set; }
 
         public DenoiseItem DenoiseFilter { get; set; }
@@ -59,7 +64,10 @@ namespace HandBrakeWPF.ViewModels
         
         public void SetPreset(Preset preset, EncodeTask task)
         {
+            task.PictureWatermarks = preset?.Task.PictureWatermarks ?? string.Empty;
+            task.PictureWatermarksDisabled = preset?.Task.PictureWatermarksDisabled ?? false;
             this.CurrentTask = task;
+            this.NotifyOfPropertyChange(() => this.CurrentTask);
 
             this.SharpenFilter.SetPreset(preset, task);
             this.DenoiseFilter.SetPreset(preset, task);
@@ -74,6 +82,7 @@ namespace HandBrakeWPF.ViewModels
         public void UpdateTask(EncodeTask task)
         {
             this.CurrentTask = task;
+            this.NotifyOfPropertyChange(() => this.CurrentTask);
 
             this.SharpenFilter.UpdateTask(task);
             this.DenoiseFilter.UpdateTask(task);
@@ -87,6 +96,12 @@ namespace HandBrakeWPF.ViewModels
 
         public bool MatchesPreset(Preset preset)
         {
+            if (this.CurrentTask.PictureWatermarks != preset.Task.PictureWatermarks ||
+                this.CurrentTask.PictureWatermarksDisabled != preset.Task.PictureWatermarksDisabled)
+            {
+                return false;
+            }
+
             if (!this.DenoiseFilter.MatchesPreset(preset))
             {
                 return false;
@@ -133,6 +148,7 @@ namespace HandBrakeWPF.ViewModels
         public void SetSource(Source source, Title title, Preset preset, EncodeTask task)
         {
             this.CurrentTask = task;
+            this.NotifyOfPropertyChange(() => this.CurrentTask);
             this.SharpenFilter.SetSource(source, title, preset, task);
             this.DenoiseFilter.SetSource(source, title, preset, task);
             this.DetelecineFilter.SetSource(source, title, preset, task);

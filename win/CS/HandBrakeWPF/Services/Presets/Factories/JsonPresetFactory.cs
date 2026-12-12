@@ -91,6 +91,8 @@ namespace HandBrakeWPF.Services.Presets.Factories
 
             /* Filter Settings */
             preset.Task.Grayscale = importedPreset.VideoGrayScale;
+            preset.Task.PictureWatermarks = importedPreset.PictureWatermarks;
+            preset.Task.PictureWatermarksDisabled = importedPreset.PictureWatermarksDisabled;
 
             if (!string.IsNullOrEmpty(importedPreset.PictureColorspacePreset))
             {
@@ -651,6 +653,8 @@ namespace HandBrakeWPF.Services.Presets.Factories
             preset.VideoFramerateMode = EnumHelper<FramerateMode>.GetShortName(export.Task.FramerateMode);
             preset.VideoColorRange = EnumHelper<VideoColourRange>.GetShortName(export.Task.VideoColourRange);
             preset.VideoGrayScale = export.Task.Grayscale;
+            preset.PictureWatermarks = export.Task.PictureWatermarks;
+            preset.PictureWatermarksDisabled = export.Task.PictureWatermarksDisabled;
             preset.VideoLevel = export.Task.VideoLevel != null ? export.Task.VideoLevel.ShortName : null;
             preset.VideoOptionExtra = export.Task.ExtraAdvancedArguments;
             preset.VideoPreset = export.Task.VideoPreset != null ? export.Task.VideoPreset.ShortName : null;

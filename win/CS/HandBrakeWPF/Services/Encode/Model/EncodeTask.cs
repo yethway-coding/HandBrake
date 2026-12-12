@@ -116,6 +116,8 @@ namespace HandBrakeWPF.Services.Encode.Model
             this.ChromaSmoothTune = task.ChromaSmoothTune;
             this.CustomChromaSmooth = task.CustomChromaSmooth;
             this.Grayscale = task.Grayscale;
+            this.PictureWatermarks = task.PictureWatermarks;
+            this.PictureWatermarksDisabled = task.PictureWatermarksDisabled;
 
             /* Picture Settings*/
             this.DisplayWidth = task.DisplayWidth;
@@ -243,6 +245,11 @@ namespace HandBrakeWPF.Services.Encode.Model
         public string CustomDenoise { get; set; }
 
         public bool Grayscale { get; set; }
+
+        public string PictureWatermarks { get; set; } = string.Empty;
+
+        public bool PictureWatermarksDisabled { get; set; }
+
 
         public int Rotation { get; set; }
 

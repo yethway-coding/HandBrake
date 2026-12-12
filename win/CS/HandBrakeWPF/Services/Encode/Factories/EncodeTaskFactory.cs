@@ -29,6 +29,7 @@ namespace HandBrakeWPF.Services.Encode.Factories
     using AudioTrack = Model.Models.AudioTrack;
     using ChapterMarker = Model.Models.ChapterMarker;
     using EncodeTask = Model.EncodeTask;
+    using WatermarkLayer = Model.WatermarkLayer;
     using FramerateMode = Model.Models.FramerateMode;
     using OutputFormat = Model.Models.OutputFormat;
     using PointToPointMode = Model.Models.PointToPointMode;
@@ -630,6 +631,19 @@ namespace HandBrakeWPF.Services.Encode.Factories
                                                  Settings = framerateSettings
                                              };
                 filter.FilterList.Add(framerateShaper);
+            }
+
+            if (!job.PictureWatermarksDisabled && !string.IsNullOrWhiteSpace(job.PictureWatermarks))
+            {
+                var layers = WatermarkLayer.Read(job.PictureWatermarks).Where(l => l.Enabled).ToArray();
+                if (layers.Length > 0)
+                {
+                    filter.FilterList.Add(new Filter
+                    {
+                        ID = (int)hb_filter_ids.HB_FILTER_WATERMARK,
+                        Settings = JsonSerializer.SerializeToDocument(new { layers }, JsonSerializerOptions.Web)
+                    });
+                }
             }
 
             return filter;

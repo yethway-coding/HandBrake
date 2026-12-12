@@ -356,6 +356,11 @@ namespace HandBrake.Interop.Interop.Json.Presets
         /// </summary>
         public bool VideoGrayScale { get; set; }
 
+        public string PictureWatermarks { get; set; } = string.Empty;
+
+        public bool PictureWatermarksDisabled { get; set; }
+
+
         /// <summary>
         /// Gets or sets the video scaler.
         /// </summary>
