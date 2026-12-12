@@ -136,7 +136,7 @@
         [self.mainController launchAction];
     }
 
-    dispatch_queue_t logCleaningQueue = dispatch_queue_create_with_target("com.yethway.FrameMark.LogCleaningQueue",
+    dispatch_queue_t logCleaningQueue = dispatch_queue_create_with_target("com.yethway.KiwiEncoder.LogCleaningQueue",
                                                                           DISPATCH_QUEUE_SERIAL,
                                                                           dispatch_get_global_queue(QOS_CLASS_BACKGROUND, 0));
     dispatch_async(logCleaningQueue, ^{
@@ -155,8 +155,8 @@
     if (self.queue.isEncoding)
     {
         NSAlert *alert = [[NSAlert alloc] init];
-        [alert setMessageText:NSLocalizedString(@"Are you sure you want to quit FrameMark?", @"Quit Alert -> message")];
-        [alert setInformativeText:NSLocalizedString(@"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?", @"Quit Alert -> informative text")];
+        [alert setMessageText:NSLocalizedString(@"Are you sure you want to quit Kiwi Encoder?", @"Quit Alert -> message")];
+        [alert setInformativeText:NSLocalizedString(@"If you quit Kiwi Encoder your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?", @"Quit Alert -> informative text")];
         [alert addButtonWithTitle:NSLocalizedString(@"Quit", @"Quit Alert -> first button")];
         [alert addButtonWithTitle:NSLocalizedString(@"Don't Quit", @"Quit Alert -> second button")];
         [alert.buttons[1] setKeyEquivalent:@"\E"];
@@ -319,11 +319,8 @@
 
 #pragma mark - Show Window Menu Items
 
-/**
- * Shows preferences window.
- */
 // Upstream Sparkle updates would replace this fork with a different product.
-- (IBAction)showFrameMarkReleases:(id)sender
+- (IBAction)showKiwiEncoderReleases:(id)sender
 {
     NSURL *url = [NSURL URLWithString:@"https://github.com/yethway-coding/HandBrake/releases"];
     [NSWorkspace.sharedWorkspace openURL:url];

@@ -17,13 +17,13 @@
 "29.title" = "MenuPrincipal";
 
 /* Class = "NSMenuItem"; title = "HandBrake"; ObjectID = "56"; */
-"56.title" = "FrameMark";
+"56.title" = "Kiwi Encoder";
 
 /* Class = "NSMenu"; title = "HandBrake"; ObjectID = "57"; */
-"57.title" = "FrameMark";
+"57.title" = "Kiwi Encoder";
 
 /* Class = "NSMenuItem"; title = "About HandBrake"; ObjectID = "58"; */
-"58.title" = "Sobre o FrameMark";
+"58.title" = "Sobre o Kiwi Encoder";
 
 /* Class = "NSMenuItem"; title = "Quit HandBrake"; ObjectID = "136"; */
 "136.title" = "Desista do Freio de Mão";
@@ -62,7 +62,7 @@
 "1431.title" = "Ajuda";
 
 /* Class = "NSMenuItem"; title = "HandBrake Website"; ObjectID = "1432"; */
-"1432.title" = "Site do FrameMark";
+"1432.title" = "Site do Kiwi Encoder";
 
 /* Class = "NSMenuItem"; title = "Online Community Forums"; ObjectID = "1433"; */
 "1433.title" = "Fóruns da Comunidade Online";
@@ -170,7 +170,7 @@
 "2295.title" = "Atividade";
 
 /* Class = "NSMenuItem"; title = "HandBrake"; ObjectID = "2368"; */
-"2368.title" = "FrameMark";
+"2368.title" = "Kiwi Encoder";
 
 /* Class = "NSMenuItem"; title = "Select Default"; ObjectID = "2421"; */
 "2421.title" = "Selecione Padrão";

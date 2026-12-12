@@ -20,7 +20,7 @@
 "7hX-9H-spK.title" = "无";
 
 /* Class = "NSMenuItem"; title = "Quit HandBrake"; ObjectID = "7JH-3c-gwW"; */
-"7JH-3c-gwW.title" = "退出 FrameMark";
+"7JH-3c-gwW.title" = "退出 Kiwi Encoder";
 
 /* Class = "NSMenuItem"; title = "Do Nothing"; ObjectID = "7Qh-m6-OUo"; */
 "7Qh-m6-OUo.title" = "不进行任何操作";

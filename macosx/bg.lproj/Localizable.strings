@@ -100,7 +100,7 @@ Touch bar */
 "Are you sure you want to permanently delete the selected presets?" = "Сигурен ли сте, че искате да изтриете избраните шаблони завинаги?";
 
 /* Quit Alert -> message */
-"Are you sure you want to quit FrameMark?" = "Сигурен ли сте, че искате да излезете от FrameMark?";
+"Are you sure you want to quit Kiwi Encoder?" = "Сигурен ли сте, че искате да излезете от Kiwi Encoder?";
 
 /* Copy Protection Alert -> first button */
 "Attempt Scan Anyway" = "Все пак опитай сканиране";
@@ -223,19 +223,19 @@ Queue done notification failed message */
 "General" = "Основни";
 
 /* Main Window -> title */
-"FrameMark" = "FrameMark";
+"Kiwi Encoder" = "Kiwi Encoder";
 
 /* Preview -> live preview alert message */
-"FrameMark can't open the preview." = "FrameMark не може да отвори визуализацията.";
+"Kiwi Encoder can't open the preview." = "Kiwi Encoder не може да отвори визуализацията.";
 
 /* Preview -> live preview alert informative text */
-"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "FrameMark не може да възпроизведе тази комбинация от видео/аудио/контейнер. Искате ли да го отворите във външен плеър?";
+"Kiwi Encoder can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "Kiwi Encoder не може да възпроизведе тази комбинация от видео/аудио/контейнер. Искате ли да го отворите във външен плеър?";
 
 /* Main Window -> Same as source destination open panel */
-"FrameMark does not have permission to write to this folder. To allow FrameMark to write to this folder, click \"Allow\"" = "FrameMark няма разрешение да записва в тази папка. За да разрешите на FrameMark да записва в тази папка, щракнете върху „Allow“.";
+"Kiwi Encoder does not have permission to write to this folder. To allow Kiwi Encoder to write to this folder, click \"Allow\"" = "Kiwi Encoder няма разрешение да записва в тази папка. За да разрешите на Kiwi Encoder да записва в тази папка, щракнете върху „Allow“.";
 
 /* Quit Alert -> informative text */
-"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "Ако изключите FrameMark, текущото кодиране ще бъде добавено в опашката при следващото стартиране. Искате ли да излезете все пак?";
+"If you quit Kiwi Encoder your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "Ако изключите Kiwi Encoder, текущото кодиране ще бъде добавено в опашката при следващото стартиране. Искате ли да излезете все пак?";
 
 /* Import preset open panel title */
 "Import presets" = "Импортиране на шаблони";
@@ -323,7 +323,7 @@ Rename preset window -> name alert informative text */
 "Please enter a name." = "Моля, въведете име.";
 
 /* Copy Protection Alert -> informative text */
-"Please note that FrameMark does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time FrameMark is run." = "FrameMark не поддържа премахването на защитите на копие. Ако желаете, може да използвате друг софтуер за тази задача. Това предупреждение ще се показва само веднъж при всяко изпълнение на FrameMark.";
+"Please note that Kiwi Encoder does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time Kiwi Encoder is run." = "Kiwi Encoder не поддържа премахването на защитите на копие. Ако желаете, може да използвате друг софтуер за тази задача. Това предупреждение ще се показва само веднъж при всяко изпълнение на Kiwi Encoder.";
 
 /* Queue Done Alert -> shut down second button
 Queue Done Alert -> sleep second button */
@@ -369,7 +369,7 @@ Queue window title */
 "Quit" = "Изход";
 
 /* Queue Window When Done Toolbar Item */
-"Quit FrameMark" = "Изход от FrameMark";
+"Quit Kiwi Encoder" = "Изход от Kiwi Encoder";
 
 /* Touch bar */
 "Remaining Time" = "Оставащо време";
@@ -563,10 +563,10 @@ Rename preset window -> name alert message */
 "You can't undo this action." = "Не можете да отмените това действие.";
 
 /* Queue Done Alert -> shut down informative text */
-"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences." = "Избрали сте да изключите компютъра след кодиране. За да спрете изключването, отидете в настройките на FrameMark.";
+"You have selected to shut down the computer after encoding. To turn off shut down, go to the Kiwi Encoder preferences." = "Избрали сте да изключите компютъра след кодиране. За да спрете изключването, отидете в настройките на Kiwi Encoder.";
 
 /* Queue Done Alert -> sleep informative text */
-"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences." = "Избрали сте да приспите компютъра след кодиране.За да спрете приспиването, отидете в настройките на FrameMark.";
+"You have selected to sleep the computer after encoding. To turn off sleeping, go to the Kiwi Encoder preferences." = "Избрали сте да приспите компютъра след кодиране.За да спрете приспиването, отидете в настройките на Kiwi Encoder.";
 
 /* Queue -> disk almost full alert informative text */
 "You need to make more space available on your destination disk." = "Трябва да освободите повече пространство на изходния си диск.";

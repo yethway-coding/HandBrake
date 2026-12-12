@@ -43,6 +43,6 @@ endif
 $(STAGE.out.gui/):
 	$(MKDIR.exe) -p $@
 ifeq (1-darwin,$(FEATURE.xcode)-$(HOST.system))
-	$(CP.exe) -R $(XCODE.symroot)/FrameMark.app $(STAGE.out.gui/)
+	$(CP.exe) -R $(XCODE.symroot)/Kiwi\ Encoder.app $(STAGE.out.gui/)
 	$(call STAGE.doc,$(STAGE.out.gui/))
 endif

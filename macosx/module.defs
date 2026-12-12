@@ -91,9 +91,9 @@ MACOSX.XCODE = $(strip \
 
 MACOSX.SIGN.flags = $(if $(filter 1,$(SECURITY.sandbox)),-sr,-r)
 MACOSX.SIGN.id = $(if $(ID),$(ID),-)
-MACOSX.SIGN = $(strip $(MACOSX.src/)hbsign $(MACOSX.SIGN.flags) '$(MACOSX.SIGN.id)' $(MACOSX.xroot/)FrameMark.app $(MACOSX.xroot/)HandBrakeCLI)
+MACOSX.SIGN = $(strip $(MACOSX.src/)hbsign $(MACOSX.SIGN.flags) '$(MACOSX.SIGN.id)' $(MACOSX.xroot/)Kiwi\ Encoder.app $(MACOSX.xroot/)HandBrakeCLI)
 
-MACOSX.NOTARIZE = $(strip $(MACOSX.src/)hbnotarize '$(USERNAME)' '$(TEAMID)' $(MACOSX.xroot/)FrameMark.app $(MACOSX.xroot/)HandBrakeCLI)
+MACOSX.NOTARIZE = $(strip $(MACOSX.src/)hbnotarize '$(USERNAME)' '$(TEAMID)' $(MACOSX.xroot/)Kiwi\ Encoder.app $(MACOSX.xroot/)HandBrakeCLI)
 
 ###############################################################################
 ##
@@ -108,12 +108,11 @@ MACOSX.UB.more      = $(wordlist 2,999,$(MACOSX.UB.xcconfigs))
 
 MACOSX.UB.products/ = $(MACOSX.xroot/)
 
-MACOSX.UB.app/         = FrameMark.app/Contents/
-MACOSX.UB.frameworks/  = $(MACOSX.UB.app/)Frameworks/
-MACOSX.UB.xpcServices/ = $(MACOSX.UB.app/)XPCServices/
+MACOSX.UB.app/         = Kiwi Encoder.app/Contents/
+MACOSX.UB.frameworks/  = Frameworks/
+MACOSX.UB.xpcServices/ = XPCServices/
 
-MACOSX.UB.contents = $(MACOSX.UB.app/)MacOS/FrameMark \
-              $(MACOSX.UB.frameworks/)HandBrakeKit.framework/Versions/A/HandBrakeKit \
+MACOSX.UB.contents = $(MACOSX.UB.frameworks/)HandBrakeKit.framework/Versions/A/HandBrakeKit \
               $(MACOSX.UB.xpcServices/)HandBrakeXPCService.xpc/Contents/MacOS/HandBrakeXPCService \
               $(MACOSX.UB.xpcServices/)HandBrakeXPCService2.xpc/Contents/MacOS/HandBrakeXPCService2 \
               $(MACOSX.UB.xpcServices/)HandBrakeXPCService3.xpc/Contents/MacOS/HandBrakeXPCService3 \
@@ -132,7 +131,7 @@ define MACOSX.UB.BUILD.SERIAL
 endef
 
 define MACOSX.UB.BUILD.lipo
-    $(LIPO.exe) $(foreach n,$(MACOSX.UB.xcconfigs),ub.$n/$(MACOSX.UB.products/)$1) -create -output $(MACOSX.UB.products/)$1
+    $(LIPO.exe) $(foreach n,$(MACOSX.UB.xcconfigs),"ub.$n/$(MACOSX.UB.products/)$(MACOSX.UB.app/)$1") -create -output "$(MACOSX.UB.products/)$(MACOSX.UB.app/)$1"
 
 endef
 
@@ -143,7 +142,8 @@ define MACOSX.UB.COMBINE
     $(CP.exe) ub.$(MACOSX.UB.first)/$(MACOSX.UB.products/)HandBrakeCLI $(MACOSX.UB.products/).
     $(LIPO.exe) $(foreach n,$(MACOSX.UB.xcconfigs),ub.$n/$(MACOSX.UB.products/)HandBrakeCLI) -create -output $(MACOSX.UB.products/)HandBrakeCLI
 
-    $(CP.exe) -R ub.$(MACOSX.UB.first)/$(MACOSX.UB.products/)FrameMark.app $(MACOSX.UB.products/).
+    $(CP.exe) -R ub.$(MACOSX.UB.first)/$(MACOSX.UB.products/)Kiwi\ Encoder.app $(MACOSX.UB.products/).
+    $(call MACOSX.UB.BUILD.lipo,MacOS/Kiwi Encoder)
     $(foreach n,$(MACOSX.UB.contents),$(call MACOSX.UB.BUILD.lipo,$n))
 
     @sync
@@ -151,7 +151,7 @@ define MACOSX.UB.COMBINE
     @echo "$@: { $(MACOSX.UB.xcconfigs) } combined -> $(MACOSX.UB.products/)HandBrakeCLI"
     @echo "$@: UB executable size: `du -sh $(MACOSX.UB.products/)HandBrakeCLI | awk '{ print $$1 }'`"
     @echo ""
-    @echo "$@: { $(MACOSX.UB.xcconfigs) } combined -> $(MACOSX.UB.products/)FrameMark.app"
+    @echo "$@: { $(MACOSX.UB.xcconfigs) } combined -> $(MACOSX.UB.products/)Kiwi Encoder.app"
     @echo "$@: UB executable size: `du -sh $(MACOSX.UB.products/)$(1) | awk '{ print $$1 }'`"
     @echo ""
 endef

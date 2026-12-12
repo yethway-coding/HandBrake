@@ -634,7 +634,7 @@ NSString * const HBQueueItemNotificationShowCategory = @"HBQueueItemNotification
 
         NSAlert *alert = [[NSAlert alloc] init];
         [alert setMessageText:NSLocalizedString(@"The computer will sleep after encoding is done.", @"Queue Done Alert -> sleep message")];
-        [alert setInformativeText:NSLocalizedString(@"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences.", @"Queue Done Alert -> sleep informative text")];
+        [alert setInformativeText:NSLocalizedString(@"You have selected to sleep the computer after encoding. To turn off sleeping, go to the Kiwi Encoder preferences.", @"Queue Done Alert -> sleep informative text")];
         [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Queue Done Alert -> sleep first button")];
         [alert addButtonWithTitle:NSLocalizedString(@"Preferences…", @"Queue Done Alert -> sleep second button")];
 
@@ -654,7 +654,7 @@ NSString * const HBQueueItemNotificationShowCategory = @"HBQueueItemNotification
 
         NSAlert *alert = [[NSAlert alloc] init];
         [alert setMessageText:NSLocalizedString(@"The computer will shut down after encoding is done.", @"Queue Done Alert -> shut down message")];
-        [alert setInformativeText:NSLocalizedString(@"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences.", @"Queue Done Alert -> shut down informative text")];
+        [alert setInformativeText:NSLocalizedString(@"You have selected to shut down the computer after encoding. To turn off shut down, go to the Kiwi Encoder preferences.", @"Queue Done Alert -> shut down informative text")];
         [alert addButtonWithTitle:NSLocalizedString(@"OK", @"Queue Done Alert -> shut down first button")];
         [alert addButtonWithTitle:NSLocalizedString(@"Preferences…", @"Queue Done Alert -> shut down second button")];
 

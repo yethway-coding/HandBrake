@@ -405,7 +405,7 @@ HBFilters -> off display name */
 "The selected preset is invalid." = "Выбран некорректный пресет.";
 
 /* Preset -> import error reason */
-"The selected preset was created with a newer version of FrameMark." = "Выбранный пресет был создан в более новой версии FrameMark.";
+"The selected preset was created with a newer version of Kiwi Encoder." = "Выбранный пресет был создан в более новой версии Kiwi Encoder.";
 
 /* Title description */
 "Title %d, %@" = "Раздел %1$d, %2$@";

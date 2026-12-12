@@ -569,8 +569,8 @@
 - (void)showAlert:(NSURL *)fileURL
 {
     NSAlert *alert = [[NSAlert alloc] init];
-    alert.messageText = NSLocalizedString(@"FrameMark can't open the preview.", @"Preview -> live preview alert message");
-    alert.informativeText = NSLocalizedString(@"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?", @"Preview -> live preview alert informative text");
+    alert.messageText = NSLocalizedString(@"Kiwi Encoder can't open the preview.", @"Preview -> live preview alert message");
+    alert.informativeText = NSLocalizedString(@"Kiwi Encoder can't playback this combination of video/audio/container format. Do you want to open it in an external player?", @"Preview -> live preview alert informative text");
     [alert addButtonWithTitle:NSLocalizedString(@"Open in external player", @"Preview -> live preview alert default button")];
     [alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Preview -> live preview alert alternate button")];
 

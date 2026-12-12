@@ -59,8 +59,8 @@ NSString * const HBQueueItemNotificationItemKey = @"HBQueueItemNotificationItemK
 
 - (void)setUpWorkers
 {
-    NSArray<NSString *> *xpcServiceNames = @[@"com.yethway.FrameMarkXPCService", @"com.yethway.FrameMarkXPCService2",
-                                             @"com.yethway.FrameMarkXPCService3", @"com.yethway.FrameMarkXPCService4"];
+    NSArray<NSString *> *xpcServiceNames = @[@"com.yethway.KiwiEncoderXPCService", @"com.yethway.KiwiEncoderXPCService2",
+                                             @"com.yethway.KiwiEncoderXPCService3", @"com.yethway.KiwiEncoderXPCService4"];
 
     NSMutableArray<HBQueueWorker *> *workers = [[NSMutableArray alloc] init];
     for (NSString *xpcServiceName in xpcServiceNames)
@@ -640,7 +640,7 @@ static void powerSourceCallback(void *context)
         return;
     }
 
-    CFStringRef reasonForActivity= CFSTR("FrameMark is currently scanning and/or encoding");
+    CFStringRef reasonForActivity= CFSTR("Kiwi Encoder is currently scanning and/or encoding");
 
     IOReturn success = IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleSystemSleep,
                                                    kIOPMAssertionLevelOn, reasonForActivity, &_assertionID);

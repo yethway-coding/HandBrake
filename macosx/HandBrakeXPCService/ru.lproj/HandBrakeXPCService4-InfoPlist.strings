@@ -1,6 +1,6 @@
 /* Bundle display name */
-"CFBundleDisplayName" = "FrameMarkXPCService";
+"CFBundleDisplayName" = "Kiwi Encoder Worker";
 
 /* Bundle name */
-"CFBundleName" = "FrameMarkXPCService4";
+"CFBundleName" = "Kiwi Encoder Worker 4";
 

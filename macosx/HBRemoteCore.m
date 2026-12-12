@@ -36,8 +36,8 @@
         _stderrRedirect = HBRedirect.stderrRedirect;
         _automaticallyPreventSleep = NO;
         _level = 1;
-        _name = @"FrameMarkXPC";
-        _serviceName = @"com.yethway.FrameMarkXPCService";
+        _name = @"KiwiEncoderXPC";
+        _serviceName = @"com.yethway.KiwiEncoderXPCService";
     }
     return self;
 }

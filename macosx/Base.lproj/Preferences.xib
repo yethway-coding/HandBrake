@@ -71,12 +71,12 @@
                                         </button>
                                         <button translatesAutoresizingMaskIntoConstraints="NO" id="243">
                                             <rect key="frame" x="0.0" y="0.0" width="162" height="19"/>
-                                            <buttonCell key="cell" type="push" title="FrameMark Releases…" bezelStyle="rounded" alignment="center" controlSize="small" id="FMk-rL-001">
+                                            <buttonCell key="cell" type="push" title="Kiwi Encoder Releases…" bezelStyle="rounded" alignment="center" controlSize="small" id="FMk-rL-001">
                                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                 <font key="font" metaFont="smallSystem"/>
                                             </buttonCell>
                                             <connections>
-                                                <action selector="showFrameMarkReleases:" target="-1" id="FMk-rL-002"/>
+                                                <action selector="showKiwiEncoderReleases:" target="-1" id="FMk-rL-002"/>
                                             </connections>
                                         </button>
                                     </subviews>
@@ -404,7 +404,7 @@
                                                         <menuItem title="Do Nothing" state="on" id="7Qh-m6-OUo"/>
                                                         <menuItem title="Put Computer To Sleep" tag="1" id="x7i-WX-w6l"/>
                                                         <menuItem title="Shut Down Computer" tag="2" id="2Js-R4-g0K"/>
-                                                        <menuItem title="Quit FrameMark" tag="3" id="7JH-3c-gwW"/>
+                                                        <menuItem title="Quit Kiwi Encoder" tag="3" id="7JH-3c-gwW"/>
                                                     </items>
                                                 </menu>
                                             </popUpButtonCell>

@@ -405,7 +405,7 @@ HBFilters -> off display name */
 "The selected preset is invalid." = "Il preset selezionato non è valido.";
 
 /* Preset -> import error reason */
-"The selected preset was created with a newer version of FrameMark." = "Il preset selezionato è stato creato con una versione più recente di FrameMark.";
+"The selected preset was created with a newer version of Kiwi Encoder." = "Il preset selezionato è stato creato con una versione più recente di Kiwi Encoder.";
 
 /* Title description */
 "Title %d, %@" = "Titolo %1$d, %2$@";

@@ -28,7 +28,7 @@ HB_OBJC_DIRECT_MEMBERS
 + (NSString *)handBrakeVersion
 {
     NSDictionary *infoDictionary = NSBundle.mainBundle.infoDictionary;
-    return [NSString stringWithFormat:@"FrameMark Version: %@ (%@)",
+    return [NSString stringWithFormat:@"Kiwi Encoder Version: %@ (%@)",
             infoDictionary[@"CFBundleShortVersionString"],
             infoDictionary[@"CFBundleVersion"]];
 }
@@ -37,7 +37,7 @@ HB_OBJC_DIRECT_MEMBERS
 {
     NSFileManager *fileManager = NSFileManager.defaultManager;
     NSURL *appSupportURL = [[[fileManager URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask]
-                             firstObject] URLByAppendingPathComponent:@"FrameMark" isDirectory:YES];
+                             firstObject] URLByAppendingPathComponent:@"Kiwi Encoder" isDirectory:YES];
     if (appSupportURL)
     {
         [fileManager createDirectoryAtURL:appSupportURL withIntermediateDirectories:YES attributes:nil error:NULL];

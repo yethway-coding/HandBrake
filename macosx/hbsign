@@ -155,7 +155,7 @@ for TARGET in "${@}"; do
 
     TARGET="${TARGET#./}"
 
-    if [[ "${TARGET##*/}" == 'FrameMark.app' ]]; then
+    if [[ "${TARGET##*/}" == 'Kiwi Encoder.app' ]]; then
         echo "${TARGET}:"
 
         find "${TARGET}"/Contents/Frameworks -type f -name ".DS_Store" -exec rm '{}' \; >/dev/null 2>&1

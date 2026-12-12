@@ -640,7 +640,7 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
 {
     NSAlert *alert = [[NSAlert alloc] init];
     [alert setMessageText:NSLocalizedString(@"Copy-Protected sources are not supported.", @"Copy Protection Alert -> message")];
-    [alert setInformativeText:NSLocalizedString(@"Please note that FrameMark does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time FrameMark is run.", @"Copy Protection Alert -> informative text")];
+    [alert setInformativeText:NSLocalizedString(@"Please note that Kiwi Encoder does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time Kiwi Encoder is run.", @"Copy Protection Alert -> informative text")];
     [alert addButtonWithTitle:NSLocalizedString(@"Attempt Scan Anyway", @"Copy Protection Alert -> first button")];
     [alert addButtonWithTitle:NSLocalizedString(@"Cancel", @"Copy Protection Alert -> second button")];
 
@@ -747,7 +747,7 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
     panel.canChooseFiles = NO;
     panel.canChooseDirectories = YES;
     panel.directoryURL = destinationURL;
-    panel.message = NSLocalizedString(@"FrameMark does not have permission to write to this folder. To allow FrameMark to write to this folder, click \"Allow\"", @"Main Window -> Same as source destination open panel");
+    panel.message = NSLocalizedString(@"Kiwi Encoder does not have permission to write to this folder. To allow Kiwi Encoder to write to this folder, click \"Allow\"", @"Main Window -> Same as source destination open panel");
     panel.prompt = NSLocalizedString(@"Allow", @"Main Window -> Same as source destination open panel");
 
     [panel beginSheetModalForWindow:self.window completionHandler:^(NSInteger result)
@@ -807,7 +807,7 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
 
     [self.titlePopUp removeAllItems];
     self.window.representedURL = nil;
-    self.window.title = NSLocalizedString(@"FrameMark", @"Main Window -> title");
+    self.window.title = NSLocalizedString(@"Kiwi Encoder", @"Main Window -> title");
 
     // Clear the undo manager, we can't undo this action
     [self.window.undoManager removeAllActions];

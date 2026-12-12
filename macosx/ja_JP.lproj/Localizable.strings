@@ -106,7 +106,7 @@ Touch bar */
 "Are you sure you want to permanently delete the selected presets?" = "選択したプリセットを完全に消去しますか？";
 
 /* Quit Alert -> message */
-"Are you sure you want to quit FrameMark?" = "本当にFrameMarkを終了しますか？";
+"Are you sure you want to quit Kiwi Encoder?" = "本当にKiwi Encoderを終了しますか？";
 
 /* Copy Protection Alert -> first button */
 "Attempt Scan Anyway" = "構わずスキャンする";
@@ -241,16 +241,16 @@ Queue done notification failed message */
 "General" = "一般";
 
 /* Main Window -> title */
-"FrameMark" = "FrameMark";
+"Kiwi Encoder" = "Kiwi Encoder";
 
 /* Preview -> live preview alert message */
-"FrameMark can't open the preview." = "FrameMarkはプレビューを開けません。";
+"Kiwi Encoder can't open the preview." = "Kiwi Encoderはプレビューを開けません。";
 
 /* Preview -> live preview alert informative text */
-"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "FrameMarkはこのビデオ/音声/コンテナ形式の組み合わせでは再生できません。外部プレーヤーを開きますか？";
+"Kiwi Encoder can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "Kiwi Encoderはこのビデオ/音声/コンテナ形式の組み合わせでは再生できません。外部プレーヤーを開きますか？";
 
 /* Main Window -> Same as source destination open panel */
-"FrameMark does not have permission to write to this folder. To allow FrameMark to write to this folder, click \"Allow\"" = "FrameMarkにはこのフォルダーに書き込む権限がありません。このフォルダーに書き込むには、\"許可\"をクリックしてください";
+"Kiwi Encoder does not have permission to write to this folder. To allow Kiwi Encoder to write to this folder, click \"Allow\"" = "Kiwi Encoderにはこのフォルダーに書き込む権限がありません。このフォルダーに書き込むには、\"許可\"をクリックしてください";
 
 /* Preferences -> Output Name Token */
 "Height" = "高さ";
@@ -259,7 +259,7 @@ Queue done notification failed message */
 "Hide Sidebar" = "サイドバーを隠す";
 
 /* Quit Alert -> informative text */
-"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "FrameMarkを終了すると現在のエンコードは次回起動時にキューに再読み込みされます。本当に終了しますか＞";
+"If you quit Kiwi Encoder your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "Kiwi Encoderを終了すると現在のエンコードは次回起動時にキューに再読み込みされます。本当に終了しますか＞";
 
 /* Import preset open panel title */
 "Import presets" = "プリセットをインポート";
@@ -356,7 +356,7 @@ Rename preset window -> name alert informative text */
 "Please enter a name." = "名前を入力してください。";
 
 /* Copy Protection Alert -> informative text */
-"Please note that FrameMark does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time FrameMark is run." = "FrameMarkはDVDディスクのコピープロテクト除去はサポートしていないことに留意してください。他のサードパーティソフトウェアを使ってすることはできます。この警告はFrameMark起動ごと1回のみ表示されます。";
+"Please note that Kiwi Encoder does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time Kiwi Encoder is run." = "Kiwi EncoderはDVDディスクのコピープロテクト除去はサポートしていないことに留意してください。他のサードパーティソフトウェアを使ってすることはできます。この警告はKiwi Encoder起動ごと1回のみ表示されます。";
 
 /* Queue Done Alert -> shut down second button
 Queue Done Alert -> sleep second button */
@@ -408,7 +408,7 @@ Queue window title */
 "Quit" = "終了";
 
 /* Queue Window When Done Toolbar Item */
-"Quit FrameMark" = "FrameMarkを終了";
+"Quit Kiwi Encoder" = "Kiwi Encoderを終了";
 
 /* Touch bar */
 "Remaining Time" = "残り時間";
@@ -614,10 +614,10 @@ Rename preset window -> name alert message */
 "You can't undo this action." = "この操作をすると戻すことができません。";
 
 /* Queue Done Alert -> shut down informative text */
-"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences." = "エンコード後にシャットダウンすることが選択されました。これをオフにするには、FrameMark設定に行ってください。";
+"You have selected to shut down the computer after encoding. To turn off shut down, go to the Kiwi Encoder preferences." = "エンコード後にシャットダウンすることが選択されました。これをオフにするには、Kiwi Encoder設定に行ってください。";
 
 /* Queue Done Alert -> sleep informative text */
-"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences." = "エンコード後にスリープすることが選択されました。スリープにするのをやめるするには、FrameMark設定に行ってください。";
+"You have selected to sleep the computer after encoding. To turn off sleeping, go to the Kiwi Encoder preferences." = "エンコード後にスリープすることが選択されました。スリープにするのをやめるするには、Kiwi Encoder設定に行ってください。";
 
 /* Queue -> disk almost full alert informative text */
 "You need to make more space available on your destination disk." = "出力先ディスクの空き容量を増やす必要があります。";

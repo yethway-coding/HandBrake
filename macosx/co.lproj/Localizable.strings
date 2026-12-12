@@ -106,7 +106,7 @@ Touch bar */
 "Are you sure you want to permanently delete the selected presets?" = "Da veru, vulete squassà e prerigature selezziunate ?";
 
 /* Quit Alert -> message */
-"Are you sure you want to quit FrameMark?" = "Da veru, vulete esce da FrameMark ?";
+"Are you sure you want to quit Kiwi Encoder?" = "Da veru, vulete esce da Kiwi Encoder ?";
 
 /* Copy Protection Alert -> first button */
 "Attempt Scan Anyway" = "Pruvà quantunque l’esplurazione";
@@ -241,16 +241,16 @@ Queue done notification failed message */
 "General" = "Generale";
 
 /* Main Window -> title */
-"FrameMark" = "FrameMark";
+"Kiwi Encoder" = "Kiwi Encoder";
 
 /* Preview -> live preview alert message */
-"FrameMark can't open the preview." = "FrameMark ùn pò micca apre a fighjulata.";
+"Kiwi Encoder can't open the preview." = "Kiwi Encoder ùn pò micca apre a fighjulata.";
 
 /* Preview -> live preview alert informative text */
-"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "FrameMark ùn pò micca leghje sta cumbinazione di furmatu video/audio/cuntenidore. Vulete aprelu cù un lettore esternu ?";
+"Kiwi Encoder can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "Kiwi Encoder ùn pò micca leghje sta cumbinazione di furmatu video/audio/cuntenidore. Vulete aprelu cù un lettore esternu ?";
 
 /* Main Window -> Same as source destination open panel */
-"FrameMark does not have permission to write to this folder. To allow FrameMark to write to this folder, click \"Allow\"" = "FrameMark ùn hà micca u permessu di scrive in stu cartulare. Per permette à FrameMark di scrive in stu cartulare, cliccu nant’à « Permette »";
+"Kiwi Encoder does not have permission to write to this folder. To allow Kiwi Encoder to write to this folder, click \"Allow\"" = "Kiwi Encoder ùn hà micca u permessu di scrive in stu cartulare. Per permette à Kiwi Encoder di scrive in stu cartulare, cliccu nant’à « Permette »";
 
 /* Preferences -> Output Name Token */
 "Height" = "Altezza";
@@ -259,7 +259,7 @@ Queue done notification failed message */
 "Hide Sidebar" = "Piattà a barra laterale";
 
 /* Quit Alert -> informative text */
-"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "S’è vo iscete d’FrameMark, a vostra cudificazione attuale serà ricaricata in a fila d’attesa à u prossimu avviu. Vulete esce quantunque ?";
+"If you quit Kiwi Encoder your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "S’è vo iscete d’Kiwi Encoder, a vostra cudificazione attuale serà ricaricata in a fila d’attesa à u prossimu avviu. Vulete esce quantunque ?";
 
 /* Import preset open panel title */
 "Import presets" = "Impurtà prerigature";
@@ -359,7 +359,7 @@ Rename preset window -> name alert informative text */
 "Please enter a name." = "Stampittate un nome.";
 
 /* Copy Protection Alert -> informative text */
-"Please note that FrameMark does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time FrameMark is run." = "Sappiate chì FrameMark ùn permette micca di caccià e prutezzioni contr’à a copia nant’à i dischi DVD. Per ottene sta funzione, ci vulerà à impiegà un prugramma esternu. St’avertimentu serà affissatu solu una volta à ogni avviu d’FrameMark.";
+"Please note that Kiwi Encoder does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time Kiwi Encoder is run." = "Sappiate chì Kiwi Encoder ùn permette micca di caccià e prutezzioni contr’à a copia nant’à i dischi DVD. Per ottene sta funzione, ci vulerà à impiegà un prugramma esternu. St’avertimentu serà affissatu solu una volta à ogni avviu d’Kiwi Encoder.";
 
 /* Queue Done Alert -> shut down second button
 Queue Done Alert -> sleep second button */
@@ -411,7 +411,7 @@ Queue window title */
 "Quit" = "Esce";
 
 /* Queue Window When Done Toolbar Item */
-"Quit FrameMark" = "Piantà FrameMark";
+"Quit Kiwi Encoder" = "Piantà Kiwi Encoder";
 
 /* Touch bar */
 "Remaining Time" = "Tempu rimanentu";
@@ -620,10 +620,10 @@ Rename preset window -> name alert message */
 "You can't undo this action." = "Ùn si pò disfà st’azzione.";
 
 /* Queue Done Alert -> shut down informative text */
-"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences." = "Avete sceltu di piantà l’urdinatore dopu à a fine di a cudificazione. Per disattivà sta piantata, andate in e Preferenze d’FrameMark.";
+"You have selected to shut down the computer after encoding. To turn off shut down, go to the Kiwi Encoder preferences." = "Avete sceltu di piantà l’urdinatore dopu à a fine di a cudificazione. Per disattivà sta piantata, andate in e Preferenze d’Kiwi Encoder.";
 
 /* Queue Done Alert -> sleep informative text */
-"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences." = "Avete sceltu di mette l’urdinatore in veghja dopu à a fine di a cudificazione. Per disattivà a messa in veghja, andate in e Preferenze d’FrameMark.";
+"You have selected to sleep the computer after encoding. To turn off sleeping, go to the Kiwi Encoder preferences." = "Avete sceltu di mette l’urdinatore in veghja dopu à a fine di a cudificazione. Per disattivà a messa in veghja, andate in e Preferenze d’Kiwi Encoder.";
 
 /* Queue -> disk almost full alert informative text */
 "You need to make more space available on your destination disk." = "Ci vole à liberà più di spaziu nant’à u vostru discu di destinazione.";

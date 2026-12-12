@@ -66,7 +66,7 @@
 		27D6C76D14B102DA00B785E4 /* libvorbis.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27D6C73D14B102DA00B785E4 /* libvorbis.a */; };
 		27D6C76F14B102DA00B785E4 /* libvorbisenc.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27D6C73E14B102DA00B785E4 /* libvorbisenc.a */; };
 		27D6C77114B102DA00B785E4 /* libx264.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27D6C73F14B102DA00B785E4 /* libx264.a */; };
-		3490BCB41614CF8D002A5AD7 /* FrameMark.icns in Resources */ = {isa = PBXBuildFile; fileRef = 3490BCB31614CF8D002A5AD7 /* FrameMark.icns */; };
+		3490BCB41614CF8D002A5AD7 /* KiwiEncoder.icns in Resources */ = {isa = PBXBuildFile; fileRef = 3490BCB31614CF8D002A5AD7 /* KiwiEncoder.icns */; };
 		A900E6BD1D7B1B5A00CB6C0A /* libopus.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A900E6BC1D7B1B4800CB6C0A /* libopus.a */; };
 		A900E6BE1D7B1B6800CB6C0A /* libopus.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A900E6BC1D7B1B4800CB6C0A /* libopus.a */; };
 		A903C5601CCE78060026B0ED /* NSWindow+HBAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = A903C55F1CCE78060026B0ED /* NSWindow+HBAdditions.m */; };
@@ -498,7 +498,7 @@
 		273F202214ADB8650021BE6D /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 		273F202F14ADB9790021BE6D /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		273F203214ADB9F00021BE6D /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
-		273F203914ADBC210021BE6D /* FrameMark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FrameMark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		273F203914ADBC210021BE6D /* Kiwi Encoder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Kiwi Encoder.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		273F203B14ADBC210021BE6D /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		273F208614ADBE3B0021BE6D /* parsecsv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = parsecsv.c; sourceTree = "<group>"; };
 		273F208714ADBE3B0021BE6D /* parsecsv.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = parsecsv.h; sourceTree = "<group>"; };
@@ -543,7 +543,7 @@
 		27D6C73D14B102DA00B785E4 /* libvorbis.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libvorbis.a; path = external/contrib/lib/libvorbis.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		27D6C73E14B102DA00B785E4 /* libvorbisenc.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libvorbisenc.a; path = external/contrib/lib/libvorbisenc.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		27D6C73F14B102DA00B785E4 /* libx264.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libx264.a; path = external/contrib/lib/libx264.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		3490BCB31614CF8D002A5AD7 /* FrameMark.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = FrameMark.icns; sourceTree = "<group>"; };
+		3490BCB31614CF8D002A5AD7 /* KiwiEncoder.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = KiwiEncoder.icns; sourceTree = "<group>"; };
 		46AB433315F98A2B009C0961 /* HBDockTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBDockTextField.h; sourceTree = "<group>"; };
 		46AB433415F98A2B009C0961 /* HBDockTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBDockTextField.m; sourceTree = "<group>"; };
 		A900E6BC1D7B1B4800CB6C0A /* libopus.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libopus.a; path = external/contrib/lib/libopus.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1518,7 +1518,7 @@
 			isa = PBXGroup;
 			children = (
 				273F1FFF14ADAE950021BE6D /* HandBrakeCLI */,
-				273F203914ADBC210021BE6D /* FrameMark.app */,
+				273F203914ADBC210021BE6D /* Kiwi Encoder.app */,
 				A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */,
 				A9736F0B1C7DA5FE008F1D18 /* HandBrakeKitTests.xctest */,
 				A964D39522FDE8EE00DFCAEA /* HandBrakeXPCService.xpc */,
@@ -1592,7 +1592,7 @@
 		273F20CD14ADC8E60021BE6D /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				3490BCB31614CF8D002A5AD7 /* FrameMark.icns */,
+				3490BCB31614CF8D002A5AD7 /* KiwiEncoder.icns */,
 				A975B02020F7AF29004675CC /* Localizable.strings */,
 				273F217914ADDDA10021BE6D /* English.lproj */,
 				D86C9DD41C6D372500F06F1B /* Assets.xcassets */,
@@ -2204,7 +2204,7 @@
 				A96E461A278D99840016DCBB /* Sparkle */,
 			);
 			productName = HandBrake;
-			productReference = 273F203914ADBC210021BE6D /* FrameMark.app */;
+			productReference = 273F203914ADBC210021BE6D /* Kiwi Encoder.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A93341B5243E1583003A82C2 /* HandBrakeXPCService2 */ = {
@@ -2421,7 +2421,7 @@
 				A9A96BB620CAD5D600A39AFB /* HBTitleSelection.xib in Resources */,
 				A9E52CD8218DD52B00E17B86 /* ExceptionAlert.xib in Resources */,
 				A9A96B8820CAD2D100A39AFB /* HBPlayerHUDController.xib in Resources */,
-				3490BCB41614CF8D002A5AD7 /* FrameMark.icns in Resources */,
+				3490BCB41614CF8D002A5AD7 /* KiwiEncoder.icns in Resources */,
 				A9E1468016BC2AD800C307BC /* NextTemplate.pdf in Resources */,
 				A9A96BB020CAD5BD00A39AFB /* Presets.xib in Resources */,
 				A9E1468116BC2AD800C307BC /* PauseTemplate.pdf in Resources */,
@@ -3826,8 +3826,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
-				PRODUCT_NAME = FrameMark;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoder;
+				PRODUCT_NAME = "Kiwi Encoder";
 				WRAPPER_EXTENSION = app;
 			};
 			name = debug;
@@ -3859,8 +3859,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
-				PRODUCT_NAME = FrameMark;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoder;
+				PRODUCT_NAME = "Kiwi Encoder";
 				WRAPPER_EXTENSION = app;
 			};
 			name = release;
@@ -3941,7 +3941,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4005,7 +4005,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4062,7 +4062,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4120,7 +4120,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4183,7 +4183,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4247,7 +4247,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4304,7 +4304,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4362,7 +4362,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService3;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4425,7 +4425,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4489,7 +4489,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4546,7 +4546,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4604,7 +4604,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService4;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4667,7 +4667,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4731,7 +4731,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4788,7 +4788,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4846,7 +4846,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../../Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkXPCService;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderXPCService;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -4951,7 +4951,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5012,7 +5012,7 @@
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5067,10 +5067,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kiwi Encoder.app/Contents/MacOS/Kiwi Encoder";
 			};
 			name = debug;
 		};
@@ -5114,10 +5114,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kiwi Encoder.app/Contents/MacOS/Kiwi Encoder";
 			};
 			name = release;
 		};
@@ -5311,7 +5311,7 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5366,10 +5366,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kiwi Encoder.app/Contents/MacOS/Kiwi Encoder";
 			};
 			name = "debug-sandbox";
 		};
@@ -5400,8 +5400,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
-				PRODUCT_NAME = FrameMark;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoder;
+				PRODUCT_NAME = "Kiwi Encoder";
 				WRAPPER_EXTENSION = app;
 			};
 			name = "debug-sandbox";
@@ -5589,7 +5589,7 @@
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKit;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKit;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -5638,10 +5638,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMarkKitTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoderKitTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FrameMark.app/Contents/MacOS/FrameMark";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Kiwi Encoder.app/Contents/MacOS/Kiwi Encoder";
 			};
 			name = "release-sandbox";
 		};
@@ -5672,8 +5672,8 @@
 					"\"$(EXTERNAL_BUILD)/libhb\"",
 					"\"$(EXTERNAL_BUILD)/contrib/lib\"",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.FrameMark;
-				PRODUCT_NAME = FrameMark;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yethway.KiwiEncoder;
+				PRODUCT_NAME = "Kiwi Encoder";
 				WRAPPER_EXTENSION = app;
 			};
 			name = "release-sandbox";

@@ -13,7 +13,7 @@ dnl
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>FrameMark</string>
+    <string>Kiwi Encoder</string>
  	<key>CFBundleDocumentTypes</key>
  	<array>
  		<dict>
@@ -40,7 +40,7 @@ dnl
     <key>CFBundleGetInfoString</key>
     <string>__HB_build</string>
 	<key>CFBundleIconFile</key>
-	<string>${EXECUTABLE_NAME}</string>
+	<string>KiwiEncoder</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
@@ -50,7 +50,7 @@ dnl
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.1</string>
+	<string>0.1.2</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
@@ -71,7 +71,7 @@ GPLv2 license.</string>
 	<key>NSUserNotificationAlertStyle</key>
 	<string>alert</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>FrameMark needs access to shut down or put the computer to sleep</string>
+	<string>Kiwi Encoder needs access to shut down or put the computer to sleep</string>
 	<key>NSAppleScriptEnabled</key>
 	<true/>
 	<key>NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac</key>

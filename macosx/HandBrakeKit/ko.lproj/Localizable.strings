@@ -311,7 +311,7 @@ HBFilters -> off display name */
 "The selected preset is invalid." = "선택된 사전설정이 유효하지 않습니다.";
 
 /* Preset -> import error reason */
-"The selected preset was created with a newer version of FrameMark." = "선택한 사전설정은 최신 버전의 FrameMark로 만들어졌습니다.";
+"The selected preset was created with a newer version of Kiwi Encoder." = "선택한 사전설정은 최신 버전의 Kiwi Encoder로 만들어졌습니다.";
 
 /* Title description */
 "Title %d, %@" = "영상 %1$d, %2$@";

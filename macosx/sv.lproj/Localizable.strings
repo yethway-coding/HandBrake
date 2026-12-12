@@ -106,7 +106,7 @@ Touch bar */
 "Are you sure you want to permanently delete the selected presets?" = "Är du säker på att du vill permanent ta bort valda förval?";
 
 /* Quit Alert -> message */
-"Are you sure you want to quit FrameMark?" = "Är du säker på att du vill avsluta FrameMark?";
+"Are you sure you want to quit Kiwi Encoder?" = "Är du säker på att du vill avsluta Kiwi Encoder?";
 
 /* Copy Protection Alert -> first button */
 "Attempt Scan Anyway" = "Försök läsa in ändå";
@@ -241,16 +241,16 @@ Queue done notification failed message */
 "General" = "Allmänt";
 
 /* Main Window -> title */
-"FrameMark" = "FrameMark";
+"Kiwi Encoder" = "Kiwi Encoder";
 
 /* Preview -> live preview alert message */
-"FrameMark can't open the preview." = "FrameMark kan inte öppna förhandsvisningen.";
+"Kiwi Encoder can't open the preview." = "Kiwi Encoder kan inte öppna förhandsvisningen.";
 
 /* Preview -> live preview alert informative text */
-"FrameMark can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "FrameMark kan inte spela upp denna kombination av video/ljud/container-format. Vill du öppna den i en extern uppspelare?";
+"Kiwi Encoder can't playback this combination of video/audio/container format. Do you want to open it in an external player?" = "Kiwi Encoder kan inte spela upp denna kombination av video/ljud/container-format. Vill du öppna den i en extern uppspelare?";
 
 /* Main Window -> Same as source destination open panel */
-"FrameMark does not have permission to write to this folder. To allow FrameMark to write to this folder, click \"Allow\"" = "FrameMark har inte rättigheter att skriva till denna mapp. Klicka \"Tillåt\" för att tillåta FrameMark att skriva till denna mapp.";
+"Kiwi Encoder does not have permission to write to this folder. To allow Kiwi Encoder to write to this folder, click \"Allow\"" = "Kiwi Encoder har inte rättigheter att skriva till denna mapp. Klicka \"Tillåt\" för att tillåta Kiwi Encoder att skriva till denna mapp.";
 
 /* Preferences -> Output Name Token */
 "Height" = "Höjd";
@@ -259,7 +259,7 @@ Queue done notification failed message */
 "Hide Sidebar" = "Dölj sidofält";
 
 /* Quit Alert -> informative text */
-"If you quit FrameMark your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "Om du avslutar FrameMark kommer din aktuella kodning att läsas in i din kö vid nästa start. Vill du avsluta ändå?";
+"If you quit Kiwi Encoder your current encode will be reloaded into your queue at next launch. Do you want to quit anyway?" = "Om du avslutar Kiwi Encoder kommer din aktuella kodning att läsas in i din kö vid nästa start. Vill du avsluta ändå?";
 
 /* Import preset open panel title */
 "Import presets" = "Importera förval";
@@ -359,7 +359,7 @@ Rename preset window -> name alert informative text */
 "Please enter a name." = "Ange ett namn.";
 
 /* Copy Protection Alert -> informative text */
-"Please note that FrameMark does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time FrameMark is run." = "Observera att FrameMark inte har stöd för att ta bort kopieringsskydd från dvd-skivor. Du kan om du vill använda en annan tredjepartsprogramvara för denna funktion. Denna varning kommer att visas en gång varje gång som FrameMark körs.";
+"Please note that Kiwi Encoder does not support the removal of copy-protection from DVD Discs. You can if you wish use any other 3rd party software for this function. This warning will be shown only once each time Kiwi Encoder is run." = "Observera att Kiwi Encoder inte har stöd för att ta bort kopieringsskydd från dvd-skivor. Du kan om du vill använda en annan tredjepartsprogramvara för denna funktion. Denna varning kommer att visas en gång varje gång som Kiwi Encoder körs.";
 
 /* Queue Done Alert -> shut down second button
 Queue Done Alert -> sleep second button */
@@ -411,7 +411,7 @@ Queue window title */
 "Quit" = "Avsluta";
 
 /* Queue Window When Done Toolbar Item */
-"Quit FrameMark" = "Avsluta FrameMark";
+"Quit Kiwi Encoder" = "Avsluta Kiwi Encoder";
 
 /* Touch bar */
 "Remaining Time" = "Återstående tid";
@@ -620,10 +620,10 @@ Rename preset window -> name alert message */
 "You can't undo this action." = "Du kan inte ångra denna åtgärd.";
 
 /* Queue Done Alert -> shut down informative text */
-"You have selected to shut down the computer after encoding. To turn off shut down, go to the FrameMark preferences." = "Du har valt att stänga av datorn efter kodningen. Gå till FrameMark-inställningarna för att inaktivera avstängningen.";
+"You have selected to shut down the computer after encoding. To turn off shut down, go to the Kiwi Encoder preferences." = "Du har valt att stänga av datorn efter kodningen. Gå till Kiwi Encoder-inställningarna för att inaktivera avstängningen.";
 
 /* Queue Done Alert -> sleep informative text */
-"You have selected to sleep the computer after encoding. To turn off sleeping, go to the FrameMark preferences." = "Du har valt att försätta datorn i viloläge efter kodningen. Gå till FrameMark-inställningarna för att inaktivera viloläget.";
+"You have selected to sleep the computer after encoding. To turn off sleeping, go to the Kiwi Encoder preferences." = "Du har valt att försätta datorn i viloläge efter kodningen. Gå till Kiwi Encoder-inställningarna för att inaktivera viloläget.";
 
 /* Queue -> disk almost full alert informative text */
 "You need to make more space available on your destination disk." = "Du behöver frigöra mer plats på din måldisk.";
