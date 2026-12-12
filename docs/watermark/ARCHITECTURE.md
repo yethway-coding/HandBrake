@@ -16,6 +16,14 @@
 | test/watermark/run.py, model.m and preview.m | Exercise the CLI, AppKit editor, HandBrakeKit archive, batch and image preview. |
 | scripts/package-watermark.sh | Verify the application, make a disk image and calculate its checksum. |
 
+## FrameMark packaging and isolation
+
+The Xcode project, macosx/Info.plist.m4 and FrameMark.icns define the product and icon. The app identifier is com.yethway.FrameMark. HBQueue and HBRemoteCore select com.yethway.FrameMarkXPCService and its numbered siblings 2 through 4. HBUtilities uses the FrameMark support directory. Existing upstream queues stay separate.
+
+HBAppDelegate, HBPreferencesController, MainMenu.xib, Preferences.xib and HandBrake.entitlements route users to fork releases and remove the upstream updater integration. The macosx module files, hbsign and pkg/darwin/module.rules follow the new product path. The package script checks all five identities and compares the bundled icon with the source.
+
+In libhb/hb_json.c, the subtitle import helper copies the filename while the JSON still owns the string. Avoiding a second allocation eliminates the leaked import path seen in the long test.
+
 ## Configuration
 
 PictureWatermarks is a JSON array encoded in a preset string so nested fields survive the preset template cleaner. PictureWatermarksDisabled is a boolean. Empty or absent fields produce the upstream behavior. Each layer holds an absolute path, enabled flag, source pixel dimensions iw/ih, position 0–8 in row-major order or 9 for custom, x/y, marginX/marginY, width/height, scale, lock, relative, opacity, entire, start/end and fadeIn/fadeOut. Times are seconds. Queue snapshots contain settings and paths. The app stores read-only security-scoped bookmarks in local defaults, separate from exported presets. On another Mac replace inaccessible images. A queue snapshot does not freeze image bytes.

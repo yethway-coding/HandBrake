@@ -9,3 +9,10 @@
 - Added CLI, HandBrakeKit and AppKit regression checks, a local disk image packaging script and developer and user documentation.
 
 See ARCHITECTURE.md for the file map and TEST_REPORT.md for measured results and remaining validation.
+
+## FrameMark 0.1.0 prerelease
+
+- Separated the app, support directory and four worker identities from upstream HandBrake. Added the supplied purple WM icon and a link to fork releases.
+- Built all ten Metal shaders locally, validated sandboxed queue restoration and compared a movie preview with encoded frames.
+- Removed a redundant subtitle import path allocation found during the feature-length test.
+- Added package identity and artwork checks, a source revision link and a SHA-256 sidecar.

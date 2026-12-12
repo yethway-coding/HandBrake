@@ -1,6 +1,42 @@
-# Validation on 2026-12-12
+# FrameMark 0.1.0 validation on 2026-12-12
 
-Apple M2, arm64, macOS 26, Xcode 26.3. The unmodified 1.11.2 source and the custom build both used matching precompiled upstream Metal shaders as described in BUILD_GUIDE.md. The original app process launched and the CLI encoded 96 H.264 frames plus AAC before source changes. A custom application process also launched. Direct interaction with its windows was unavailable because Computer Use did not grant access.
+Apple M2, arm64, macOS 26, Xcode 26.3. This prerelease uses ten locally compiled Metal libraries. The first prototype measurements below used precompiled libraries.
+
+## Application and queue
+
+AppleScript and System Events drove the actual sandboxed GUI. Opened a source, selected a PNG through the Filters file picker, checked its path and thumbnail and picked an output folder. Queued one top-right PNG at full opacity. Changed opacity to 65 percent and added a bottom-left JPEG for the next job. Confirmed independent queue snapshots, quit, relaunched and resumed two pending jobs through XPC. The low-space guard initially paused work. Both jobs finished after space was available.
+
+A separate queue encoded complete online copies of [Big Buck Bunny](https://archive.org/details/BigBuckBunny_328) at 416×240, 14,314 frames and [Elephants Dream](https://archive.org/details/ElephantsDream) at 640×360, 15,691 frames. Both completed without decoder errors. Checked top-right and bottom-right logos in decoded frames. These were short films.
+
+Compared a five-second movie preview of Elephants Dream against its output using FFmpeg SSIM on the 128×128 region at (496, 216). At 0.5, 1, 2 and 3 seconds SSIM was 1.000000. At 4 seconds it was 0.999011. This samples one static layer and does not establish exact preview parity on all sources.
+
+## Feature-length CLI validation
+
+[Internet Archive source](https://archive.org/details/Night.Of.The.Living.Dead_1080p), NightOfTheLivingDead_PS3.mp4, MD5 7b04baa71fb6bbed0a79d1a19d68bf4c, 1920×1080 H.264, 137,928 frames, 5752.81 seconds, AAC stereo. Used one 128 px PNG at 75 percent opacity, top right with 32 and 28 px margins. Burned a UTF-8 Myanmar test cue from 0.2 to 3.8 seconds with NotoSansMyanmar. The test cue covers only the opening. Kept AAC passthrough and Apple AVE HEVC VideoToolbox speed encoding, single pass with VFR, no crop.
+
+With hardware decoding and Metal blending at 1050 kb/s target the job took 475.99 seconds, averaged 293.36 fps and produced 830,165,037 bytes. The logo was visible at 2, 2700 and 5740 seconds and the subtitle at 2 seconds. FFmpeg decoded the whole output successfully. The HandBrake H.264 decoder logged one error near 104.896 seconds and output had 137,927 frames. A short upstream CLI control reproduced the error with hardware decoding. Software decoding avoided it. The source decoded cleanly with FFmpeg.
+
+A retry stopped at the test harness free-space threshold. A leaks snapshot found a 32-byte subtitle path allocation. Fixed ownership in libhb/hb_json.c and reran test/watermark/run.py successfully. A sandboxed worker snapshot during the separate GUI batch reported zero leaked bytes. These are point-in-time samples.
+
+The final pass used software H.264 decoding, CPU blending and hardware HEVC encoding at 850 kb/s target. The two passes have different bitrate targets and are not matched benchmarks. The CLI averaged 289.51 fps and the monitoring script recorded 480.88 seconds including polling. Sampled RSS peaked at 426.86 MiB at five-second sampling intervals. Early and late leaks snapshots both reported zero leaked bytes.
+
+The output was 686,462,215 bytes, 5752.810333 seconds, HEVC 1920×1080 with 137,928 frames and zero H.264 or AAC decoder errors. The sync estimate of 137,929 was one above the actual input frame count. AAC passthrough retained 269,662 of 269,663 packets. The output started around 21 ms and its compressed payload SHA-256 matched the input after excluding the first 32-byte packet. Checked the Myanmar line and logo at 2 seconds and the logo at 2700 and 5740 seconds.
+
+The optional --videotoolbox regression also passed. It checks changed pixels in the subtitle region against a separate no-subtitle control, samples both layers, checks Apple AVE HEVC selection and compares copied AAC hashes against a bypass job.
+
+## Distribution
+
+Verified the app identifier, four XPC identifiers and bundled icon. hdiutil verify, SHA-256 verification and deep strict code signature verification of the mounted app passed. The disk image includes source revision a1b0506 in Source.txt. Later test and documentation changes do not change the binary. DMG SHA-256 is 5db90c073f07db161a877d6bc4627aeb28c8f7bbb44a13ae5adf04049a56f975. Signing is ad hoc. Developer ID signing and notarization remain outstanding.
+
+## Remaining coverage
+
+Intel, a device without Metal, Dolby Vision, HDR10+, long VFR inputs, drag interactions, multi-day stability, several feature-length films in one queue and notarized installation remain unverified. The tests do not measure thermal throttling or establish color-managed HDR logo luminance. The picker uses the deprecated allowedFileTypes API.
+
+---
+
+# Earlier HandBrake prototype validation on 2026-12-12
+
+Apple M2, arm64, macOS 26, Xcode 26.3. The unmodified 1.11.2 source and the custom build both used matching precompiled upstream Metal shaders during the initial toolchain download stall. The original app process launched and the CLI encoded 96 H.264 frames plus AAC before source changes. A custom application process also launched. Direct interaction with its windows was unavailable because Computer Use did not grant access.
 
 ## Results
 
@@ -33,7 +69,3 @@ Four seconds of 1280×720 testsrc2 at 24 fps with mono AAC, x264 fast CQ 22, no 
 | Two layers | 1.05 | 91.43 | 197.1 | 6.64 | 388.69 | 1503281 | 0.965633 |
 
 The SSIM comparison includes intentionally changed pixels. These brief synthetic runs cannot predict sustained performance or output size on a movie. For four extra geometry, order and anchor runs the sandbox denied the time utility access to kern.clockrate after encoding. libhb returned success and the resulting frames were decoded separately.
-
-## Remaining coverage
-
-No manual GUI file picker, drag interactions, complete app restart, sandboxed queue XPC permission retention, movie preview window, Intel Mac, GPU-less device, Dolby Vision, HDR10+, long VFR material, sustained thermal load, universal binary or notarized installation test. The standalone secure archive and preview tests do not cover those workflows. Mastering metadata retention does not validate color-managed HDR watermark luminance. The file picker uses the project's older allowedFileTypes API and a standalone compilation warns about deprecation. The package is an evaluation build.

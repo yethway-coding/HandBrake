@@ -1,6 +1,6 @@
 # Using Watermark
 
-Keep the custom application in a separate folder. It has the same app name and bundle ID as upstream HandBrake. Quit other HandBrake instances first. Preferences and queues may be shared. Back up existing presets and queues before switching builds.
+FrameMark uses its own bundle ID, preferences and queue. It leaves upstream HandBrake installed separately. Export presets from HandBrake and import them in FrameMark if needed. Use FrameMark Releases… for updates. This Apple Silicon prerelease is ad hoc signed and unnotarized. macOS may block it.
 
 1. Open a source and choose an encoding preset. Set output size, cropping, rotation and padding in Dimensions.
 2. In Filters, choose Add Image… in Watermark. Select a PNG or JPEG. Transparent PNG is recommended. The first layer defaults to top right with 16-pixel margins.
@@ -14,3 +14,5 @@ Keep the custom application in a separate folder. It has the same app name and b
 ## Myanmar subtitle workflow
 
 Select H.265 (VideoToolbox) or its 10-bit variant where available. Import the Unicode Myanmar SRT with UTF-8 encoding and select Burn In. Check a subtitle cue in Movie Preview and avoid placing the watermark over that region. Select AAC Passthru for a compatible AAC source or an appropriate passthrough option for the selected container. Keep existing quality and frame rate choices. File size depends on the source and encoder. Use MKV for extra subtitle or audio formats unsupported in MP4.
+
+If a source shows decoder errors or drops frames, clear “Enable the VideoToolbox hardware decoders” in Settings and rescan the source. Leave H.265 (VideoToolbox) selected as the video encoder. This combination passed the full 1080p test. Check the activity log for decoder errors before discarding originals.
