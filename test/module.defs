@@ -85,7 +85,7 @@ ifeq (1,$(HAS.pthread))
 else
     TEST.GCC.l += pthreadGC2
 endif
-    TEST.GCC.l += bcrypt iconv ws2_32 regex uuid ole32 windowscodecs gdi32 userenv ntdll
+    TEST.GCC.l += bcrypt iconv ws2_32 regex uuid ole32 windowscodecs gdi32 userenv ntdll synchronization
     ifeq (1,$(FEATURE.mf))
         TEST.GCC.l += mfplat strmiids
     endif
