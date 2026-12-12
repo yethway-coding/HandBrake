@@ -1780,8 +1780,6 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
             }
             else if (importfile != NULL)
             {
-                sub_config.src_filename = strdup(importfile);
-
                 const char * lang = "und";
                 const char * srtcodeset = "UTF-8";
                 const char * format = "SRT";
@@ -1818,6 +1816,8 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
                     source = IMPORTSSA;
                 }
                 sub_config.external_filename = (char*)external_filename;
+                // The import helper copies the filename while the JSON is alive.
+                sub_config.src_filename = importfile;
                 hb_import_subtitle_add(job, &sub_config, lang, source);
             }
         }
