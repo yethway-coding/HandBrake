@@ -5178,6 +5178,11 @@ hb_filter_object_t * hb_filter_get( int filter_id )
             filter = &hb_filter_chroma_smooth;
             break;
 
+#ifdef __APPLE__
+        case HB_FILTER_WATERMARK:
+            filter = &hb_filter_watermark;
+            break;
+#endif
         case HB_FILTER_RENDER_SUB:
             filter = &hb_filter_render_sub;
             break;

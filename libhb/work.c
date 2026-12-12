@@ -1807,6 +1807,13 @@ static void do_job(hb_job_t *job)
             filter->done = &job->done;
             if (filter->init != NULL && filter->init(filter, &init))
             {
+                // An explicitly requested watermark must never silently disappear.
+                if (filter->id == HB_FILTER_WATERMARK)
+                {
+                    *job->done_error = HB_ERROR_INIT;
+                    *job->die = 1;
+                    goto cleanup;
+                }
                 hb_log( "Failure to initialise filter '%s', disabling",
                         filter->name );
                 hb_list_rem( job->list_filter, filter );

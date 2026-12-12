@@ -1673,6 +1673,7 @@ enum
     // except that they must be after the above filters
     HB_FILTER_AVFILTER,
 
+    HB_FILTER_WATERMARK,
     HB_FILTER_LAST,
     // wrapper filter for frame based multi-threading of simple filters
     HB_FILTER_MT_FRAME
