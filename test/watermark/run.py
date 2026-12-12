@@ -78,7 +78,8 @@ with tempfile.TemporaryDirectory(dir=root / 'build') as folder:
     run(tmp / 'model', tmp / 'layers.json')
     compile_test('preview')
     run(tmp / 'preview', video, tmp / 'layers.json', tmp / 'still.png')
+    assert pixel(tmp / 'second.mp4', 345, 130)[0] < 25
     for x, y in [(345, 130), (1210, 650)]:
-        a, b = pixel(tmp / 'still.png', x, y), pixel(output, x, y)
+        a, b = pixel(tmp / 'still.png', x, y), pixel(tmp / 'preview-test.mp4', x, y)
         assert max(abs(i - j) for i, j in zip(a, b)) < 25, (a, b)
     print('Watermark regression passed')

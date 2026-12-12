@@ -28,7 +28,23 @@ int main(int argc, const char **argv)
             NSData *png = [rep representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
             NSCAssert([png writeToFile:@(argv[3]) atomically:YES], @"Write preview");
             CGImageRelease(image);
-            done = YES;
+            NSData *archive = [NSKeyedArchiver archivedDataWithRootObject:job requiringSecureCoding:YES error:NULL];
+            HBJob *restored = [NSKeyedUnarchiver unarchivedObjectOfClass:HBJob.class fromData:archive error:NULL];
+            NSCAssert([restored.filters.watermarks isEqual:job.filters.watermarks], @"Full job archive");
+            restored.title = core.titles.firstObject;
+            HBJob *second = [restored copy];
+            // HBJob copies intentionally omit the weak title. Rebind as the queue worker does.
+            second.title = core.titles.firstObject;
+            second.filters.watermarksDisabled = YES;
+            second.destinationFileName = @"second.mp4";
+            HBCoreProgressHandler progress = ^(HBState state, HBProgress progress, NSString *info) {};
+            [core encodeJob:restored progressHandler:progress completionHandler:^(HBCoreResult first) {
+                NSCAssert(first.code == HBCoreResultCodeDone, @"Restored job encode");
+                [core encodeJob:second progressHandler:progress completionHandler:^(HBCoreResult next) {
+                    NSCAssert(next.code == HBCoreResultCodeDone, @"Second job encode");
+                    done = YES;
+                }];
+            }];
         }];
         NSDate *end = [NSDate dateWithTimeIntervalSinceNow:30];
         while (!done && end.timeIntervalSinceNow > 0)
