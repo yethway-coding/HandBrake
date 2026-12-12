@@ -76,6 +76,7 @@
 		A91119A41C7DD614001C463C /* HBSubtitlesDefaults.h in Headers */ = {isa = PBXBuildFile; fileRef = A9F4728B1976BAA70009EC65 /* HBSubtitlesDefaults.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A913DDFC2AAB828D004D2C5E /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A99B989F27957FCE00DCD062 /* Metal.framework */; };
 		A91485FE1F61296100374C12 /* HBFiltersViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = A91485FD1F61296100374C12 /* HBFiltersViewController.m */; };
+		D82489FE1F61296100374C12 /* HBWatermarkEditor.m in Sources */ = {isa = PBXBuildFile; fileRef = D82489FD1F61296100374C12 /* HBWatermarkEditor.m */; };
 		A914BCB31BC441C700157917 /* HBPreviewView.m in Sources */ = {isa = PBXBuildFile; fileRef = A914BCB21BC441C700157917 /* HBPreviewView.m */; };
 		A9150DAE243F7BE200694870 /* HBQueueDockTileController.m in Sources */ = {isa = PBXBuildFile; fileRef = A9150DAD243F7BE200694870 /* HBQueueDockTileController.m */; };
 		A916180E1C845161000556C6 /* NSDictionary+HBAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = A93B0DF71C804CF50051A3FA /* NSDictionary+HBAdditions.m */; };
@@ -586,6 +587,7 @@
 		A910FA602E92A77200F5740A /* HandBrake.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = HandBrake.icon; sourceTree = "<group>"; };
 		A91485FC1F61296100374C12 /* HBFiltersViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HBFiltersViewController.h; sourceTree = "<group>"; };
 		A91485FD1F61296100374C12 /* HBFiltersViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HBFiltersViewController.m; sourceTree = "<group>"; };
+		D82489FD1F61296100374C12 /* HBWatermarkEditor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HBWatermarkEditor.m; sourceTree = "<group>"; };
 		A914BCB11BC441C700157917 /* HBPreviewView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBPreviewView.h; sourceTree = "<group>"; };
 		A914BCB21BC441C700157917 /* HBPreviewView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBPreviewView.m; sourceTree = "<group>"; };
 		A9150DAC243F7BE200694870 /* HBQueueDockTileController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HBQueueDockTileController.h; sourceTree = "<group>"; };
@@ -2015,6 +2017,7 @@
 				A9A96BB720CAD5ED00A39AFB /* HBPictureViewController.xib */,
 				A91485FC1F61296100374C12 /* HBFiltersViewController.h */,
 				A91485FD1F61296100374C12 /* HBFiltersViewController.m */,
+				D82489FD1F61296100374C12 /* HBWatermarkEditor.m */,
 				A9A96BBA20CAD5F300A39AFB /* HBFiltersViewController.xib */,
 				A93E0ED01972957000FD67FB /* HBVideoController.h */,
 				A93E0ED11972957000FD67FB /* HBVideoController.m */,
@@ -2573,6 +2576,7 @@
 				273F20AC14ADBE670021BE6D /* HBController.m in Sources */,
 				A93E0ED31972957000FD67FB /* HBVideoController.m in Sources */,
 				A91485FE1F61296100374C12 /* HBFiltersViewController.m in Sources */,
+				D82489FE1F61296100374C12 /* HBWatermarkEditor.m in Sources */,
 				A96664B01CCE45BF00DA4A57 /* HBPlayerHUDController.m in Sources */,
 				A99F40CF1B624E7E00750170 /* HBPictureViewController.m in Sources */,
 				273F20AF14ADBE670021BE6D /* HBAudioController.m in Sources */,

@@ -44,6 +44,9 @@ extern NSString * const HBFiltersChangedNotification;
 @property (nonatomic, readwrite, copy) NSString *deblockTune;
 @property (nonatomic, readwrite, copy) NSString *deblockCustomString;
 
+@property (nonatomic, copy) NSArray<NSDictionary *> *watermarks;
+@property (nonatomic, readonly) NSArray<NSDictionary *> *activeWatermarks;
+
 @property (nonatomic, readwrite) BOOL grayscale;
 
 @property (nonatomic, readwrite, copy) NSString *colorspace;

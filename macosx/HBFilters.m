@@ -27,6 +27,7 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
     self = [super init];
     if (self)
     {
+        _watermarks = @[];
         _detelecine = @"off";
         _detelecineCustomString = @"";
         _combDetection = @"off";
@@ -886,6 +887,25 @@ NSString * const HBFiltersChangedNotification = @"HBFiltersChangedNotification";
 }
 
 #pragma mark - Grayscale
+
+- (void)setWatermarks:(NSArray<NSDictionary *> *)watermarks
+{
+    if (![_watermarks isEqualToArray:watermarks])
+    {
+        [[self.undo prepareWithInvocationTarget:self] setWatermarks:_watermarks];
+        _watermarks = [[NSArray alloc] initWithArray:watermarks copyItems:YES];
+        [self postChangedNotification];
+    }
+}
+
+- (NSArray<NSDictionary *> *)activeWatermarks
+{
+    if (!self.watermarks.count)
+    {
+        return @[];
+    }
+    return [self.watermarks filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"enabled == YES"]];
+}
 
 - (void)setGrayscale:(BOOL)grayscale
 {

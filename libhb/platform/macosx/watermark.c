@@ -134,7 +134,7 @@ static int prepare_layer(layer_t *layer, hb_dict_t *d, hb_filter_init_t *init,
     else
         w *= scale;
     h = hb_dict_get_bool(d, "lock") ? w * ih / iw :
-        hb_dict_get_bool(d, "relative") ? height * hb_dict_get_double(d, "height") / 100. : h * scale;
+        hb_dict_get_bool(d, "relative") ? h : h * scale;
     if (!(w > 0 && h > 0 && w <= 1e8 && h <= 1e8))
     {
         CGImageRelease(image);

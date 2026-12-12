@@ -679,6 +679,14 @@
         hb_value_free(&filter_dict);
     }
 
+    NSArray *layers = self.filters.activeWatermarks;
+    if (layers.count)
+    {
+        hb_dict_t *settings = [@{@"layers": layers} hb_value];
+        hb_add_filter_dict(job, hb_filter_init(HB_FILTER_WATERMARK), settings);
+        hb_dict_free(&settings);
+    }
+
     return job;
 }
 
