@@ -113,6 +113,8 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
 #pragma mark - Job
 
 @property (nonatomic, nullable) HBJob *job;
+@property (nonatomic, copy) void (^refreshSourcePreset)(void);
+@property (nonatomic, strong) NSButton *sourcePresetButton;
 @property (nonatomic, nullable) HBAutoNamer *autoNamer;
 
 #pragma mark - Queue
@@ -243,6 +245,17 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
 
     _videoController = [[HBVideoController alloc] init];
     self.videoTab.view = self.videoController.view;
+    NSView *videoView = self.videoController.view;
+    NSButton *extract = [NSButton buttonWithTitle:@"Extract Source Preset…" target:self action:@selector(extractSourcePreset:)];
+    extract.controlSize = NSControlSizeSmall;
+    extract.translatesAutoresizingMaskIntoConstraints = NO;
+    extract.enabled = NO;
+    [videoView addSubview:extract];
+    [NSLayoutConstraint activateConstraints:@[
+        [extract.trailingAnchor constraintEqualToAnchor:videoView.trailingAnchor constant:-20],
+        [extract.topAnchor constraintEqualToAnchor:videoView.topAnchor constant:11]
+    ]];
+    self.sourcePresetButton = extract;
 
     _audioController = [[HBAudioController alloc] init];
     self.audioTab.view = self.audioController.view;
@@ -1034,6 +1047,7 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
     self.pictureViewController.picture = job.picture;
     self.filtersViewController.filters = job.filters;
     self.videoController.video = job.video;
+    self.sourcePresetButton.enabled = job != nil;
     self.audioController.audio = job.audio;
     self.subtitlesViewController.subtitles = job.subtitles;
     self.chapterTitlesController.job = job;
@@ -1530,6 +1544,128 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
 }
 
 #pragma mark - Picture
+
+#pragma mark - Source preset
+
+- (void)extractSourcePreset:(NSButton *)button
+{
+    HBJob *job = self.job;
+    if (!job || ![self.window HB_endEditing]) return;
+
+    NSURL *url = job.fileURL;
+    button.enabled = NO;
+    button.title = @"Inspecting…";
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        BOOL scoped = [url startAccessingSecurityScopedResource];
+        HBSourcePreset *source = [HBSourcePreset inspectURL:url];
+        if (scoped) [url stopAccessingSecurityScopedResource];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            button.title = @"Extract Source Preset…";
+            button.enabled = self.job != nil;
+            if (self.job != job || !self.window.isVisible) return;
+            if (!source)
+            {
+                NSAlert *error = [[NSAlert alloc] init];
+                error.messageText = @"Couldn’t inspect this source";
+                error.informativeText = @"Choose a readable local video file such as MKV or MP4. Your settings are unchanged.";
+                [error beginSheetModalForWindow:self.window completionHandler:nil];
+                return;
+            }
+            [self presentSourcePreset:source job:job];
+        });
+    });
+}
+
+- (void)presentSourcePreset:(HBSourcePreset *)source job:(HBJob *)job
+{
+    NSAlert *sheet = [[NSAlert alloc] init];
+    sheet.messageText = @"Extract Source Preset";
+    sheet.informativeText = [NSString stringWithFormat:@"%@\n%@",
+                             job.title.shortFormatDescription, job.title.audioTracks.firstObject.displayName ?: @"No audio"];
+    NSView *body = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 456, 305)];
+    NSPopUpButton *mode = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(0, 276, 456, 26) pullsDown:NO];
+    [mode addItemsWithTitles:@[@"Match Source Encoding", @"Balance Quality and Size (x265)", @"Hardware Accelerated (VideoToolbox)"]];
+    [body addSubview:mode];
+
+    NSTextField *report = [NSTextField wrappingLabelWithString:@""];
+    report.frame = NSMakeRect(2, 100, 452, 169);
+    report.lineBreakMode = NSLineBreakByCharWrapping;
+    report.selectable = YES;
+    [body addSubview:report];
+
+    NSButton *size = [NSButton checkboxWithTitle:@"Use source dimensions (reset cropping and padding)" target:nil action:nil];
+    size.frame = NSMakeRect(0, 78, 456, 20);
+    size.state = NSControlStateValueOn;
+    [body addSubview:size];
+
+    NSTextField *note = [NSTextField wrappingLabelWithString:@"Audio, subtitles, filters and container stay as configured. Use Undo to restore settings."];
+    note.frame = NSMakeRect(2, 43, 452, 33);
+    note.textColor = NSColor.secondaryLabelColor;
+    note.font = [NSFont systemFontOfSize:NSFont.smallSystemFontSize];
+    [body addSubview:note];
+    NSPopUpButton *action = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(0, 8, 456, 26) pullsDown:NO];
+    [action addItemsWithTitles:@[@"Apply Settings", @"Apply and Test Encode (10 seconds)", @"Apply and Save as Preset…", @"Apply and Export JSON…"]];
+    [body addSubview:action];
+    sheet.accessoryView = body;
+    NSButton *apply = [sheet addButtonWithTitle:@"Continue"];
+    [sheet addButtonWithTitle:@"Cancel"];
+    self.refreshSourcePreset = ^{
+        HBSourceMode selected = mode.indexOfSelectedItem;
+        NSString *error = [source validationErrorForJob:job mode:selected];
+        apply.enabled = error == nil;
+        report.stringValue = [NSString stringWithFormat:@"%@\n\n%@", [source summaryForMode:selected],
+                              error ?: @"✓ Encoder and container compatible"];
+    };
+    mode.target = self;
+    mode.action = @selector(sourceModeChanged:);
+    if ([source validationErrorForJob:job mode:HBSourceMatch]) [mode selectItemAtIndex:HBSourceBalanced];
+    self.refreshSourcePreset();
+    [sheet beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse result) {
+        self.refreshSourcePreset = nil;
+        if (result != NSAlertFirstButtonReturn || self.job != job) return;
+        HBSourceMode selected = mode.indexOfSelectedItem;
+        if ([source validationErrorForJob:job mode:selected]) return;
+        NSUndoManager *undo = self.window.undoManager;
+        [undo beginUndoGrouping];
+        [source applyToJob:job mode:selected];
+        if (size.state == NSControlStateValueOn)
+        {
+            HBPicture *picture = job.picture;
+            picture.resolutionLimitMode = HBPictureResolutionLimitModeNone;
+            picture.cropMode = HBPictureCropModeNone;
+            picture.padMode = HBPicturePadModeNone;
+            picture.keepAspectRatio = YES;
+            picture.allowUpscaling = NO;
+            picture.anamorphicMode = job.title.parWidth == job.title.parHeight ? HBPictureAnarmophicModeNone : HBPictureAnarmophicModeAuto;
+            picture.width = picture.angle % 180 ? picture.sourceHeight : picture.sourceWidth;
+        }
+        [undo setActionName:@"Apply Source Preset"];
+        [undo endUndoGrouping];
+        [self customSettingUsed];
+        [self.autoNamer updateFileName];
+        switch (action.indexOfSelectedItem)
+        {
+            case 1:
+                [self.previewController testSourcePreset];
+                break;
+            case 2:
+                [self showAddPresetPanel:self];
+                break;
+            case 3:
+            {
+                HBMutablePreset *preset = [self createPresetFromCurrentSettings];
+                preset.name = job.fileURL.URLByDeletingPathExtension.lastPathComponent;
+                [self.presetView doExportPreset:preset];
+                break;
+            }
+        }
+    }];
+}
+
+- (void)sourceModeChanged:(id)sender
+{
+    if (self.refreshSourcePreset) self.refreshSourcePreset();
+}
 
 - (IBAction)showPreviewWindow:(id)sender
 {

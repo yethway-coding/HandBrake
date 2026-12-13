@@ -309,6 +309,14 @@
         return NO;
     }
 
+    // A settings change can queue a still refresh in this same run loop.
+    // Deliver it before starting the new movie so it cannot cancel that movie.
+    if (self.reloadInQueue)
+    {
+        [NSRunLoop.mainRunLoop cancelPerformSelector:@selector(postReloadNotification) target:self argument:nil];
+        [self postReloadNotification];
+    }
+
     // Generate the file url and directories.
     NSString *extension = self.job.automaticExt;
     NSURL *destURL = [HBPreviewGenerator generateFileURLForType:extension];

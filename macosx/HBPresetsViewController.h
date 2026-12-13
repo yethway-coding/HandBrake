@@ -27,6 +27,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (IBAction)setDefault:(id)sender;
 - (IBAction)deletePreset:(id)sender;
 
+- (void)doExportPreset:(HBPreset *)preset;
 - (IBAction)exportPreset:(id)sender;
 - (IBAction)importPreset:(id)sender;
 

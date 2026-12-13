@@ -547,6 +547,21 @@
     [self.generator cancel];
 }
 
+- (void)testSourcePreset
+{
+    [self showWindow:self];
+    if ([self.generator createMovieAsyncWithImageAtIndex:0 duration:10])
+    {
+        [self switchStateToHUD:self.encodingHUD];
+    }
+    else
+    {
+        NSAlert *alert = [[NSAlert alloc] init];
+        alert.messageText = @"Couldn’t start a preview. Check the source and wait for any active preview to finish.";
+        [alert beginSheetModalForWindow:self.window completionHandler:nil];
+    }
+}
+
 - (void)createMoviePreviewWithPictureIndex:(NSUInteger)index duration:(NSUInteger)duration
 {
     if ([self.generator createMovieAsyncWithImageAtIndex:index duration:duration])

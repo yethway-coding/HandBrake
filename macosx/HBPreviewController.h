@@ -14,6 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface HBPreviewController : NSWindowController <NSWindowDelegate>
 
+- (void)testSourcePreset;
+
 @property (nonatomic, strong, nullable) HBPreviewGenerator *generator;
 @property (nonatomic, strong, nullable) HBPicture *picture;
 
