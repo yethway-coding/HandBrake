@@ -1,5 +1,16 @@
 # Using Watermark
 
+## Extract Source Preset on macOS
+
+Open a local file such as MP4 or MKV and choose Video → Extract Source Preset. Review the proposed video settings before selecting Continue.
+
+- Match Source Encoding targets 8/10-bit AVC or HEVC with x264 or x265. It reads embedded CRF when available. Without CRF, RF defaults to 20 for AVC and 23 for HEVC. The preset is an estimate. Only a subset of x265 numeric and boolean options can transfer.
+- Balance Quality and Size uses x265 10-bit Medium RF 23. Hardware Accelerated uses HEVC 10-bit VideoToolbox Quality CQ 58 on compatible Macs. These starting points cannot guarantee a particular file size.
+- Clear Use source dimensions to retain your crop, padding and size. Audio, subtitles, container and filters including watermarks retain your current configuration. Check these settings before sharing a preset.
+- Choose Apply, a ten-second preview, Save as Preset or Export JSON. Each action applies settings first. Undo restores the previous job settings. With multi-video files the inspected stream can differ from the selected title.
+
+New files identify Kiwi Encoder 0.1.4 as the writing application. Separate codec and muxing library tags remain available.
+
 Kiwi Encoder uses its own bundle ID, preferences and queue. It leaves upstream HandBrake installed separately. Export presets from FrameMark or HandBrake and import them in Kiwi Encoder if needed. Use Kiwi Encoder Releases… for updates. This Apple Silicon prerelease is ad hoc signed and unnotarized. macOS may block it.
 
 1. Open a source and choose an encoding preset. Set output size, cropping, rotation and padding in Dimensions.

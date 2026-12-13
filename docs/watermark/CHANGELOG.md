@@ -1,5 +1,11 @@
 # Watermark branch history
 
+## Kiwi Encoder 0.1.4 macOS prerelease
+
+- Add source inspection, three encoding choices, preview testing and native preset save/export actions to Video.
+- Flush pending settings refreshes before starting a movie preview.
+- Set the output writing application to Kiwi Encoder 0.1.4 in the shared muxer. Update this value with the application version for future releases.
+
 ## Kiwi Encoder 0.1.3 Windows prerelease
 
 - Fixed premature worker exit when Process Isolation is enabled. The worker monitors the owning process provided in HB_PID and no longer polls for HandBrake.exe.

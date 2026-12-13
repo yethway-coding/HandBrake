@@ -1,5 +1,12 @@
 # Kiwi Encoder 0.1.3 Windows worker fix on 2026-12-13
 
+## Kiwi Encoder 0.1.4 on Apple Silicon
+
+- Isolated app copy with a temporary bundle ID. Used the Video tab on a 2592×1080 x265 Main 10 MKV. Extracted RF 23 and estimated Ultrafast. After correcting queued preview refresh cancellation, Match and VideoToolbox each produced 240 frames and a 10.026-second MP4. Exported JSON via the GUI and reimported with the CLI for a 2.026-second Main 10 encode.
+- Checked MP4 and MKV with pymediainfo 7.0.1. Both general tracks reported writing_application equal to Kiwi Encoder 0.1.4. MKV separately reported Lavf62.3.102.
+- Compiled test/watermark/source-preset.m against build/xroot/HandBrakeKit.framework and ran with x265 RF23, untagged VT HEVC and x264 RF22 samples. Checks passed including invalid and non-local input rejection.
+- No full movie run, Intel Mac, Windows, sandboxed file permissions or native preset library persistence test for this change.
+
 The 0.1.2 CLI and startup tests missed a worker lifecycle fault. The worker polled for HandBrake.exe every five seconds. With KiwiEncoder.exe open the check incorrectly stopped the job and the GUI reported -12. InstanceWatcher now subscribes to the exit of the process identified by HB_PID. ApiRouter avoids calling StopEncode on a completed, disposed instance.
 
 - [Short worker test](https://github.com/yethway-coding/HandBrake/actions/runs/49027446757) passed on Windows x64 and ARM64. The installed worker stayed alive across a 12-second check with the GUI open and exited on GUI closure.
