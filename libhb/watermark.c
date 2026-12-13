@@ -202,14 +202,24 @@ static int rasterize(layer_t *layer, watermark_image_t img, hb_filter_init_t *in
     int failed = !rgba ||
         FAILED(IWICImagingFactory_CreateFormatConverter(img->factory, &converter)) ||
         FAILED(IWICFormatConverter_Initialize(converter, (IWICBitmapSource *)img->frame,
-                   &GUID_WICPixelFormat32bppPRGBA, WICBitmapDitherTypeNone, NULL, 0,
+                   &GUID_WICPixelFormat32bppPBGRA, WICBitmapDitherTypeNone, NULL, 0,
                    WICBitmapPaletteTypeCustom)) ||
         FAILED(IWICImagingFactory_CreateBitmapScaler(img->factory, &scaler)) ||
         FAILED(IWICBitmapScaler_Initialize(scaler, (IWICBitmapSource *)converter,
                                           w, h, WICBitmapInterpolationModeFant)) ||
         FAILED(IWICBitmapScaler_CopyPixels(scaler, NULL, w * 4, w * h * 4, rgba));
     if (!failed)
+    {
+        // WIC scaling uses premultiplied BGRA. Normalize the byte order
+        // before the shared RGBA compositor unpremultiplies the pixels.
+        for (size_t i = 0; i < (size_t)w * h * 4; i += 4)
+        {
+            uint8_t blue = rgba[i];
+            rgba[i] = rgba[i + 2];
+            rgba[i + 2] = blue;
+        }
         copy_pixels(layer, init, rgba, w, h);
+    }
     free(rgba);
     if (scaler) IWICBitmapScaler_Release(scaler);
     if (converter) IWICFormatConverter_Release(converter);

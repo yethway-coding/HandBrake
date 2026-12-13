@@ -22,7 +22,14 @@ try {
     & $cliPath --preset-import-file test.json -Z Kiwi --min-duration 0 -i $inputPath -o result.mp4 2>&1 | Tee-Object -FilePath encode.log
     if ($LASTEXITCODE -or !(Select-String 'watermark: 1 layer' encode.log)) { throw "Watermark encode failed" }
     Copy-Item result.mp4 "$env:GITHUB_WORKSPACE/result.mp4"
-    if (![Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$dir/result.mp4")).Contains("Kiwi Encoder 0.1.5")) { throw "Missing writing application" }
+    if (![Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$dir/result.mp4")).Contains("Kiwi Encoder 0.1.6")) { throw "Missing writing application" }
+    foreach ($ext in 'png','jpg') {
+        $layer.path = "$env:GITHUB_WORKSPACE/bars.$ext"
+        $preset.PresetList[0].PictureWatermarks = ConvertTo-Json -InputObject @($layer) -Compress
+        $preset | ConvertTo-Json -Depth 80 | Set-Content -Encoding utf8 bars.json
+        & $cliPath --preset-import-file bars.json -Z Kiwi --min-duration 0 -i $inputPath -o "$env:GITHUB_WORKSPACE/bars-$ext.mp4" --stop-at duration:1
+        if ($LASTEXITCODE) { throw "Color test encode failed for $ext" }
+    }
     $inputPath = "$env:GITHUB_WORKSPACE/source.mkv"
     $app = Start-Process $exe -WorkingDirectory $dir -ArgumentList ('"' + $inputPath + '"') -PassThru
     for ($i=0; $i -lt 40; $i++) {

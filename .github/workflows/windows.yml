@@ -181,6 +181,9 @@ jobs:
           ffmpeg -loglevel error -f lavfi -i color=black:s=640x360:r=24:d=5 -c:v libx264 -crf 22 -preset ultrafast sample.mp4
           ffmpeg -loglevel error -f lavfi -i color=black:s=320x180:r=24:d=1 -c:v libx265 -preset ultrafast -x265-params info=0:log-level=error missing.mp4
           ffmpeg -loglevel error -f lavfi -i "testsrc2=s=1280x720:r=24000/1001:d=40,drawbox=x=1150:y=0:w=130:h=100:color=black:t=fill" -f lavfi -i sine=d=40:r=48000 -c:v libx264 -preset ultrafast -crf 28 -c:a aac motion.mp4
+          for ext in jpg png; do
+            ffmpeg -loglevel error -f lavfi -i "color=red:s=240x240,drawbox=x=80:y=0:w=80:h=240:color=lime:t=fill,drawbox=x=160:y=0:w=80:h=240:color=blue:t=fill" -frames:v 1 bars.$ext
+          done
           ffmpeg -loglevel error -f lavfi -i color=white:s=4000x2667,format=yuv444p -frames:v 1 logo.jpg
       - uses: actions/upload-artifact@v7
         with:
@@ -191,6 +194,8 @@ jobs:
             missing.mp4
             motion.mp4
             logo.jpg
+            bars.png
+            bars.jpg
 
   smoke:
     needs: [fixture, build_gui]
@@ -234,6 +239,20 @@ jobs:
         with:
           name: encode-${{ matrix.rid }}
           path: |
+            bars-*.mp4
             result.mp4
             worker.mp4
             source-test.mkv
+
+  watermark_colors:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: encode-*
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 test/watermark/check-colors.py

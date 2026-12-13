@@ -5,7 +5,7 @@ SetCompressor /SOLID lzma
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "WinVer.nsh"
-!define VERSION "0.1.5"
+!define VERSION "0.1.6"
 !define APP "Kiwi Encoder"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\KiwiEncoder"
 !define MUI_ICON "KiwiEncoder.ico"

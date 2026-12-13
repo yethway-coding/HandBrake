@@ -1268,7 +1268,11 @@ static int avformatInit( hb_mux_object_t * m )
         av_dict_set(&m->oc->metadata, "creation_time", now_8601, 0);
     }
 
+#ifdef _WIN32
+    av_dict_set(&m->oc->metadata, "encoding_tool", "Kiwi Encoder 0.1.6", 0);
+#else
     av_dict_set(&m->oc->metadata, "encoding_tool", "Kiwi Encoder 0.1.5", 0);
+#endif
 
     ret = avformat_write_header(m->oc, &av_opts);
     if( ret < 0 )
