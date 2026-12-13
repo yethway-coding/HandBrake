@@ -1,4 +1,8 @@
-# Kiwi Encoder 0.1.5 for Windows
+# Kiwi Encoder 0.1.6 for Windows
+
+## Watermark colors
+
+Version 0.1.6 corrects swapped red and blue channels in Windows watermark images. Reopen the source after the update, use the original logo and regenerate previews. To correct previously burned-in watermarks, encode again from the original source.
 
 ## Install
 

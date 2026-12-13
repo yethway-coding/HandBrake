@@ -1,5 +1,9 @@
 # Watermark branch history
 
+## Windows 0.1.6
+
+Normalize premultiplied WIC BGRA pixels to RGBA before compositing. Add Windows PNG and JPEG channel regression tests. macOS remains at 0.1.5.
+
 ## Kiwi Encoder 0.1.5 for Windows
 
 - Add Video → Extract Source Preset on x86_64 and ARM64, including optional source format and dimensions, preview, save and JSON export.

@@ -1,5 +1,9 @@
 # Kiwi Encoder 0.1.3 Windows worker fix on 2026-12-13
 
+## Windows 0.1.6
+
+[Build and tests](https://github.com/yethway-coding/HandBrake/actions/runs/49098173465) on x64 and ARM64. Decoded scaled 240×240 PNG and JPEG color bars in 80×80 watermarks. Interior RGB samples differed from pure primaries by at most four levels. A transparent logo red sample near (199,0,0) decoded as (1,0,193) on 0.1.5 and (193,7,4) on 0.1.6 on both architectures. Verified all 120 logo and 960 JPEG worker frames for watermark presence. Source preset export and HEVC reimport passed. Summary and Preview share the native filter, but their screen colors were not independently measured.
+
 ## Kiwi Encoder 0.1.5 for Windows
 
 [Installer builds](https://github.com/yethway-coding/HandBrake/actions/runs/49054930733) used the [native CLI and libhb artifacts](https://github.com/yethway-coding/HandBrake/actions/runs/49053222670) from fe2f29c. No native changes followed. The [final smoke run](https://github.com/yethway-coding/HandBrake/actions/runs/49056027591) reused those same installers on Windows Server 2025 x64 and Windows 11 ARM64. Earlier Save As automation selected a list item with a duplicate automation ID and then checked the wrong path. The corrected test uses the Save button and the proposed filename.
