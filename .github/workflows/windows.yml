@@ -236,3 +236,4 @@ jobs:
           path: |
             result.mp4
             worker.mp4
+            source-test.mkv

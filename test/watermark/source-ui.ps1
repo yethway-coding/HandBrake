@@ -36,3 +36,28 @@ Start-Sleep -Seconds 2
 $dest = (Find-KiwiControl Destination).GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
 Write-Host "Source preset destination: $dest"
 if ($dest -notmatch '\.mkv$') { throw "Expected MKV destination" }
+
+# Export the applied job, not the previously selected built-in preset.
+$button = Find-KiwiControl ExtractSourcePreset
+$button.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+$actions = Find-KiwiControl Actions
+$actions.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+Start-Sleep -Milliseconds 500
+$item = $actions.FindFirst([System.Windows.Automation.TreeScope]::Descendants,
+    [System.Windows.Automation.PropertyCondition]::new(
+        [System.Windows.Automation.AutomationElement]::NameProperty, 'Apply and export JSON…'))
+$item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+$actions.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Collapse()
+(Find-KiwiControl ApplyButton).GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+$path = Join-Path $env:RUNNER_TEMP 'KiwiSource.json'
+(Find-KiwiControl '1001').GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path)
+(Find-KiwiControl '1').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+for ($i=0; $i -lt 30 -and !(Test-Path $path); $i++) { Start-Sleep -Milliseconds 500 }
+Start-Sleep -Milliseconds 500
+$preset = (Get-Content $path -Raw | ConvertFrom-Json -Depth 80).PresetList[0]
+Write-Host "Export: $($preset.FileFormat) $($preset.VideoEncoder) $($preset.VideoQualitySlider) $($preset.VideoPreset)"
+if ($preset.FileFormat -ne 'av_mkv' -or $preset.VideoEncoder -ne 'x265_10bit' -or
+    $preset.VideoQualitySlider -ne 23 -or $preset.VideoPreset -ne 'ultrafast') { throw 'Incorrect source preset' }
+& .\HandBrakeCLI.exe --preset-import-file $path -Z $preset.PresetName -i "$env:GITHUB_WORKSPACE/source.mkv" -o source-test.mkv --stop-at duration:2
+if ($LASTEXITCODE -or !(Test-Path source-test.mkv)) { throw 'Could not reimport source preset' }
+Copy-Item source-test.mkv "$env:GITHUB_WORKSPACE/source-test.mkv"
