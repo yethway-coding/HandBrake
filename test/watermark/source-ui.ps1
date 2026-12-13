@@ -50,10 +50,30 @@ $item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Patter
 $actions.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Collapse()
 (Find-KiwiControl ApplyButton).GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
 $path = Join-Path $env:RUNNER_TEMP 'KiwiSource.json'
-(Find-KiwiControl '1001').GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($path)
-(Find-KiwiControl '1').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-for ($i=0; $i -lt 30 -and !(Test-Path $path); $i++) { Start-Sleep -Milliseconds 500 }
+$file = Find-KiwiControl '1001'
+Start-Sleep -Seconds 2
+$field = $file.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
+Write-Host "Initial name: $($field.Current.Value) $($file.Current.Name)"
+$field.SetValue($path)
+Start-Sleep -Milliseconds 750
+Write-Host "Requested name: $($field.Current.Value)"
+$save = Find-KiwiControl '1'
+Write-Host "Save button: $($save.Current.Name)"
+$save.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+for ($i=0; $i -lt 20 -and !(Test-Path $path); $i++) { Start-Sleep -Milliseconds 500 }
 Start-Sleep -Milliseconds 500
+if (!(Test-Path $path)) {
+    $root = [System.Windows.Automation.AutomationElement]::RootElement
+    $pm = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::ProcessIdProperty, $App.Id)
+    foreach ($window in $root.FindAll([System.Windows.Automation.TreeScope]::Children, $pm)) {
+        Write-Host "Window: $($window.Current.Name)"
+        foreach ($el in $window.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+            if ($el.Current.Name) { Write-Host "$($el.Current.AutomationId) $($el.Current.Name)" }
+        }
+    }
+    Get-ChildItem "$env:USERPROFILE/Documents","$env:RUNNER_TEMP","$env:GITHUB_WORKSPACE" -Filter '*.json' -File | Select-Object FullName
+    throw "Preset was not saved"
+}
 $preset = (Get-Content $path -Raw | ConvertFrom-Json -Depth 80).PresetList[0]
 Write-Host "Export: $($preset.FileFormat) $($preset.VideoEncoder) $($preset.VideoQualitySlider) $($preset.VideoPreset)"
 if ($preset.FileFormat -ne 'av_mkv' -or $preset.VideoEncoder -ne 'x265_10bit' -or
