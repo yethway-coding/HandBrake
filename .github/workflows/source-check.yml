@@ -14,6 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - rid: x64
+            artifact: LibHandBrake
+            library: hb.dll
           - rid: arm64
             artifact: LibHandBrake_ARM64
             library: hb_a64.dll
@@ -67,6 +70,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - rid: x64
+            cli: HandBrakeCLI
+            runner: windows-2025
           - rid: arm64
             cli: HandBrakeCLI_ARM64
             runner: windows-11-arm
@@ -104,3 +110,4 @@ jobs:
           path: |
             result.mp4
             worker.mp4
+            source-test.mkv
