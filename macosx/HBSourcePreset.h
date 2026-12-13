@@ -15,6 +15,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSInteger depth;
 @property (nonatomic, readonly) NSInteger bitrate;
 @property (nonatomic, readonly) NSString *codec;
+@property (nonatomic, readonly, nullable) NSString *sourceFormat;
+@property (nonatomic) BOOL useSourceFormat;
 + (nullable instancetype)inspectURL:(NSURL *)url;
 - (NSString *)summaryForMode:(HBSourceMode)mode;
 - (nullable NSString *)validationErrorForJob:(HBJob *)job mode:(HBSourceMode)mode;

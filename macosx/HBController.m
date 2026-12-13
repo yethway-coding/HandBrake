@@ -1582,10 +1582,19 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
     sheet.messageText = @"Extract Source Preset";
     sheet.informativeText = [NSString stringWithFormat:@"%@\n%@",
                              job.title.shortFormatDescription, job.title.audioTracks.firstObject.displayName ?: @"No audio"];
-    NSView *body = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 456, 305)];
+    NSView *body = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 456, 333)];
     NSPopUpButton *mode = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(0, 276, 456, 26) pullsDown:NO];
     [mode addItemsWithTitles:@[@"Match Source Encoding", @"Balance Quality and Size (x265)", @"Hardware Accelerated (VideoToolbox)"]];
     [body addSubview:mode];
+
+    NSString *formatTitle = source.sourceFormat
+        ? [NSString stringWithFormat:@"Use source format (%@)", source.sourceFormat]
+        : @"Keep current format (source format unavailable)";
+    NSButton *format = [NSButton checkboxWithTitle:formatTitle target:self action:@selector(sourceModeChanged:)];
+    format.frame = NSMakeRect(0, 307, 456, 20);
+    format.enabled = source.sourceFormat != nil;
+    format.state = source.useSourceFormat ? NSControlStateValueOn : NSControlStateValueOff;
+    [body addSubview:format];
 
     NSTextField *report = [NSTextField wrappingLabelWithString:@""];
     report.frame = NSMakeRect(2, 100, 452, 169);
@@ -1598,7 +1607,7 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
     size.state = NSControlStateValueOn;
     [body addSubview:size];
 
-    NSTextField *note = [NSTextField wrappingLabelWithString:@"Audio, subtitles, filters and container stay as configured. Use Undo to restore settings."];
+    NSTextField *note = [NSTextField wrappingLabelWithString:@"Changing format may adjust incompatible audio and subtitle tracks. Use Undo to restore settings."];
     note.frame = NSMakeRect(2, 43, 452, 33);
     note.textColor = NSColor.secondaryLabelColor;
     note.font = [NSFont systemFontOfSize:NSFont.smallSystemFontSize];
@@ -1611,6 +1620,7 @@ static void *HBControllerLogLevelContext = &HBControllerLogLevelContext;
     [sheet addButtonWithTitle:@"Cancel"];
     self.refreshSourcePreset = ^{
         HBSourceMode selected = mode.indexOfSelectedItem;
+        source.useSourceFormat = format.state == NSControlStateValueOn;
         NSString *error = [source validationErrorForJob:job mode:selected];
         apply.enabled = error == nil;
         report.stringValue = [NSString stringWithFormat:@"%@\n\n%@", [source summaryForMode:selected],

@@ -6,10 +6,12 @@ Open a local file such as MP4 or MKV and choose Video → Extract Source Preset.
 
 - Match Source Encoding targets 8/10-bit AVC or HEVC with x264 or x265. It reads embedded CRF when available. Without CRF, RF defaults to 20 for AVC and 23 for HEVC. The preset is an estimate. Only a subset of x265 numeric and boolean options can transfer.
 - Balance Quality and Size uses x265 10-bit Medium RF 23. Hardware Accelerated uses HEVC 10-bit VideoToolbox Quality CQ 58 on compatible Macs. These starting points cannot guarantee a particular file size.
-- Clear Use source dimensions to retain your crop, padding and size. Audio, subtitles, container and filters including watermarks retain your current configuration. Check these settings before sharing a preset.
+- Clear Use source dimensions to retain your crop, padding and size. Filters including watermarks retain your current configuration. Check these settings before sharing a preset.
 - Choose Apply, a ten-second preview, Save as Preset or Export JSON. Each action applies settings first. Undo restores the previous job settings. With multi-video files the inspected stream can differ from the selected title.
 
-New files identify Kiwi Encoder 0.1.4 as the writing application. Separate codec and muxing library tags remain available.
+Use source format is checked by default for recognized MKV, MP4 and M4V files in all three modes. M4V uses the MP4 container. Clear the checkbox to keep your current format. Other sources retain the current format. Review audio and subtitles after switching containers. The app checks track compatibility again. MKV previews may require an external player.
+
+New files identify Kiwi Encoder 0.1.5 as the writing application. Separate codec and muxing library tags remain available.
 
 Kiwi Encoder uses its own bundle ID, preferences and queue. It leaves upstream HandBrake installed separately. Export presets from FrameMark or HandBrake and import them in Kiwi Encoder if needed. Use Kiwi Encoder Releases… for updates. This Apple Silicon prerelease is ad hoc signed and unnotarized. macOS may block it.
 

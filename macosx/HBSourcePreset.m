@@ -7,8 +7,10 @@
 #include <libavformat/avformat.h>
 #include <libavcodec/avcodec.h>
 #include <libavutil/pixdesc.h>
+#include <libavutil/avstring.h>
 
 @interface HBSourcePreset ()
+@property (nonatomic) int sourceContainer;
 @property (nonatomic, copy) NSDictionary<NSString *, NSString *> *options;
 @end
 
@@ -90,6 +92,15 @@ static NSString *EncoderText(AVFormatContext *fmt, int index)
             source->_codec = @(avcodec_get_name(par->codec_id));
             source->_depth = desc ? desc->comp[0].depth : 0;
             source->_bitrate = par->bit_rate / 1000;
+
+            // FFmpeg shares demuxers between MKV/WebM and MP4/QuickTime.
+            // Only offer formats we can identify and write with these encoders.
+            NSString *ext = url.pathExtension.lowercaseString;
+            if ([ext isEqual:@"mkv"] && av_match_name("matroska", fmt->iformat->name))
+                source.sourceContainer = HB_MUX_MKV;
+            else if (([ext isEqual:@"mp4"] || [ext isEqual:@"m4v"]) && av_match_name("mp4", fmt->iformat->name))
+                source.sourceContainer = HB_MUX_MP4;
+            source.useSourceFormat = source.sourceContainer != 0;
             source->_encoderInfo = EncoderText(fmt, index);
             NSMutableDictionary *values = [NSMutableDictionary dictionary];
             for (NSString *token in [[source.encoderInfo componentsSeparatedByString:@"options: "].lastObject componentsSeparatedByString:@" "])
@@ -188,6 +199,21 @@ static NSString *EncoderText(AVFormatContext *fmt, int index)
             extra.length ? extra : @"No advanced options copied."];
 }
 
+- (NSString *)sourceFormat
+{
+    switch (self.sourceContainer)
+    {
+        case HB_MUX_MKV: return @"MKV";
+        case HB_MUX_MP4: return @"MP4";
+        default: return nil;
+    }
+}
+
+- (int)containerForJob:(HBJob *)job
+{
+    return self.useSourceFormat && self.sourceContainer ? self.sourceContainer : job.container;
+}
+
 - (NSString *)validationErrorForJob:(HBJob *)job mode:(HBSourceMode)mode
 {
     int encoder = [self encoderForMode:mode];
@@ -195,7 +221,7 @@ static NSString *EncoderText(AVFormatContext *fmt, int index)
         return @"Match requires an 8- or 10-bit H.264 or HEVC source.";
     for (const hb_encoder_t *e = hb_video_encoder_get_next(NULL); e; e = hb_video_encoder_get_next(e))
     {
-        if (e->codec != encoder || !(e->muxers & job.container)) continue;
+        if (e->codec != encoder || !(e->muxers & [self containerForJob:job])) continue;
         if (!hb_video_quality_is_supported(encoder)) return @"Constant quality is unavailable on this device.";
         if (!job.title || job.title.width < 32 || job.title.height < 32) return @"Open a valid video source.";
         return nil;
@@ -206,6 +232,8 @@ static NSString *EncoderText(AVFormatContext *fmt, int index)
 - (void)applyToJob:(HBJob *)job mode:(HBSourceMode)mode
 {
     if ([self validationErrorForJob:job mode:mode]) return;
+    int container = [self containerForJob:job];
+    if (container != job.container) job.container = container;
     HBVideo *v = job.video;
     v.encoder = [self encoderForMode:mode];
     v.preset = [self presetForMode:mode];

@@ -1,5 +1,9 @@
 # Watermark branch history
 
+## Kiwi Encoder 0.1.5 macOS prerelease
+
+Extract Source Preset now matches MKV and MP4 containers by default. Validate the proposed container before applying settings and use the native job setter to update tracks and the output extension.
+
 ## Kiwi Encoder 0.1.4 macOS prerelease
 
 - Add source inspection, three encoding choices, preview testing and native preset save/export actions to Video.

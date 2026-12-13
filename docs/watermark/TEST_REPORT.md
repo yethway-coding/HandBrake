@@ -1,5 +1,9 @@
 # Kiwi Encoder 0.1.3 Windows worker fix on 2026-12-13
 
+## Kiwi Encoder 0.1.5 on Apple Silicon
+
+With an MKV source and an MP4 job, opting out retained MP4. With the default checkbox enabled, Summary switched to MKV and the file extension changed to .mkv. MediaInfo identified the 240-frame preview as Matroska written by Kiwi Encoder 0.1.5. Native playback prompted for an external player. GUI JSON export contained av_mkv and CLI reimport produced a 2.069-second Main 10 Matroska file. The source inspection regression test passed with MKV and MP4 fixtures.
+
 ## Kiwi Encoder 0.1.4 on Apple Silicon
 
 - Isolated app copy with a temporary bundle ID. Used the Video tab on a 2592×1080 x265 Main 10 MKV. Extracted RF 23 and estimated Ultrafast. After correcting queued preview refresh cancellation, Match and VideoToolbox each produced 240 frames and a 10.026-second MP4. Exported JSON via the GUI and reimported with the CLI for a 2.026-second Main 10 encode.
