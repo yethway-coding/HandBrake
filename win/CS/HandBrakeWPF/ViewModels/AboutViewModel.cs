@@ -35,7 +35,7 @@ namespace HandBrakeWPF.ViewModels
         {
             get
             {
-                return "0.1.3";
+                return "0.1.5";
             }
         }
 

@@ -22,6 +22,11 @@
         </Grid.RowDefinitions>
 
 
+        <Button Grid.Row="0" HorizontalAlignment="Right" Margin="0,0,10,5" Padding="10,3"
+                AutomationProperties.AutomationId="ExtractSourcePreset" Content="Extract Source Preset…"
+                Command="{Binding DataContext.RelayCommand, RelativeSource={RelativeSource AncestorType=TabControl}}"
+                CommandParameter="ExtractSourcePreset" />
+
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="2*" />

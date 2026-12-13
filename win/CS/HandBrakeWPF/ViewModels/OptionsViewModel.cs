@@ -1193,7 +1193,7 @@ namespace HandBrakeWPF.ViewModels
 
         /* About HandBrake */
 
-        public string Version { get; } = "0.1.3";
+        public string Version { get; } = "0.1.5";
 
         public string UpdateMessage
         {

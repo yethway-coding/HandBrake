@@ -1,4 +1,4 @@
-# Kiwi Encoder 0.1.3 for Windows
+# Kiwi Encoder 0.1.5 for Windows
 
 ## Install
 
@@ -9,6 +9,14 @@ Settings are stored separately from HandBrake. Windows and macOS builds share th
 ## Upgrade from 0.1.2
 
 If a log reported that HandBrake.exe was no longer running while Kiwi Encoder remained open, the old worker looked for the wrong executable. Close Kiwi Encoder, install the matching Windows update and reopen the app. In Tools → Preferences → Advanced → Process Isolation, restore “Run each queued job in a separate worker process” if you disabled it as a workaround. Check for partial output before retrying. Other causes of an unexpected worker exit can also produce code -12.
+
+## Extract a source preset
+
+Open a local file and choose Video → Extract Source Preset. For MKV and MP4 (including M4V), Use source format is checked when the scanned container and extension agree. Uncheck to keep the current container. Other sources keep the current container. Check audio and subtitle compatibility after a format change. Use source dimensions removes crop, padding and size limits. Clear it to keep your current sizing.
+
+Match Source Encoding uses x264 or x265 for 8-bit and 10-bit AVC or HEVC. An encoder record in the first 8 MiB may supply a CRF and selected x265 options. If missing, suggested settings use RF 20 for AVC or RF 23 for HEVC. The speed preset is an estimate. Balance uses x265 10-bit Medium RF 23. Hardware choices depend on available HEVC encoders with adjustable constant quality. Each hardware encoder has its own quality scale.
+
+Continue applies the settings to this job. Other actions also start a ten-second preview, open the preset editor or export the applied job settings to JSON. These actions do not rewrite older presets or queued jobs. Use a new destination when re-encoding. New MP4 and MKV files identify Kiwi Encoder 0.1.5 as the writing application.
 
 ## Use
 

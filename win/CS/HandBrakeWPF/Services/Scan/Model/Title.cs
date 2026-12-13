@@ -133,6 +133,10 @@ namespace HandBrakeWPF.Services.Scan.Model
         /// </summary>
         public string SourcePath { get; set; }
 
+        public string VideoCodec { get; set; }
+
+        public string Container { get; set; }
+
         public string DisplaySourceName
         {
             get

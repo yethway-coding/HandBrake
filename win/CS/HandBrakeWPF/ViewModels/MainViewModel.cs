@@ -60,7 +60,7 @@ namespace HandBrakeWPF.ViewModels
     using DragEventArgs = System.Windows.DragEventArgs;
     using ILog = Services.Logging.Interfaces.ILog;
 
-    public class MainViewModel : ViewModelBase, IMainViewModel
+    public partial class MainViewModel : ViewModelBase, IMainViewModel
     {
         private readonly IQueueService queueProcessor;
         private readonly IPresetService presetService;
