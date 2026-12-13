@@ -1268,10 +1268,7 @@ static int avformatInit( hb_mux_object_t * m )
         av_dict_set(&m->oc->metadata, "creation_time", now_8601, 0);
     }
 
-    char tool_string[80];
-    snprintf(tool_string, sizeof(tool_string), "HandBrake %s %i",
-             HB_PROJECT_VERSION, HB_PROJECT_BUILD);
-    av_dict_set(&m->oc->metadata, "encoding_tool", tool_string, 0);
+    av_dict_set(&m->oc->metadata, "encoding_tool", "Kiwi Encoder 0.1.4", 0);
 
     ret = avformat_write_header(m->oc, &av_opts);
     if( ret < 0 )
