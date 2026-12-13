@@ -1,5 +1,11 @@
 # Watermark branch history
 
+## Kiwi Encoder 0.1.5 for Windows
+
+- Add Video → Extract Source Preset on x86_64 and ARM64, including optional source format and dimensions, preview, save and JSON export.
+- Identify new encodes with the Kiwi Encoder 0.1.5 writing application. Keep the 0.1.3 worker fix.
+- Exercise installed WPF controls and re-import the exported preset on both Windows runners.
+
 ## Kiwi Encoder 0.1.5 macOS prerelease
 
 Extract Source Preset now matches MKV and MP4 containers by default. Validate the proposed container before applying settings and use the native job setter to update tracks and the output extension.

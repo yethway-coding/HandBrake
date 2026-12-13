@@ -1,5 +1,15 @@
 # Kiwi Encoder 0.1.3 Windows worker fix on 2026-12-13
 
+## Kiwi Encoder 0.1.5 for Windows
+
+[Installer builds](https://github.com/yethway-coding/HandBrake/actions/runs/49054930733) used the [native CLI and libhb artifacts](https://github.com/yethway-coding/HandBrake/actions/runs/49053222670) from fe2f29c. No native changes followed. The [final smoke run](https://github.com/yethway-coding/HandBrake/actions/runs/49056027591) reused those same installers on Windows Server 2025 x64 and Windows 11 ARM64. Earlier Save As automation selected a list item with a duplicate automation ID and then checked the wrong path. The corrected test uses the Save button and the proposed filename.
+
+- Verified native PE architecture of GUI, worker and hb.dll and tested both installer archives.
+- Installed, opened HEVC Main 10 MKV, selected Video, inspected CRF 23, applied MKV and checked .mkv destination. Exported JSON via WPF, checked av_mkv, x265_10bit, RF 23 and ultrafast, then encoded a two-second 640×360 HEVC 10-bit Matroska file with the Windows CLI.
+- On both runners, the five-second PNG test produced 120 frames and the 720p JPEG worker test produced 960 frames with AAC. Checked watermark pixels on every frame of the downloaded MP4 files. MediaInfo reported Kiwi Encoder 0.1.5 on all six downloaded outputs.
+- Tested the managed reader against x264, x265, missing SEI, unsupported depth and invalid options. Also tested a local 2592×1080 Main 10 movie with that reader and used its settings for a ten-second macOS CLI encode.
+- No Windows GPU, full movie, manual preset library persistence or ten-second WPF preview test. Installers are unsigned.
+
 ## Kiwi Encoder 0.1.5 on Apple Silicon
 
 With an MKV source and an MP4 job, opting out retained MP4. With the default checkbox enabled, Summary switched to MKV and the file extension changed to .mkv. MediaInfo identified the 240-frame preview as Matroska written by Kiwi Encoder 0.1.5. Native playback prompted for an external player. GUI JSON export contained av_mkv and CLI reimport produced a 2.069-second Main 10 Matroska file. The source inspection regression test passed with MKV and MP4 fixtures.
