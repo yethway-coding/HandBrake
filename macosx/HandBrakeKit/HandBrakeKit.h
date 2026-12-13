@@ -15,6 +15,7 @@ FOUNDATION_EXPORT const unsigned char HandBrakeKitVersionString[];
 
 #import <HandBrakeKit/HBCore.h>
 #import <HandBrakeKit/HBTitle.h>
+#import <HandBrakeKit/HBSourcePreset.h>
 #import <HandBrakeKit/HBJob.h>
 
 #import <HandBrakeKit/HBRange.h>

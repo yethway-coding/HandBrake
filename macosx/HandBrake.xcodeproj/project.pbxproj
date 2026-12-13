@@ -96,6 +96,7 @@
 		A91AFD0C1A948827009BECED /* HBOutputFileWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = A91AFD0B1A948827009BECED /* HBOutputFileWriter.m */; };
 		A91CE27D1C7DA7320068F46F /* HBCore.m in Sources */ = {isa = PBXBuildFile; fileRef = A9DEC8731A23C87500C79B48 /* HBCore.m */; };
 		A91CE27F1C7DA7320068F46F /* HBTitle.m in Sources */ = {isa = PBXBuildFile; fileRef = A971281E1A2C75180088C076 /* HBTitle.m */; };
+		BADD00140123456789ABCDF0 /* HBSourcePreset.m in Sources */ = {isa = PBXBuildFile; fileRef = BADD00140123456789ABCDF1 /* HBSourcePreset.m */; };
 		A91CE2821C7DA7320068F46F /* HBJob.m in Sources */ = {isa = PBXBuildFile; fileRef = A9DEC87E1A23DF6F00C79B48 /* HBJob.m */; };
 		A91CE2841C7DA7320068F46F /* HBJob+HBJobConversion.m in Sources */ = {isa = PBXBuildFile; fileRef = A990D9061A64562200139032 /* HBJob+HBJobConversion.m */; };
 		A91CE2861C7DA7320068F46F /* HBRange.m in Sources */ = {isa = PBXBuildFile; fileRef = A91806701A4807B000FC9BED /* HBRange.m */; };
@@ -144,6 +145,7 @@
 		A91CE2D41C7DABE40068F46F /* libiconv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = A91CE2D31C7DABE40068F46F /* libiconv.tbd */; };
 		A91CE2D71C7DAEEE0068F46F /* HBCore.h in Headers */ = {isa = PBXBuildFile; fileRef = A9DEC8721A23C87500C79B48 /* HBCore.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A91CE2D81C7DAEEE0068F46F /* HBTitle.h in Headers */ = {isa = PBXBuildFile; fileRef = A971281D1A2C75180088C076 /* HBTitle.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BADD00140123456789ABCDF2 /* HBSourcePreset.h in Headers */ = {isa = PBXBuildFile; fileRef = BADD00140123456789ABCDF3 /* HBSourcePreset.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A91CE2D91C7DAEEE0068F46F /* HBJob.h in Headers */ = {isa = PBXBuildFile; fileRef = A9DEC87D1A23DF6F00C79B48 /* HBJob.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A91CE2DA1C7DAEEE0068F46F /* HBRange.h in Headers */ = {isa = PBXBuildFile; fileRef = A918066F1A4807B000FC9BED /* HBRange.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A91CE2DB1C7DAEEE0068F46F /* HBVideo.h in Headers */ = {isa = PBXBuildFile; fileRef = A9DEC8751A23C88D00C79B48 /* HBVideo.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -769,7 +771,9 @@
 		A9706CB51AC1437800BAEAA8 /* HBExceptionAlertController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBExceptionAlertController.h; sourceTree = "<group>"; };
 		A9706CB61AC1437800BAEAA8 /* HBExceptionAlertController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBExceptionAlertController.m; sourceTree = "<group>"; };
 		A971281D1A2C75180088C076 /* HBTitle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBTitle.h; sourceTree = "<group>"; };
+		BADD00140123456789ABCDF3 /* HBSourcePreset.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBSourcePreset.h; sourceTree = "<group>"; };
 		A971281E1A2C75180088C076 /* HBTitle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBTitle.m; sourceTree = "<group>"; };
+		BADD00140123456789ABCDF1 /* HBSourcePreset.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBSourcePreset.m; sourceTree = "<group>"; };
 		A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = HandBrakeKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9736F041C7DA5FE008F1D18 /* HandBrakeKit.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HandBrakeKit.h; sourceTree = "<group>"; };
 		A9736F061C7DA5FE008F1D18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -1925,7 +1929,9 @@
 				A9DEC8721A23C87500C79B48 /* HBCore.h */,
 				A9DEC8731A23C87500C79B48 /* HBCore.m */,
 				A971281D1A2C75180088C076 /* HBTitle.h */,
+				BADD00140123456789ABCDF3 /* HBSourcePreset.h */,
 				A971281E1A2C75180088C076 /* HBTitle.m */,
+				BADD00140123456789ABCDF1 /* HBSourcePreset.m */,
 				A98FD5941B19C6E400FCC7A5 /* HBTitle+Private.h */,
 				A9DEC87D1A23DF6F00C79B48 /* HBJob.h */,
 				A9DEC87E1A23DF6F00C79B48 /* HBJob.m */,
@@ -2107,6 +2113,7 @@
 				A9736F051C7DA5FE008F1D18 /* HandBrakeKit.h in Headers */,
 				A91CE2D71C7DAEEE0068F46F /* HBCore.h in Headers */,
 				A91CE2D81C7DAEEE0068F46F /* HBTitle.h in Headers */,
+				BADD00140123456789ABCDF2 /* HBSourcePreset.h in Headers */,
 				A91CE2D91C7DAEEE0068F46F /* HBJob.h in Headers */,
 				A91CE2DA1C7DAEEE0068F46F /* HBRange.h in Headers */,
 				A91CE2DB1C7DAEEE0068F46F /* HBVideo.h in Headers */,
@@ -2682,6 +2689,7 @@
 				A91CE2B01C7DA9FB0068F46F /* HBUtilities.m in Sources */,
 				A91CE27D1C7DA7320068F46F /* HBCore.m in Sources */,
 				A91CE27F1C7DA7320068F46F /* HBTitle.m in Sources */,
+				BADD00140123456789ABCDF0 /* HBSourcePreset.m in Sources */,
 				A91CE2821C7DA7320068F46F /* HBJob.m in Sources */,
 				A91CE2841C7DA7320068F46F /* HBJob+HBJobConversion.m in Sources */,
 				A91F97361D7B2A4E00D82DCE /* HBAudioTransformers.m in Sources */,
