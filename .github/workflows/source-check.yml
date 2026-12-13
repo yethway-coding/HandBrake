@@ -1,4 +1,4 @@
-name: Windows source preset verification
+name: Windows source preset export verification
 on:
   push:
     branches: [feature/watermark]
