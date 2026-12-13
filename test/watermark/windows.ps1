@@ -22,16 +22,19 @@ try {
     & $cliPath --preset-import-file test.json -Z Kiwi --min-duration 0 -i $inputPath -o result.mp4 2>&1 | Tee-Object -FilePath encode.log
     if ($LASTEXITCODE -or !(Select-String 'watermark: 1 layer' encode.log)) { throw "Watermark encode failed" }
     Copy-Item result.mp4 "$env:GITHUB_WORKSPACE/result.mp4"
+    if (![Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$dir/result.mp4")).Contains("Kiwi Encoder 0.1.5")) { throw "Missing writing application" }
+    $inputPath = "$env:GITHUB_WORKSPACE/source.mkv"
     $app = Start-Process $exe -WorkingDirectory $dir -ArgumentList ('"' + $inputPath + '"') -PassThru
     for ($i=0; $i -lt 40; $i++) {
         Start-Sleep 1
         $app.Refresh()
         if ($app.HasExited) { throw "Kiwi Encoder exited with $($app.ExitCode)" }
-        if ($app.MainWindowTitle -match 'Kiwi Encoder|sample.mp4') { break }
+        if ($app.MainWindowTitle -match 'Kiwi Encoder|source.mkv') { break }
     }
     Write-Host "Main window $($app.MainWindowTitle)"
     if (!$app.MainWindowHandle -or !$app.Responding) { throw "GUI failed to launch" }
-    if ($app.MainWindowTitle -notmatch 'Kiwi Encoder|sample.mp4') { throw "Unexpected GUI title" }
+    if ($app.MainWindowTitle -notmatch 'Kiwi Encoder|source.mkv') { throw "Unexpected GUI title" }
+    & "$PSScriptRoot/source-ui.ps1" -App $app
     & "$PSScriptRoot/worker.ps1" -Owner $app -Source "$env:GITHUB_WORKSPACE/motion.mp4" -Image "$env:GITHUB_WORKSPACE/logo.jpg"
 }
 finally {
